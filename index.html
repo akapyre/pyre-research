@@ -204,24 +204,6 @@
   .promo-card img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; background: var(--bg-raised); }
   .promo-card img.natural { aspect-ratio: auto; height: auto; }
 
-  .promo-highlight {
-    padding: 38px 20px 34px; text-align: center;
-    background:
-      radial-gradient(circle at 50% 15%, rgba(167,139,250,0.4), transparent 60%),
-      linear-gradient(165deg, var(--surface-2), var(--bg-raised));
-  }
-  .promo-highlight .logo-badge {
-    display: inline-flex; width: 58px; height: 58px; margin: 0 auto 16px;
-    filter: drop-shadow(0 6px 14px rgba(124,92,214,0.5));
-  }
-  .promo-highlight .logo-badge img { width: 100%; height: 100%; object-fit: contain; }
-  .promo-highlight .pct { display: block; font-family: var(--serif); font-size: 23px; font-weight: 700; line-height: 1.3; color: var(--text); }
-  .promo-highlight .sub {
-    display: block; margin-top: 7px;
-    font-family: var(--sans); font-size: 12.5px; text-transform: lowercase;
-    color: var(--accent-bright);
-  }
-
   .promo-card-body { padding: 14px 16px 16px; }
   .promo-card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
   .promo-name { font-family: var(--serif); font-weight: 600; font-size: 15px; color: var(--text); }
@@ -323,11 +305,7 @@
   </div>
   <div class="promos-grid">
     <a class="promo-card" href="https://peptira.com/?ref=PYRE" target="_blank" rel="noopener noreferrer">
-      <div class="promo-highlight">
-        <span class="logo-badge"><img src="logos/peptira.png" alt="Peptira" loading="lazy"></span>
-        <span class="pct">Buy One, Get One Free</span>
-        <span class="sub">On all GLPs</span>
-      </div>
+      <img class="natural" src="promos/peptira-bogo-flyer.jpg" alt="Peptira — Buy One, Get One Free on all GLPs: Semaglutide, Tirzepatide, Retatrutide" loading="lazy">
       <div class="promo-card-body">
         <div class="promo-card-top">
           <span class="promo-name">Peptira</span>
