@@ -19,9 +19,9 @@
 <meta name="twitter:description" content="Vetted peptide sourcing, dosing guides, and the Skool community where I break it all down — run by @pyrelifts.">
 <meta name="twitter:image" content="https://pyreresearch.com/og-image.png">
 
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230a0913'/%3E%3Ctext x='50' y='68' font-family='IBM Plex Mono, monospace' font-weight='700' font-size='56' fill='%23c4b5fd' text-anchor='middle'%3EP%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230a0913'/%3E%3Ctext x='50' y='68' font-family='Georgia, serif' font-weight='700' font-size='56' fill='%23c4b5fd' text-anchor='middle'%3EP%3C/text%3E%3C/svg%3E">
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700;800&display=swap');
 
   :root {
     --bg: #0a0913;
@@ -39,7 +39,7 @@
     --accent-glow: rgba(167, 139, 250, 0.35);
     --gold: #facc7d;
     --alert: #ff9966;
-    --mono: 'IBM Plex Mono', monospace;
+    --serif: 'Fraunces', serif;
     --sans: 'Inter', sans-serif;
   }
 
@@ -79,11 +79,11 @@
     gap: 16px;
     padding: 22px 20px 0;
   }
-  .nav-brand { font-family: var(--mono); font-weight: 700; font-size: 17px; letter-spacing: 0.04em; }
+  .nav-brand { font-family: var(--serif); font-weight: 700; font-size: 19px; }
   .nav-brand span { color: var(--accent-bright); }
   .nav-links {
-    display: flex; align-items: center; flex-wrap: wrap; gap: 10px 22px;
-    font-family: var(--mono); font-size: 13px;
+    display: flex; align-items: center; flex-wrap: wrap; gap: 10px 24px;
+    font-family: var(--sans); font-size: 14px; text-transform: lowercase;
   }
   .nav-links a { color: var(--text-dim); transition: color 0.15s; white-space: nowrap; }
   .nav-links a:hover { color: var(--text); text-decoration: none; }
@@ -100,11 +100,10 @@
   .nav-cta:hover { filter: brightness(1.08); }
 
   /* ---- hero ---- */
-  .hero { padding: 44px 0 0; text-align: center; }
+  .hero { padding: 52px 0 0; text-align: center; }
   .hero-badge {
     display: inline-flex; align-items: center; gap: 8px;
-    font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.03em;
-    color: var(--accent-bright);
+    font-family: var(--sans); font-size: 13px; color: var(--accent-bright);
     background: rgba(167,139,250,0.08);
     border: 1px solid var(--border-bright);
     padding: 7px 14px; border-radius: 999px;
@@ -117,16 +116,17 @@
   @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.35; } }
 
   .hero h1 {
-    font-size: clamp(28px, 5.4vw, 44px);
-    line-height: 1.14; font-weight: 800; letter-spacing: -0.01em;
-    margin: 20px auto 14px; max-width: 680px;
+    font-family: var(--serif);
+    font-size: clamp(30px, 5.6vw, 48px);
+    line-height: 1.2; font-weight: 600;
+    margin: 24px auto 16px; max-width: 680px;
   }
   .hero h1 em {
-    font-style: normal;
+    font-style: italic;
     background: linear-gradient(135deg, var(--accent-bright), var(--gold));
     -webkit-background-clip: text; background-clip: text; color: transparent;
   }
-  .hero-sub { font-size: 15.5px; color: var(--text-dim); max-width: 520px; margin: 0 auto; }
+  .hero-sub { font-size: 16px; color: var(--text-dim); max-width: 520px; margin: 0 auto; }
 
   .hero-ctas { display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; margin-top: 26px; }
   .btn-primary {
@@ -147,7 +147,7 @@
 
   /* ---- skool spotlight ---- */
   .skool-card {
-    max-width: 880px; margin: 56px auto 0; padding: 34px 30px;
+    max-width: 880px; margin: 64px auto 0; padding: 38px 32px;
     background: linear-gradient(145deg, rgba(167,139,250,0.14), rgba(124,92,214,0.05));
     border: 1px solid var(--border-bright);
     border-radius: 20px;
@@ -155,25 +155,25 @@
     box-shadow: 0 20px 60px rgba(124,92,214,0.12);
   }
   .skool-card .kicker {
-    font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase;
+    font-family: var(--sans); font-size: 12px; letter-spacing: 0.04em; text-transform: lowercase;
     color: var(--accent-bright);
   }
-  .skool-card h2 { font-size: clamp(22px, 3.6vw, 30px); margin: 10px 0 10px; }
-  .skool-card p { color: var(--text-dim); max-width: 520px; margin: 0 auto 22px; font-size: 15px; }
+  .skool-card h2 { font-family: var(--serif); font-weight: 600; font-size: clamp(22px, 3.6vw, 30px); margin: 12px 0 12px; }
+  .skool-card p { color: var(--text-dim); max-width: 520px; margin: 0 auto 24px; font-size: 15.5px; }
   .skool-perks {
-    display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 24px;
+    display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 26px;
   }
   .skool-perk {
-    font-family: var(--mono); font-size: 11.5px; color: var(--text);
+    font-family: var(--sans); font-size: 12.5px; color: var(--text);
     background: rgba(255,255,255,0.04); border: 1px solid var(--border);
     padding: 7px 12px; border-radius: 999px;
   }
 
   /* ---- sources grid ---- */
-  .section { max-width: 880px; margin: 64px auto 0; padding: 0 20px; }
-  .section-head { text-align: center; margin-bottom: 26px; }
-  .section-head h2 { font-size: 22px; margin: 0 0 8px; }
-  .section-head p { color: var(--text-dim); font-size: 14px; margin: 0; }
+  .section { max-width: 880px; margin: 84px auto 0; padding: 0 20px; }
+  .section-head { text-align: center; margin-bottom: 30px; }
+  .section-head h2 { font-family: var(--serif); font-weight: 600; font-size: 26px; margin: 0 0 10px; }
+  .section-head p { color: var(--text-dim); font-size: 14.5px; margin: 0; }
 
   .sources-grid {
     display: flex; flex-direction: column; gap: 12px;
@@ -191,13 +191,13 @@
     flex-shrink: 0; width: 40px; height: 40px; border-radius: 10px;
     background: linear-gradient(135deg, var(--accent-bright), var(--accent-dim));
     display: flex; align-items: center; justify-content: center;
-    font-family: var(--mono); font-weight: 700; font-size: 15px; color: #100c1f;
+    font-family: var(--serif); font-weight: 700; font-size: 16px; color: #100c1f;
   }
   .source-badge.source-badge--logo { background: #f4f1fb; padding: 6px; }
   .source-badge.source-badge--logo img { width: 100%; height: 100%; object-fit: contain; }
   .source-badge.source-badge--emoji { font-size: 18px; }
-  .source-name { font-weight: 600; font-size: 14.5px; color: var(--text); }
-  .source-tag { font-size: 12px; color: var(--text-faint); }
+  .source-name { font-family: var(--serif); font-weight: 600; font-size: 15.5px; color: var(--text); }
+  .source-tag { font-size: 12.5px; color: var(--text-faint); }
   .source-arrow { margin-left: auto; color: var(--text-faint); font-size: 15px; }
 
   /* ---- promotions ---- */
@@ -221,23 +221,23 @@
     padding: 34px 20px; text-align: center;
     background: linear-gradient(135deg, var(--accent-bright), var(--accent-dim));
   }
-  .promo-highlight .pct { display: block; font-size: 24px; font-weight: 800; line-height: 1.25; color: #140f24; }
+  .promo-highlight .pct { display: block; font-family: var(--serif); font-size: 24px; font-weight: 700; line-height: 1.25; color: #140f24; }
   .promo-highlight .sub {
     display: block; margin-top: 6px;
-    font-family: var(--mono); font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase;
+    font-family: var(--sans); font-size: 12.5px; text-transform: lowercase;
     color: #140f24; opacity: 0.75;
   }
 
   .promo-card-body { padding: 14px 16px 16px; }
   .promo-card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
-  .promo-name { font-weight: 600; font-size: 14.5px; color: var(--text); }
+  .promo-name { font-family: var(--serif); font-weight: 600; font-size: 15px; color: var(--text); }
   .promo-expiry {
-    font-family: var(--mono); font-size: 10px; color: var(--accent-bright);
+    font-family: var(--sans); font-size: 11px; color: var(--accent-bright);
     background: rgba(167,139,250,0.08); border: 1px solid var(--border-bright);
     padding: 3px 8px; border-radius: 999px; white-space: nowrap;
   }
-  .promo-desc { font-size: 12.5px; color: var(--text-dim); margin: 0 0 10px; line-height: 1.4; }
-  .promo-cta { font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--accent-bright); }
+  .promo-desc { font-size: 13px; color: var(--text-dim); margin: 0 0 10px; line-height: 1.45; }
+  .promo-cta { font-family: var(--sans); font-size: 12px; font-weight: 600; color: var(--accent-bright); }
 
   /* ---- socials ---- */
   .socials-row { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
@@ -249,12 +249,12 @@
   }
   .social-card:hover { border-color: var(--accent-dim); }
   .social-card svg { width: 22px; height: 22px; flex-shrink: 0; }
-  .social-card .handle { font-family: var(--mono); font-size: 13px; color: var(--text); }
+  .social-card .handle { font-family: var(--sans); font-size: 13.5px; color: var(--text); }
 
   footer {
-    margin: 70px auto 0; max-width: 880px; padding: 22px 20px 40px;
+    margin: 80px auto 0; max-width: 880px; padding: 22px 20px 40px;
     border-top: 1px solid var(--border);
-    font-family: var(--mono); font-size: 11px; color: var(--text-faint);
+    font-family: var(--sans); font-size: 12px; color: var(--text-faint);
     display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
   }
 
@@ -271,12 +271,12 @@
   .announce:hover { background: linear-gradient(90deg, rgba(255,153,102,0.16), rgba(167,139,250,0.16)); text-decoration: none; }
   .announce-tag {
     display: inline-flex; align-items: center; gap: 5px;
-    font-family: var(--mono); font-size: 10.5px; font-weight: 700; letter-spacing: 0.04em;
+    font-family: var(--sans); font-size: 11.5px; font-weight: 700;
     color: #1a1326; background: var(--alert);
     padding: 3px 9px; border-radius: 999px; white-space: nowrap;
   }
   .announce-title { font-weight: 600; }
-  .announce-cta { font-family: var(--mono); font-size: 12px; color: var(--accent-bright); white-space: nowrap; }
+  .announce-cta { font-family: var(--sans); font-weight: 600; font-size: 13px; color: var(--accent-bright); white-space: nowrap; }
 </style>
 </head>
 <body>
