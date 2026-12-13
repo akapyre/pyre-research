@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>New Client Intake — PYRE</title>
+<meta name="description" content="Intake form for new coaching clients.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230a0913'/%3E%3Ctext x='50' y='68' font-family='Georgia, serif' font-weight='700' font-size='56' fill='%23c4b5fd' text-anchor='middle'%3EP%3C/text%3E%3C/svg%3E">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700;800&display=swap');
+
+  :root {
+    --bg: #0a0913;
+    --bg-raised: #13111f;
+    --surface: #17142a;
+    --border: #2b2547;
+    --border-bright: #4c3f82;
+    --text: #ece9f7;
+    --text-dim: #a79fc9;
+    --text-faint: #6f6693;
+    --accent: #a78bfa;
+    --accent-bright: #c4b5fd;
+    --accent-dim: #7c5cd6;
+    --accent-glow: rgba(167, 139, 250, 0.35);
+    --danger: #f87171;
+    --serif: 'Fraunces', serif;
+    --sans: 'Inter', sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; color: var(--text); font-family: var(--sans); line-height: 1.5;
+    background:
+      radial-gradient(circle at 18% 6%, rgba(167, 139, 250, 0.16), transparent 42%),
+      radial-gradient(circle at 88% 20%, rgba(124, 92, 214, 0.14), transparent 48%),
+      var(--bg);
+    min-height: 100vh;
+  }
+  a { color: var(--accent-bright); text-decoration: none; }
+
+  .nav {
+    max-width: 760px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 16px; padding: 22px 20px 0;
+  }
+  .nav-brand { font-family: var(--serif); font-weight: 700; font-size: 19px; color: var(--text); }
+  .nav-brand span { color: var(--accent-bright); }
+  .nav-back {
+    font-size: 13px; color: var(--text-dim); text-transform: lowercase;
+    border: 1px solid var(--border-bright); padding: 8px 14px; border-radius: 999px;
+  }
+  .nav-back:hover { color: var(--text); border-color: var(--accent); }
+
+  .wrap { max-width: 640px; margin: 0 auto; padding: 0 20px 80px; }
+
+  .page-head { text-align: center; padding: 36px 0 24px; }
+  .page-badge {
+    display: inline-flex; align-items: center; gap: 8px; font-size: 13px;
+    color: var(--accent-bright); background: rgba(167,139,250,0.08);
+    border: 1px solid var(--border-bright); padding: 7px 14px; border-radius: 999px;
+  }
+  .page-head h1 {
+    font-family: var(--serif); font-size: clamp(28px, 5vw, 38px);
+    line-height: 1.2; font-weight: 600; margin: 20px 0 12px;
+  }
+  .page-head p { color: var(--text-dim); font-size: 15px; max-width: 520px; margin: 0 auto 10px; }
+  .page-head .fine { font-size: 12.5px; color: var(--text-faint); }
+
+  .card {
+    background: var(--bg-raised); border: 1px solid var(--border);
+    border-radius: 18px; padding: 22px 20px; margin-top: 16px;
+  }
+  .card h2 { font-family: var(--serif); font-size: 20px; font-weight: 600; margin: 0 0 4px; }
+  .card .hint { color: var(--text-dim); font-size: 13.5px; margin: 0 0 16px; }
+  .opt { font-family: var(--sans); font-size: 12px; font-weight: 500; color: var(--text-faint); margin-left: 6px; }
+
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .full { grid-column: 1 / -1; }
+  @media (max-width: 560px) { .grid { grid-template-columns: 1fr; } }
+
+  label { display: block; font-size: 13.5px; font-weight: 600; color: var(--text); margin-bottom: 6px; }
+  label .req { color: var(--accent-bright); }
+  input, textarea, select {
+    width: 100%; font: inherit; font-size: 15px; color: var(--text);
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 10px; padding: 11px 12px;
+  }
+  textarea { min-height: 84px; resize: vertical; }
+  input:focus, textarea:focus, select:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-glow); }
+  input::placeholder, textarea::placeholder { color: var(--text-faint); }
+
+  .stack-row { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr 34px; gap: 8px; margin-bottom: 8px; align-items: center; }
+  .stack-head { font-size: 12px; color: var(--text-faint); font-weight: 600; }
+  @media (max-width: 560px) {
+    .stack-row { grid-template-columns: 1fr 1fr; padding: 10px; border: 1px solid var(--border); border-radius: 12px; }
+    .stack-row input:first-child { grid-column: 1 / -1; }
+    .stack-head { display: none; }
+  }
+  .icon-btn {
+    width: 34px; height: 34px; border-radius: 10px; border: 1px solid var(--border);
+    background: transparent; color: var(--text-faint); cursor: pointer; font-size: 18px; line-height: 1;
+  }
+  .icon-btn:hover { color: var(--text); border-color: var(--accent-dim); }
+  .add-btn {
+    margin-top: 4px; font: inherit; font-size: 13.5px; font-weight: 600; color: var(--accent-bright);
+    background: transparent; border: 1px dashed var(--border-bright); border-radius: 10px;
+    padding: 9px 14px; cursor: pointer;
+  }
+  .check { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--text-dim); margin-top: 10px; font-weight: 500; }
+  .check input { width: auto; }
+
+  .trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+  .submit {
+    width: 100%; margin-top: 22px; font: inherit; font-size: 16px; font-weight: 700;
+    color: #100c1f; background: linear-gradient(135deg, var(--accent-bright), var(--accent-dim));
+    border: 0; border-radius: 14px; padding: 15px; cursor: pointer;
+    box-shadow: 0 6px 20px var(--accent-glow);
+  }
+  .submit:disabled { opacity: 0.6; cursor: progress; }
+  .status { margin-top: 12px; text-align: center; font-size: 14px; color: var(--text-dim); min-height: 20px; }
+  .status.err { color: var(--danger); }
+
+  .done { text-align: center; padding: 50px 10px; }
+  .done h2 { font-family: var(--serif); font-size: 28px; margin: 0 0 10px; }
+  .done p { color: var(--text-dim); }
+
+  footer { text-align: center; font-size: 12px; color: var(--text-faint); margin-top: 36px; }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <a class="nav-brand" href="index.html">PYRE<span>.</span></a>
+  <a class="nav-back" href="index.html">← home</a>
+</nav>
+
+<main class="wrap">
+  <div id="formView">
+    <div class="page-head">
+      <span class="page-badge">🎯 Coaching</span>
+      <h1>New client intake</h1>
+      <p>Welcome aboard. Before we build your plan, I need a clear picture of where you're starting from. Fill in everything you can and be as honest as possible, because the more accurate this is, the better your program will be.</p>
+      <p>Your answers come straight to me and are only used for your coaching.</p>
+      <p class="fine">This form is for coaching purposes only and isn't medical advice. If you have a health condition or are under a doctor's care, please check with them before starting any new program.</p>
+    </div>
+
+    <form id="intake" novalidate>
+      <div class="trap" aria-hidden="true">
+        <label for="website">Leave this empty</label>
+        <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+      </div>
+
+      <section class="card">
+        <h2>Your details</h2>
+        <p class="hint">So I know who you are and how to reach you.</p>
+        <div class="grid">
+          <div class="full">
+            <label for="name">Full name <span class="req">*</span></label>
+            <input id="name" name="name" type="text" autocomplete="name" required maxlength="120">
+          </div>
+          <div>
+            <label for="email">Email <span class="req">*</span></label>
+            <input id="email" name="email" type="email" autocomplete="email" required maxlength="160">
+          </div>
+          <div>
+            <label for="phone">Phone<span class="opt">optional</span></label>
+            <input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="40">
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Height and weight</h2>
+        <div class="grid">
+          <div>
+            <label for="height">Height <span class="req">*</span></label>
+            <input id="height" name="height" type="text" placeholder="e.g. 5'10&quot;" required maxlength="20">
+          </div>
+          <div>
+            <label for="weight">Current weight (lb) <span class="req">*</span></label>
+            <input id="weight" name="weight" type="number" inputmode="decimal" min="50" max="700" step="0.1" placeholder="e.g. 185" required>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Diet restrictions</h2>
+        <p class="hint">List any foods you don't eat, whether for allergies, intolerances, religious reasons or personal preference (for example vegetarian, no dairy, no pork, gluten free).</p>
+        <div class="grid">
+          <div class="full">
+            <label for="allergies">Allergies or intolerances</label>
+            <input id="allergies" name="allergies" type="text" placeholder="None, or list them" maxlength="400">
+          </div>
+          <div class="full">
+            <label for="avoid">Foods you avoid or won't eat</label>
+            <input id="avoid" name="avoid" type="text" maxlength="400">
+          </div>
+          <div>
+            <label for="dietStyle">Diet style you follow now, if any</label>
+            <input id="dietStyle" name="dietStyle" type="text" placeholder="e.g. none, keto, vegetarian" maxlength="120">
+          </div>
+          <div>
+            <label for="meals">Meals per day you usually eat</label>
+            <input id="meals" name="meals" type="text" inputmode="numeric" maxlength="20">
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Peptides, enhancements and supplements</h2>
+        <p class="hint">List everything you're currently taking: peptides, any enhancements, supplements, vitamins and prescription medications. Include the dose, how often you take it and how long you've been on it.</p>
+        <div class="stack-row stack-head" aria-hidden="true">
+          <span>Name</span><span>Dose</span><span>How often</span><span>How long</span><span></span>
+        </div>
+        <div id="stackRows"></div>
+        <button type="button" class="add-btn" id="addRow">+ Add another</button>
+        <label class="check"><input type="checkbox" id="stackNone"> I'm not taking anything right now</label>
+      </section>
+
+      <section class="card">
+        <h2>Optional (but helpful)</h2>
+        <div class="grid">
+          <div class="full">
+            <label for="goal">Your main goal</label>
+            <select id="goal" name="goal">
+              <option value="">Choose one</option>
+              <option>Fat loss</option>
+              <option>Muscle gain</option>
+              <option>Strength</option>
+              <option>Performance</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="full">
+            <label for="experience">Training experience (how long you've been lifting or training)</label>
+            <input id="experience" name="experience" type="text" maxlength="200">
+          </div>
+          <div>
+            <label for="days">Days per week you can train</label>
+            <input id="days" name="days" type="text" inputmode="numeric" maxlength="20">
+          </div>
+          <div>
+            <label for="gym">Gym access, home setup, or both</label>
+            <select id="gym" name="gym">
+              <option value="">Choose one</option>
+              <option>Gym</option>
+              <option>Home setup</option>
+              <option>Both</option>
+            </select>
+          </div>
+          <div class="full">
+            <label for="injuries">Any injuries or areas I should work around</label>
+            <textarea id="injuries" name="injuries" maxlength="1500"></textarea>
+          </div>
+          <div class="full">
+            <label for="activity">Job and daily activity level (desk, on your feet, physical work)</label>
+            <input id="activity" name="activity" type="text" maxlength="200">
+          </div>
+          <div>
+            <label for="water">Water intake per day</label>
+            <input id="water" name="water" type="text" placeholder="e.g. 1 gallon" maxlength="40">
+          </div>
+          <div>
+            <label for="sleep">Sleep per night (hours)</label>
+            <input id="sleep" name="sleep" type="number" inputmode="decimal" min="0" max="16" step="0.5" placeholder="e.g. 7">
+          </div>
+          <div class="full">
+            <label for="notes">Anything else you want me to know</label>
+            <textarea id="notes" name="notes" maxlength="3000"></textarea>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Before picture</h2>
+        <p class="hint">Upload a before picture so we have a starting point. Only I will see it.</p>
+        <input id="photo" name="photo" type="file" accept="image/*">
+      </section>
+
+      <button class="submit" type="submit" id="submitBtn">Send my intake →</button>
+      <div class="status" id="status" role="status" aria-live="polite"></div>
+    </form>
+  </div>
+
+  <div id="doneView" class="done" hidden>
+    <h2>Got it, thank you.</h2>
+    <p>Your intake is in. I'll go through it and get started on your plan.</p>
+    <p><a href="index.html">Back to the PYRE homepage →</a></p>
+  </div>
+
+  <footer>Educational only. Not medical advice.</footer>
+</main>
+
+<script>
+  // Paste the Apps Script web app URL (ends in /exec) between the quotes.
+  const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwMbVxVGpYXNnslVQrHLDb6gs8chFzJl2ILDizunNYYu51YmnW8LSO1xJ6MPtCi6Kfvpg/exec';
+
+  const rows = document.getElementById('stackRows');
+  const noneBox = document.getElementById('stackNone');
+
+  function addRow() {
+    const row = document.createElement('div');
+    row.className = 'stack-row';
+    [['Name', 'name'], ['Dose', 'dose'], ['How often', 'freq'], ['How long', 'length']].forEach(function (f) {
+      const input = document.createElement('input');
+      input.type = 'text';
+      input.placeholder = f[0];
+      input.setAttribute('aria-label', f[0]);
+      input.dataset.key = f[1];
+      input.maxLength = 120;
+      row.appendChild(input);
+    });
+    const del = document.createElement('button');
+    del.type = 'button';
+    del.className = 'icon-btn';
+    del.setAttribute('aria-label', 'Remove this row');
+    del.textContent = '×';
+    del.addEventListener('click', function () {
+      row.remove();
+      if (!rows.children.length) addRow();
+    });
+    row.appendChild(del);
+    rows.appendChild(row);
+  }
+  for (let i = 0; i < 3; i++) addRow();
+  document.getElementById('addRow').addEventListener('click', addRow);
+
+  function readStack() {
+    return Array.from(rows.children).map(function (row) {
+      const item = {};
+      row.querySelectorAll('input').forEach(function (i) { item[i.dataset.key] = i.value.trim(); });
+      return item;
+    }).filter(function (s) { return s.name; });
+  }
+
+  // Shrinks the photo to a sensible size before it's sent.
+  function readPhoto(file) {
+    return new Promise(function (resolve, reject) {
+      if (!file) return resolve(null);
+      if (!/^image\//.test(file.type)) return reject(new Error('Please choose an image file for the before picture.'));
+      const img = new Image();
+      const url = URL.createObjectURL(file);
+      img.onload = function () {
+        const max = 1600;
+        const scale = Math.min(1, max / Math.max(img.width, img.height));
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.round(img.width * scale);
+        canvas.height = Math.round(img.height * scale);
+        canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+        URL.revokeObjectURL(url);
+        const dataUrl = canvas.toDataURL('image/jpeg', 0.85);
+        resolve({ type: 'image/jpeg', data: dataUrl.split(',')[1] });
+      };
+      img.onerror = function () {
+        URL.revokeObjectURL(url);
+        reject(new Error("That picture couldn't be read. Try a JPG or PNG."));
+      };
+      img.src = url;
+    });
+  }
+
+  const form = document.getElementById('intake');
+  const status = document.getElementById('status');
+  const btn = document.getElementById('submitBtn');
+
+  function showError(msg) {
+    status.textContent = msg;
+    status.className = 'status err';
+  }
+
+  form.addEventListener('submit', async function (e) {
+    e.preventDefault();
+    status.className = 'status';
+    status.textContent = '';
+
+    const required = ['name', 'email', 'height', 'weight'];
+    for (const id of required) {
+      const el = document.getElementById(id);
+      if (!el.value.trim() || !el.checkValidity()) {
+        el.focus();
+        return showError('Please fill in your ' + el.labels[0].textContent.replace('*', '').trim().toLowerCase() + '.');
+      }
+    }
+    const stack = readStack();
+    if (!stack.length && !noneBox.checked) {
+      rows.querySelector('input').focus();
+      return showError("List what you're taking, or tick the box if you're not taking anything.");
+    }
+    if (!SCRIPT_URL) {
+      return showError("This form isn't connected yet. Please send your answers to Jacob directly for now.");
+    }
+
+    btn.disabled = true;
+    btn.textContent = 'Sending…';
+    try {
+      const v = function (id) { return document.getElementById(id).value.trim(); };
+      const payload = {
+        website: v('website'),
+        name: v('name'), email: v('email'), phone: v('phone'),
+        height: v('height'), weight: v('weight'),
+        allergies: v('allergies'), avoid: v('avoid'), dietStyle: v('dietStyle'), meals: v('meals'),
+        stack: stack, stackNone: noneBox.checked,
+        goal: v('goal'), experience: v('experience'), days: v('days'), gym: v('gym'),
+        injuries: v('injuries'), activity: v('activity'), water: v('water'), sleep: v('sleep'),
+        notes: v('notes'),
+        photo: await readPhoto(document.getElementById('photo').files[0])
+      };
+      await fetch(SCRIPT_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      });
+      document.getElementById('formView').hidden = true;
+      document.getElementById('doneView').hidden = false;
+      window.scrollTo(0, 0);
+    } catch (err) {
+      showError((err && err.message && !/fetch/i.test(err.message)) ? err.message : "That didn't go through. Check your connection and try again.");
+      btn.disabled = false;
+      btn.textContent = 'Send my intake →';
+    }
+  });
+</script>
+</body>
+</html>
