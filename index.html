@@ -37,7 +37,6 @@
     --accent-bright: #c4b5fd;
     --accent-dim: #7c5cd6;
     --accent-glow: rgba(167, 139, 250, 0.38);
-    --magenta: #e879f9;
     --gold: #facc7d;
     --alert: #ff9966;
     --serif: 'Fraunces', serif;
@@ -139,13 +138,11 @@
     font-family: var(--sans); font-weight: 700; font-size: 12.5px;
     letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent-bright);
   }
-  .hero-word {
-    font-family: var(--serif); font-weight: 700; font-style: italic;
-    font-size: clamp(64px, 13vw, 128px); line-height: 1;
-    margin: 18px 0 22px;
-    background: linear-gradient(160deg, #ffffff 10%, var(--accent-bright) 55%, var(--magenta) 100%);
-    -webkit-background-clip: text; background-clip: text; color: transparent;
-    filter: drop-shadow(0 0 46px rgba(167,139,250,0.35));
+  .hero-photo {
+    width: 180px; height: 180px; border-radius: 28px; object-fit: cover;
+    margin: 22px auto 26px;
+    border: 2px solid var(--border-bright);
+    box-shadow: 0 0 50px rgba(167,139,250,0.35);
   }
   .hero-sub {
     font-size: 16.5px; color: var(--text-dim); max-width: 540px; margin: 0 auto;
@@ -453,7 +450,7 @@
 
   <div class="hero-inner">
     <span class="hero-eyebrow">Peptides, Training &amp; Sourcing</span>
-    <h1 class="hero-word">PYRE</h1>
+    <img class="hero-photo" src="photos/avatar.jpg" alt="Jacob — PYRE">
     <p class="hero-sub">Skip the group-chat guesswork. Vetted sourcing, dosing guides, free tools, and the Skool community where I break it all down step by step.</p>
 
     <div class="hero-ctas">
