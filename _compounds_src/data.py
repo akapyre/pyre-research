@@ -572,3 +572,6 @@ for _s, _m in (("bromantane", "b1e1229b89574ee0aec522ec3bc17077"), ("cartalax", 
                ("snap-8", "72badc2384d34b349cd98a94647816e4"), ("testagen", "e1e9583900be40d4bdceb55720439fc5"),
                ("vesugen", "b0ed38560b6f4dc5b88294b3a4ba19af")):
     SKOOL_LESSONS[_s] = ("Dosing/Guides", f"{_DG}?md={_m}")
+
+# Nootropics 101 course (Dec 25, 2026)
+CATEGORIES["nootropic"]["url"] = _CLS + "5c7173f2"
