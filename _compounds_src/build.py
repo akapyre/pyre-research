@@ -229,6 +229,7 @@ def head2(anchor, title, sub):
 def compound_page(c):
     order = []
     cat = data.CATEGORIES[c["category"]]
+    sk_course, sk_url = data.SKOOL_LESSONS.get(c["slug"], (cat["course"], cat["url"]))
     ev = data.EVIDENCE[c["evidence"]]
 
     overview = "".join(f"<p>{render_text(t, order)}</p>" for t in c["overview"])
@@ -281,8 +282,8 @@ def compound_page(c):
         <div class="mini-h">evidence <span>{' &middot; '.join(stats)}</span></div>
         {ladder(c['evidence'], big=True)}
         <p class="ev-note"><b>{E(ev['label'])}.</b> {E(ev['desc'])}</p>
-        <a class="skool-mini" href="{E(cat['url'])}" target="_blank" rel="noopener noreferrer">
-          <span><b>go deeper in peptides 101</b><small>{E(cat['course'])} &middot; skool classroom</small></span><span class="go">open &rarr;</span>
+        <a class="skool-mini" href="{E(sk_url)}" target="_blank" rel="noopener noreferrer">
+          <span><b>go deeper in peptides 101</b><small>{E(sk_course)} &middot; skool classroom</small></span><span class="go">open &rarr;</span>
         </a>
         {shop_box(c['slug'])}
       </div>
@@ -298,8 +299,8 @@ def compound_page(c):
   <section class="panel skool-box">
     <div class="mini-h">// go deeper</div>
     <h2 class="glow">{E(c['name'])} in the classroom<span class="dot">.</span></h2>
-    <p>The full breakdown lives in <b>{E(cat['course'])}</b> inside Peptides 101, my Skool community, with the context and Q&amp;A that don't fit on one page.</p>
-    <a class="btn" href="{E(cat['url'])}" target="_blank" rel="noopener noreferrer">open {E(cat['course'].lower())} &rarr;</a>
+    <p>The full breakdown lives in <b>{E(sk_course)}</b> inside Peptides 101, my Skool community, with the context and Q&amp;A that don't fit on one page.</p>
+    <a class="btn" href="{E(sk_url)}" target="_blank" rel="noopener noreferrer">open {E(sk_course.lower())} &rarr;</a>
   </section>
 
   {f'<section class="block">{head2("related", "related", "same pathways or questions")}<div class="rel-grid">{related}</div></section>' if related else ''}

@@ -517,3 +517,42 @@ COMPOUNDS = [
         "related": ["epitalon", "semax"],
     },
 ]
+
+
+# Per-compound links into the Peptides 101 classroom (Dec 25, 2026).
+# A Peptide Breakdowns lesson where one exists, else the GLP course, else the
+# compound's Dosing/Guides lesson. Compounds not listed fall back to their
+# category's course link.
+_CLS = "https://www.skool.com/peptides-101-9175/classroom/"
+_PB, _GLP, _DG = _CLS + "a09bbf42", _CLS + "cda484da", _CLS + "1b1ea851"
+_pb = {
+    "bpc-157": "9fc98287e7c94bd9973ee0fc07273203", "kpv": "59c8d74913b3481584c166c7601f9f1a",
+    "aod-9604": "8acafbe81c10431f8a17e9142414f3b2", "semax": "86092c463a6d40d9b3a089a4b2093453",
+    "sermorelin": "7a2b1d5d3e2941abbaf22605218c81b6", "ghk-cu": "b84f1abe0d1143b0be9185f30ee9c7f6",
+    "tesamorelin": "c4887a7ce3a54803bf5e0f3bcf046a1c", "afamelanotide": "f96f13135729432cbf29b4484ec650b9",
+    "melanotan-ii": "c9d75fb990b54e8f9eda2caea1e46d9d", "nad": "2628f715aef04ac5bdda24cf3af2a5b1",
+    "cagrilintide": "065da59621204c5db6350ee92b0a4985", "5-amino-1mq": "41c9dfd0134c414883f6053b2494526f",
+    "cerebrolysin": "62dd6e38aae84d388ace45b0d6e0c0b1", "pt-141": "c486a204d01642dd99f9e253ff93ea31",
+    "kisspeptin": "0ffa40b262464434966e856a6d24ccbd", "thymosin-alpha-1": "17aa0dee4f884a1ab4557fe4062f0228",
+    "cjc-1295": "fbce3598735e41cd80bad0e17ffc6934", "ss-31": "84b4d70b41114006925c68f146ca7f23",
+    "ara-290": "a54b6f9ac0984c7294f5f6c4d780d0ee", "mots-c": "7127afbcc70b45dd9693aefceb9a8dbe",
+    "foxo4-dri": "8e53b709dfb140c49dbdf458c54bebbe", "mk-677": "439ab812090646608352b71a8b4d5419",
+    "dihexa": "69bcff47d4f2447f80dc551a470ba12f", "tb-500": "2bdc8348c87f40fe84ae5d56f6148692",
+    "dsip": "d43822de0bf54fb7b71cd6629ceaf6ed", "slu-pp-332": "518c90a55bac438b89646d4729c14cba",
+    "ll-37": "97a50f388daf488eae040cb020d98b22", "pinealon": "d999884f311349d9be34616122ce77be",
+    "epitalon": "8544b0111cb24973980d44341f586518", "ipamorelin": "0b494e0bf1e342858b64b19b828522b5",
+}
+_dg = {
+    "selank": "92113659fbf54823a47dd386d79134ba", "ghrp-2": "b3a54c99b9a64207ab05de9d04be1fa9",
+    "ghrp-6": "4888d497c2514237890328a42460cfe5", "gonadorelin": "c0cb70a5eb33454090c6231f745415d7",
+    "igf-1-lr3": "c7625b6bc1454d4ebd69e32bc332de0d", "oxytocin": "b45013589c4e4b5298478ab3ee45783c",
+    "pe-22-28": "270f9456cbf24be28f57610faac82225", "ce-123": "bafa6c90adbf47779d3e3bc9cb28b629",
+}
+SKOOL_LESSONS = {s: ("Peptide Breakdowns", f"{_PB}?md={m}") for s, m in _pb.items()}
+SKOOL_LESSONS.update({s: ("Dosing/Guides", f"{_DG}?md={m}") for s, m in _dg.items()})
+SKOOL_LESSONS["mazdutide"] = ("The Ultimate GLP Course", f"{_GLP}?md=9bc56f53418e4f158d020d54d1077be9")
+for _s in ("semaglutide", "tirzepatide", "retatrutide", "survodutide"):
+    SKOOL_LESSONS[_s] = ("The Ultimate GLP Course", _GLP)
+for _k in ("healing", "gh", "hormone", "immune", "skin"):
+    CATEGORIES[_k]["url"] = _PB
+CATEGORIES["glp"]["url"] = _GLP
