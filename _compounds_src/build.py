@@ -4,6 +4,8 @@
 Run from anywhere:  python3 _compounds_src/build.py
 Edit data.py (content) or refs.json (citations), then rebuild and commit.
 Category icons are from Lucide (ISC license, see icons/LICENSE-lucide).
+Structure drawings need RDKit (pip install rdkit); SMILES are in structures.json.
+Shop links are in vendors.py.
 """
 import html
 import json
@@ -18,6 +20,54 @@ ROOT = os.path.dirname(HERE)
 OUT = os.path.join(ROOT, "compounds")
 sys.path.insert(0, HERE)
 import data  # noqa: E402
+import vendors  # noqa: E402
+
+STRUCTS = json.load(open(os.path.join(HERE, "structures.json"), encoding="utf-8"))
+MAX_ATOMS = 130  # bigger molecules draw as an unreadable tangle; show the chain or icon instead
+
+
+def structure_svg(slug):
+    st = STRUCTS.get(slug)
+    if not st:
+        return None
+    from rdkit import Chem
+    from rdkit.Chem import rdDepictor
+    from rdkit.Chem.Draw import rdMolDraw2D
+    mol = Chem.MolFromSmiles(st["smiles"])
+    if mol is None or mol.GetNumHeavyAtoms() > MAX_ATOMS:
+        return None
+    rdDepictor.SetPreferCoordGen(True)
+    rdDepictor.Compute2DCoords(mol)
+    d = rdMolDraw2D.MolDraw2DSVG(420, 360)
+    o = d.drawOptions()
+    o.clearBackground = False
+    o.bondLineWidth = 1.6
+    o.padding = 0.06
+    o.minFontSize = 9
+    o.maxFontSize = 13
+    o.setAtomPalette({0: (1, 1, 1), 6: (1, 1, 1), 7: (0.65, 0.75, 1), 8: (1, 0.62, 0.7),
+                      16: (1, 0.86, 0.45), 15: (1, 0.75, 0.4), 9: (0.6, 1, 0.8), 35: (0.9, 0.6, 0.4), 1: (1, 1, 1)})
+    d.DrawMolecule(mol)
+    d.FinishDrawing()
+    svg = d.GetDrawingText()
+    svg = re.sub(r"<\?xml[^>]*>\s*", "", svg)
+    svg = re.sub(r"<!--.*?-->", "", svg, flags=re.S)
+    svg = re.sub(r"<rect[^>]*style='opacity:1.0;fill:#FFFFFF[^>]*>\s*</rect>", "", svg)
+    svg = svg.replace("<svg ", f'<svg class="mol" role="img" aria-label="{E(BY_SLUG[slug]["name"])} 2D structure" ', 1)
+    svg = re.sub(r"width='420px' height='360px'", "", svg)
+    return svg
+
+
+def shop_box(slug):
+    li = vendors.LISTINGS.get(slug)
+    if not li:
+        return ""
+    links = "".join(
+        f'<a class="shop" href="{vendors.SHOPS[k]["base"]}{p}?ref={vendors.CODE}" target="_blank" rel="sponsored noopener noreferrer">'
+        f'{E(vendors.SHOPS[k]["name"])} <span>&rarr;</span></a>' for k, p in li.items())
+    return (f'<div class="shops"><div class="mini-h">where i source it <span>affiliate links</span></div>'
+            f'<div class="shop-row">{links}</div>'
+            f'<div class="code">use code <b>{vendors.CODE}</b> at checkout</div></div>')
 
 REFS = json.load(open(os.path.join(HERE, "refs.json"), encoding="utf-8"))
 # Extra compound batches live in extra/batch*.py (NEW_COMPOUNDS, NEW_REFS, NEW_WEB_REFS).
@@ -43,7 +93,9 @@ DISCLAIMER = ("<p><b>educational use only.</b> This library summarizes published
               "guide. Many compounds listed are not approved for human use. Talk to a qualified healthcare "
               "professional about any health decision.</p>"
               "<p><b>about the sources.</b> Every claim links to its source. The evidence ladder shows how far the "
-              "research has reached, not whether something works or is safe for you.</p>")
+              "research has reached, not whether something works or is safe for you.</p>"
+              "<p><b>affiliate disclosure.</b> Shop links on these pages are affiliate links. If you buy through them, "
+              "I may earn a commission at no extra cost to you.</p>")
 
 
 def icon(name, size=24, cls="ico"):
@@ -92,7 +144,7 @@ def ladder(level, big=False):
     return f'<span class="ladder{" big" if big else ""}" title="{E(data.EVIDENCE[level]["label"])}">{cells}</span>'
 
 
-def page(title, desc, canonical, body):
+def page(title, desc, canonical, body, cls=""):
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -109,7 +161,7 @@ def page(title, desc, canonical, body):
 <link rel="icon" href="{FAVICON}">
 <link rel="stylesheet" href="../compounds/compounds.css">
 </head>
-<body>
+<body class="{cls}">
 <div class="bg-grid" aria-hidden="true"></div>
 <nav class="nav">
   <div class="nav-inner">
@@ -202,6 +254,7 @@ def compound_page(c):
         f'<span class="rel-kind">{E(BY_SLUG[s]["kind"])}</span></a>' for s in c.get("related", []))
 
     aka = ", ".join(c.get("aka", []))
+    mol = structure_svg(c["slug"])
     body = f"""
 <div class="secbar">
   <div class="secbar-inner">
@@ -231,8 +284,9 @@ def compound_page(c):
         <a class="skool-mini" href="{E(cat['url'])}" target="_blank" rel="noopener noreferrer">
           <span><b>go deeper in peptides 101</b><small>{E(cat['course'])} &middot; skool classroom</small></span><span class="go">open &rarr;</span>
         </a>
+        {shop_box(c['slug'])}
       </div>
-      <div class="art">{chain_svg(c)}</div>
+      <div class="art{' has-mol' if mol else ''}">{mol or chain_svg(c)}{'<span class="art-cap">2D structure</span>' if mol else ''}</div>
     </div>
   </article>
 
@@ -256,7 +310,7 @@ def compound_page(c):
 </main>
 """
     return page(f"{c['name']} | pyre compounds", f"{c['name']}: {c['tagline']}",
-                f"https://pyreresearch.com/compounds/{c['slug']}.html", body)
+                f"https://pyreresearch.com/compounds/{c['slug']}.html", body, cls="cpage")
 
 
 def index_page():

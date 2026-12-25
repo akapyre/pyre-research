@@ -1,0 +1,56 @@
+# Where each compound is listed by Jake's partner shops (affiliate links, code PYRE).
+# Paths come from each shop's own public product listing (Peptira /shop page,
+# RUO.bio product sitemap), checked Dec 25, 2026. Only single-compound product
+# pages whose own name or address names the compound are listed. Coded names
+# (e.g. Peptira's RETA-3, TIRZ-2, SEMA-1) are left out because their pages
+# don't say what compound they are.
+
+CODE = "PYRE"
+
+SHOPS = {
+    "peptira": {"name": "Peptira", "base": "https://peptira.com/product/"},
+    "ruo": {"name": "RUO.bio", "base": "https://ruo.bio/product/"},
+}
+
+LISTINGS = {
+    "bpc-157": {"peptira": "bpc-157-2", "ruo": "bpc-157/"},
+    "tb-500": {"peptira": "tb-500-2", "ruo": "tb-500/"},
+    "ghk-cu": {"peptira": "ghk-cu-2", "ruo": "ghk-cu/"},
+    "kpv": {"peptira": "kpv-2", "ruo": "kpv/"},
+    "mots-c": {"peptira": "mots-c-2", "ruo": "mots-c/"},
+    "tesamorelin": {"peptira": "tesamorelin-2", "ruo": "tesamorelin/"},
+    "nad": {"peptira": "nad-2", "ruo": "nad-500mg/"},
+    "ss-31": {"peptira": "ss-31-5"},
+    "semax": {"peptira": "semax-2", "ruo": "semax/"},
+    "selank": {"peptira": "selank-2", "ruo": "selank/"},
+    "igf-1-lr3": {"peptira": "igf1-lr3-2", "ruo": "igf-1-lr3/"},
+    "pt-141": {"peptira": "pt-141-2", "ruo": "pt-141-10mg/"},
+    "5-amino-1mq": {"peptira": "5-amino-1mq-2", "ruo": "5-amino-1mq/"},
+    "melanotan-ii": {"peptira": "melanotan-2-2", "ruo": "melanotan-ii-mt-2-10mg/"},
+    "ipamorelin": {"peptira": "ipamorelin-2", "ruo": "ipamorelin-5mg/"},
+    "aod-9604": {"peptira": "aod-9604-2", "ruo": "aod-9604/"},
+    "kisspeptin": {"peptira": "kisspeptin-2", "ruo": "kisspeptin-10mg/"},
+    "epitalon": {"peptira": "epitalon-2", "ruo": "epithalon/"},
+    "sermorelin": {"peptira": "sermorelin-2"},
+    "ara-290": {"peptira": "ara-290-2", "ruo": "ara-290-10mg/"},
+    "cjc-1295": {"peptira": "cjc-1295-dac-2"},
+    "oxytocin": {"peptira": "oxytocin-2", "ruo": "oxytocin-5mg/"},
+    "thymosin-alpha-1": {"peptira": "ta-1-10mg", "ruo": "thymosin-alpha-1-5mg/"},
+    "dsip": {"peptira": "dsip-2", "ruo": "dsip-5mg/"},
+    "ll-37": {"peptira": "ll37-5", "ruo": "ll-37-5mg/"},
+    "pe-22-28": {"peptira": "pe-22-28-2", "ruo": "pe-22-28/"},
+    "pinealon": {"peptira": "pinealon-2", "ruo": "pinealon/"},
+    "foxo4-dri": {"peptira": "fox04-dri-2", "ruo": "fox04-dri-10mg/"},
+    "slu-pp-332": {"peptira": "slupp33260ct"},
+    "ghrp-6": {"peptira": "ghrp-6-2", "ruo": "ghrp-6-5mg/"},
+    "ghrp-2": {"ruo": "ghrp-2-5mg/"},
+    "thymalin": {"peptira": "thymalin-2", "ruo": "thymalin/"},
+    "dihexa": {"peptira": "dihexa60ct", "ruo": "dihexa-5mg-30-units/"},
+    "tesofensine": {"peptira": "tesofensine60ct"},
+    "humanin": {"ruo": "humanin/"},
+    "mazdutide": {"ruo": "mazdutide/"},
+    "survodutide": {"ruo": "survodutide-10mg/"},
+    "cagrilintide": {"ruo": "cagrilintide/"},
+    "hexarelin": {"ruo": "hexarelin/"},
+    "mk-677": {"ruo": "mk677/"},
+}
