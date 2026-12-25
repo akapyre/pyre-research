@@ -70,3 +70,6 @@ LISTINGS['cortagen'] = {'peptira': 'cortagen'}
 LISTINGS['snap-8'] = {'peptira': 'snap-8-2', 'ruo': 'snap8/'}
 LISTINGS['vip'] = {'peptira': 'vip-2', 'ruo': 'vip/'}
 LISTINGS['hcg'] = {'ruo': 'hcg/'}
+
+# Added Dec 25, 2026 (nootropics batch 8/9)
+LISTINGS['phenylpiracetam'] = {'ruo': 'phenylpiracetam/'}

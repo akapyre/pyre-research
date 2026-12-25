@@ -268,5 +268,71 @@
   "chembl_id": "CHEMBL1981592",
   "matched_name": "AVIPTADIL",
   "source": "chembl"
+ },
+ "modafinil": {
+  "smiles": "NC(=O)C[S+]([O-])C(c1ccccc1)c1ccccc1",
+  "chembl_id": "CHEMBL1373",
+  "matched_name": "MODAFINIL",
+  "source": "chembl"
+ },
+ "armodafinil": {
+  "smiles": "NC(=O)C[S@@+]([O-])C(c1ccccc1)c1ccccc1",
+  "chembl_id": "CHEMBL1201192",
+  "matched_name": "ARMODAFINIL",
+  "source": "chembl"
+ },
+ "donepezil": {
+  "smiles": "COc1cc2c(cc1OC)C(=O)C(CC1CCN(Cc3ccccc3)CC1)C2",
+  "chembl_id": "CHEMBL502",
+  "matched_name": "DONEPEZIL",
+  "source": "chembl"
+ },
+ "phenylpiracetam": {
+  "smiles": "NC(=O)CN1CC(c2ccccc2)CC1=O",
+  "chembl_id": "CHEMBL348639",
+  "matched_name": "2-(2-oxo-4-phenylpyrrolidin-1-yl)acetamide (racemic phenylpiracetam; exact structure match, no name in ChEMBL)",
+  "source": "chembl"
+ },
+ "bemethyl": {
+  "smiles": "CCSc1nc2ccccc2[nH]1",
+  "chembl_id": "CHEMBL1559140",
+  "matched_name": "2-(ethylthio)benzimidazole (bemethyl parent; hydrobromide salt not drawn; exact structure match, no name in ChEMBL)",
+  "source": "chembl"
+ },
+ "j-147": {
+  "smiles": "COc1cccc(/C=N/N(C(=O)C(F)(F)F)c2ccc(C)cc2C)c1",
+  "chembl_id": "CHEMBL2387144",
+  "matched_name": "J147",
+  "source": "chembl"
+ },
+ "l-theanine": {
+  "smiles": "CCNC(=O)CC[C@H](N)C(=O)O",
+  "chembl_id": "CHEMBL3039113",
+  "matched_name": "THEANINE",
+  "source": "chembl"
+ },
+ "alpha-gpc": {
+  "smiles": "C[N+](C)(C)CCOP(=O)([O-])OC[C@H](O)CO",
+  "chembl_id": "CHEMBL1567463",
+  "matched_name": "sn-glycero-3-phosphocholine (structure match; ChEMBL choline alfoscerate entry CHEMBL6067974 has no structure)",
+  "source": "chembl"
+ },
+ "citicoline": {
+  "smiles": "C[N+](C)(C)CCOP(=O)(O)OP(=O)([O-])OC[C@H]1O[C@@H](n2ccc(N)nc2=O)[C@H](O)[C@@H]1O",
+  "chembl_id": "CHEMBL1231700",
+  "matched_name": "CITICOLINE",
+  "source": "chembl"
+ },
+ "idebenone": {
+  "smiles": "COC1=C(OC)C(=O)C(CCCCCCCCCCO)=C(C)C1=O",
+  "chembl_id": "CHEMBL252556",
+  "matched_name": "IDEBENONE",
+  "source": "chembl"
+ },
+ "nac": {
+  "smiles": "CC(=O)N[C@@H](CS)C(=O)O",
+  "chembl_id": "CHEMBL600",
+  "matched_name": "ACETYLCYSTEINE",
+  "source": "chembl"
  }
 }
