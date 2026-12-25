@@ -557,3 +557,18 @@ for _s, _m in (("semaglutide", "8fa87053415d4fd38d748274946512c5"), ("tirzepatid
 for _k in ("healing", "gh", "hormone", "immune", "skin"):
     CATEGORIES[_k]["url"] = _PB
 CATEGORIES["glp"]["url"] = _GLP
+
+# Batch 6/7 pages (Dec 25, 2026)
+for _s, _m in (("adamax", "e9d834bc1981465f97f9ba854ac488ac"), ("atx-304", "3cff4648693544aea286fb13cdba9cd5"),
+               ("pnc-27", "4ee81a9f2e354424b06a6c4c8afba59a"), ("glutathione", "e8be41255b5449a49937431a9bde4a1c"),
+               ("vip", "8ec8738d8d1d4132a3182cef53b2b592")):
+    SKOOL_LESSONS[_s] = ("Peptide Breakdowns", f"{_PB}?md={_m}")
+for _s, _m in (("bromantane", "b1e1229b89574ee0aec522ec3bc17077"), ("cartalax", "30239d2375c54d4b902fb0113c1102b2"),
+               ("cjc-1295-no-dac", "56208c9ed81c4fa29ad9848878bcb30a"), ("cortagen", "3b4be99c9836442fa808ff663ace980a"),
+               ("eloralintide", "823ad282d3b0460b8f3d47b17c0020f5"), ("hcg", "6058a828b58543baa81e89e6311195e7"),
+               ("l-carnitine", "ff62f15bccef46b2a420b009aa784bd7"), ("livagen", "d940fe4f7fea4a2d8869152a47ecd4fb"),
+               ("nefiracetam", "2aa226d8ce0b42d8af2b72028741739a"), ("ovagen", "5afe8a8d398a40bea4fc3737e0a0168c"),
+               ("prostamax", "2b0b32ffc4184e3cbfd9db2a6e381b67"), ("slu-pp-915", "d6a4013842e54e12bb7f34386d4a7535"),
+               ("snap-8", "72badc2384d34b349cd98a94647816e4"), ("testagen", "e1e9583900be40d4bdceb55720439fc5"),
+               ("vesugen", "b0ed38560b6f4dc5b88294b3a4ba19af")):
+    SKOOL_LESSONS[_s] = ("Dosing/Guides", f"{_DG}?md={_m}")

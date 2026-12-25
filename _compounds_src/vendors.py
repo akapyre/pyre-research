@@ -54,3 +54,19 @@ LISTINGS = {
     "hexarelin": {"ruo": "hexarelin/"},
     "mk-677": {"ruo": "mk677/"},
 }
+
+# Added Dec 25, 2026 (batch 6 and 7)
+LISTINGS['adamax'] = {'peptira': 'adamax-2', 'ruo': 'adamax/'}
+LISTINGS['nefiracetam'] = {'ruo': 'nefiracetam/'}
+LISTINGS['atx-304'] = {'peptira': 'atx30460ct', 'ruo': 'atx-304/'}
+LISTINGS['slu-pp-915'] = {'ruo': 'slu-pp-915/'}
+LISTINGS['glutathione'] = {'peptira': 'glutathione-2', 'ruo': 'l-glutathione/'}
+LISTINGS['l-carnitine'] = {'peptira': 'l-carnitine-20ml'}
+LISTINGS['eloralintide'] = {'ruo': 'eloralintide-10mg/'}
+LISTINGS['cjc-1295-no-dac'] = {'peptira': 'cjc-1295-nodac'}
+LISTINGS['pnc-27'] = {'ruo': 'pnc-27-5mg/'}
+LISTINGS['cartalax'] = {'peptira': 'cartalax', 'ruo': 'cartalax/'}
+LISTINGS['cortagen'] = {'peptira': 'cortagen'}
+LISTINGS['snap-8'] = {'peptira': 'snap-8-2', 'ruo': 'snap8/'}
+LISTINGS['vip'] = {'peptira': 'vip-2', 'ruo': 'vip/'}
+LISTINGS['hcg'] = {'ruo': 'hcg/'}
