@@ -551,8 +551,9 @@ _dg = {
 SKOOL_LESSONS = {s: ("Peptide Breakdowns", f"{_PB}?md={m}") for s, m in _pb.items()}
 SKOOL_LESSONS.update({s: ("Dosing/Guides", f"{_DG}?md={m}") for s, m in _dg.items()})
 SKOOL_LESSONS["mazdutide"] = ("The Ultimate GLP Course", f"{_GLP}?md=9bc56f53418e4f158d020d54d1077be9")
-for _s in ("semaglutide", "tirzepatide", "retatrutide", "survodutide"):
-    SKOOL_LESSONS[_s] = ("The Ultimate GLP Course", _GLP)
+for _s, _m in (("semaglutide", "8fa87053415d4fd38d748274946512c5"), ("tirzepatide", "b7108540d5ce4bd799a829a27826226b"),
+               ("retatrutide", "aad7271cb06f468385c56fd59243d484"), ("survodutide", "e9e10798526d4e56800ca9cdcc777dfe")):
+    SKOOL_LESSONS[_s] = ("The Ultimate GLP Course", f"{_GLP}?md={_m}")
 for _k in ("healing", "gh", "hormone", "immune", "skin"):
     CATEGORIES[_k]["url"] = _PB
 CATEGORIES["glp"]["url"] = _GLP
