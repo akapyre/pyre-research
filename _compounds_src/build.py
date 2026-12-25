@@ -20,6 +20,13 @@ sys.path.insert(0, HERE)
 import data  # noqa: E402
 
 REFS = json.load(open(os.path.join(HERE, "refs.json"), encoding="utf-8"))
+# Extra compound batches live in extra/batch*.py (NEW_COMPOUNDS, NEW_REFS, NEW_WEB_REFS).
+import glob, runpy  # noqa: E402
+for _f in sorted(glob.glob(os.path.join(HERE, "extra", "batch*.py"))):
+    _d = runpy.run_path(_f)
+    data.COMPOUNDS.extend(_d["NEW_COMPOUNDS"])
+    REFS.update(_d["NEW_REFS"])
+    data.WEB_REFS.update(_d["NEW_WEB_REFS"])
 BY_SLUG = {c["slug"]: c for c in data.COMPOUNDS}
 TODAY = date.today()
 E = html.escape
@@ -277,9 +284,9 @@ def index_page():
                      for k, v in reversed(list(data.EVIDENCE.items())))
     body = f"""
 <header class="lib-hero wrap">
-  <p class="kicker"><span class="pulse"></span>a peptide research library &middot; <b>{len(data.COMPOUNDS)}</b> compounds &middot; {nrefs} references</p>
-  <h1 class="wordmark glow">compounds<span class="dot">.</span></h1>
-  <svg class="flourish" viewBox="0 0 560 40" aria-hidden="true"><path d="M0 34 H200 Q240 34 262 18 L280 6 L298 18 Q320 34 360 34 H560"/><circle cx="280" cy="6" r="3.5"/><circle cx="120" cy="34" r="3"/><circle cx="452" cy="34" r="2.5"/></svg>
+  <p class="kicker"><span class="pulse"></span>pyre // research library &middot; <b>{len(data.COMPOUNDS)}</b> compounds &middot; {nrefs} references</p>
+  <h1 class="index-title"><span class="solid glow">The Compound</span> <span class="outline">Index</span></h1>
+  <svg class="beads" viewBox="0 0 420 34" aria-hidden="true"><path d="M10 17 L70 9 L130 25 L190 9 L250 25 L310 9 L370 25 L410 17"/><circle cx="10" cy="17" r="3"/><circle cx="70" cy="9" r="5"/><circle cx="130" cy="25" r="5"/><circle cx="190" cy="9" r="5"/><circle cx="250" cy="25" r="5"/><circle cx="310" cy="9" r="5"/><circle cx="370" cy="25" r="5"/><circle cx="410" cy="17" r="3"/></svg>
   <p class="lib-sub">what each compound is, how it works, and what the published studies actually show. every claim is cited.</p>
   <label class="search">
     <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>

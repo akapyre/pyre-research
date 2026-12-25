@@ -20,6 +20,10 @@ CATEGORIES = {
     "energy": {"icon": "zap", "glow": "#facc15", "label": "Mitochondria & energy", "course": "The Full Energy Course", "url": SKOOL_CLASSROOM},
     "nootropic": {"icon": "brain", "glow": "#a78bfa", "label": "Nootropics & mood", "course": "Nootropics 101", "url": SKOOL_CLASSROOM},
     "bioregulator": {"icon": "dna", "glow": "#60a5fa", "label": "Bioregulators & longevity", "course": "Bioregulators 101", "url": SKOOL_CLASSROOM},
+    "fatloss": {"icon": "flame", "glow": "#fb923c", "label": "Fat loss", "course": "Fat Loss", "url": SKOOL_CLASSROOM},
+    "hormone": {"icon": "heart", "glow": "#f472b6", "label": "Sexual health & hormones", "course": "Peptide Breakdowns", "url": SKOOL_CLASSROOM},
+    "immune": {"icon": "shield", "glow": "#38bdf8", "label": "Immune & antimicrobial", "course": "Peptide Breakdowns", "url": SKOOL_CLASSROOM},
+    "skin": {"icon": "sun", "glow": "#fcd34d", "label": "Skin & pigment", "course": "Peptide Breakdowns", "url": SKOOL_CLASSROOM},
     "gut": {"icon": "sprout", "glow": "#4ade80", "label": "Gut & inflammation", "course": "Gut Health", "url": SKOOL_CLASSROOM},
 }
 
