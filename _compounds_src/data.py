@@ -1,0 +1,515 @@
+# Compound library content for pyreresearch.com/compounds/
+#
+# Each compound becomes compounds/<slug>.html. Cite a paper inline with
+# [[PMID]] (it must be in refs.json) or [[key]] for an entry in WEB_REFS.
+# The builder numbers citations in the order they first appear.
+#
+# Keep every page educational: what it is, how it works, what studies show.
+# No vendors, sourcing, purchase links, codes, or dosing instructions.
+
+SKOOL_CLASSROOM = "https://www.skool.com/peptides-101-9175/classroom"
+SKOOL_JOIN = "https://www.skool.com/peptides-101-9175/about?ref=94d158cb9b9c4572948aa9f240f013f4"
+
+# Category -> the Peptides 101 Classroom course that goes deeper on it.
+# "url" is a placeholder (the Classroom home) until the exact course or
+# lesson link is filled in.
+CATEGORIES = {
+    "healing": {"label": "Healing & recovery", "course": "Peptide Breakdowns", "url": SKOOL_CLASSROOM},
+    "glp": {"label": "GLP-1 & metabolic", "course": "The Ultimate GLP Course", "url": SKOOL_CLASSROOM},
+    "gh": {"label": "Growth hormone axis", "course": "Peptide Breakdowns", "url": SKOOL_CLASSROOM},
+    "energy": {"label": "Mitochondria & energy", "course": "The Full Energy Course", "url": SKOOL_CLASSROOM},
+    "nootropic": {"label": "Nootropics & mood", "course": "Nootropics 101", "url": SKOOL_CLASSROOM},
+    "bioregulator": {"label": "Bioregulators & longevity", "course": "Bioregulators 101", "url": SKOOL_CLASSROOM},
+    "gut": {"label": "Gut & inflammation", "course": "Gut Health", "url": SKOOL_CLASSROOM},
+}
+
+# Evidence levels, strongest first.
+EVIDENCE = {
+    "approved": {"label": "Approved drug", "tone": "strong",
+                 "desc": "Approved by the FDA for at least one medical use."},
+    "trials": {"label": "Human trials", "tone": "good",
+               "desc": "Tested in randomized human trials, but not approved for any use."},
+    "limited": {"label": "Limited human data", "tone": "mid",
+                "desc": "Mostly animal and lab work, with only small or uncontrolled human studies."},
+    "preclinical": {"label": "Animal & lab only", "tone": "low",
+                    "desc": "No published human trials. Results come from cells and animals."},
+}
+
+WEB_REFS = {
+    "fda-forzinity": {
+        "title": "FDA grants accelerated approval to first treatment for Barth syndrome",
+        "source": "U.S. Food and Drug Administration press release", "year": "2025",
+        "url": "https://www.fda.gov/news-events/press-announcements/fda-grants-accelerated-approval-first-treatment-barth-syndrome",
+    },
+    "fda-bulks": {
+        "title": "Certain bulk drug substances for use in compounding that may present significant safety risks",
+        "source": "U.S. Food and Drug Administration", "year": "2026",
+        "url": "https://www.fda.gov/drugs/human-drug-compounding/certain-bulk-drug-substances-use-compounding-may-present-significant-safety-risks",
+    },
+}
+
+COMPOUNDS = [
+    # ---------------------------------------------------------------- healing
+    {
+        "slug": "bpc-157", "name": "BPC-157", "aka": ["Body Protection Compound 157", "PL 14736"],
+        "category": "healing", "evidence": "limited",
+        "kind": "Synthetic peptide, 15 amino acids",
+        "status": "Not approved for any human use",
+        "tagline": "A gastric-derived peptide with a large animal literature on tendon, ligament and gut healing, and almost no controlled human data.",
+        "overview": [
+            "BPC-157 is a 15-amino-acid peptide based on a sequence found in a protein in human gastric juice. Most of what is known about it comes from one research group in Zagreb and a long series of rat studies on tendon, ligament, muscle and gut injury [[30915550]].",
+            "Recent systematic and narrative reviews agree on the same picture: consistent positive results in animals, very little human evidence, and no clinical safety data [[40756949]] [[40789979]].",
+        ],
+        "mechanism": [
+            "Reviews describe activity on several overlapping repair pathways rather than one receptor. The most cited is increased VEGFR2 signaling and nitric oxide production through the Akt-eNOS axis, which supports new blood vessel growth in poorly supplied tissue like tendon [[40789979]].",
+            "It is also reported to activate ERK1/2 signaling and fibroblast activity, and to have anti-inflammatory effects in animal injury models [[40789979]].",
+        ],
+        "findings": [
+            "Animal models of tendon, ligament and muscle injury show faster and more complete healing with BPC-157 [[30915550]].",
+            "A 2025 systematic review of orthopaedic sports medicine use found only level IV and V evidence (case series and expert opinion) in humans [[40756949]].",
+            "The largest human report is a retrospective series of 16 patients with knee pain, where 14 reported relief. It had no control group [[34324435]].",
+        ],
+        "safety": [
+            "No clinical safety data in humans have been published [[40756949]].",
+            "Reviewers flag risks from unregulated manufacturing and contamination, and note it is banned in tested sport [[40756949]].",
+            "Because it promotes blood vessel growth, some reviewers raise a theoretical concern about use alongside existing tumors. This has not been studied [[40789979]].",
+        ],
+        "related": ["tb-500", "kpv", "ghk-cu"],
+    },
+    {
+        "slug": "tb-500", "name": "TB-500", "aka": ["Thymosin beta-4 fragment", "LKKTETQ"],
+        "category": "healing", "evidence": "preclinical",
+        "kind": "Synthetic fragment of thymosin beta-4",
+        "status": "Not approved for any human use",
+        "tagline": "A short fragment of thymosin beta-4, a natural actin-binding protein studied for wound and eye healing.",
+        "overview": [
+            "Thymosin beta-4 (Tβ4) is a 43-amino-acid protein found in almost every cell, especially platelets. It binds actin, the protein that lets cells move and change shape [[17468232]].",
+            "TB-500 is the name used for a short synthetic piece of Tβ4 (the LKKTETQ sequence) [[fda-bulks]]. Almost all published research is on the full Tβ4 protein, not this fragment, so results should not be assumed to carry over.",
+        ],
+        "mechanism": [
+            "Tβ4 sequesters actin and helps cells migrate into a wound. It is also reported to promote new blood vessel growth, reduce inflammation and reduce cell death [[19668473]] [[35462518]].",
+            "Researchers note that the exact mechanisms behind its effects outside the cell are still poorly understood [[17468232]].",
+        ],
+        "findings": [
+            "In corneal injury models, Tβ4 sped up wound closure and reduced inflammation [[19668473]].",
+            "Full-length Tβ4 eye drops progressed into human clinical testing for dry eye and other ocular surface disorders [[30063853]].",
+            "Reviews of skin wounds, burns and ulcers report benefits in animals and early clinical work with the full protein [[35462518]].",
+        ],
+        "safety": [
+            "There are no published human safety studies on the TB-500 fragment itself.",
+            "It is prohibited in tested sport.",
+        ],
+        "related": ["bpc-157", "ghk-cu"],
+    },
+    {
+        "slug": "ghk-cu", "name": "GHK-Cu", "aka": ["Copper peptide", "Glycyl-L-histidyl-L-lysine copper"],
+        "category": "healing", "evidence": "limited",
+        "kind": "Naturally occurring tripeptide bound to copper",
+        "status": "Used in cosmetics; not approved as a drug",
+        "tagline": "A copper-binding tripeptide found in human blood, best known from skin care and wound-healing research.",
+        "overview": [
+            "GHK is a three-amino-acid peptide (glycine, histidine, lysine) found in human plasma, saliva and urine. It binds copper strongly, and the copper complex is called GHK-Cu [[35083444]].",
+            "Its levels in blood fall with age, which is part of why it is studied as an anti-aging and skin-repair molecule [[35083444]].",
+        ],
+        "mechanism": [
+            "GHK-Cu supports tissue remodeling: it stimulates collagen and other skin matrix proteins and has antioxidant and anti-inflammatory effects in lab and animal studies [[35083444]].",
+            "Gene-expression analyses suggest GHK can shift the activity of thousands of human genes, which reviewers describe as moving cells toward a healthier profile [[26236730]].",
+        ],
+        "findings": [
+            "In cosmetic studies, products with GHK-Cu improved skin firmness, elasticity, fine lines and photodamage [[26236730]].",
+            "Wound-healing benefits have been shown in rats, mice and pigs [[26236730]].",
+            "Early mouse work suggests GHK may partly reverse age-related cognitive decline, but this is preliminary [[35083444]].",
+            "GHK-Cu does not pass through skin easily. Microneedle pre-treatment greatly increased how much reached deeper skin layers in one study [[25690343]].",
+        ],
+        "safety": [
+            "Topical use in cosmetics has a long track record. Injected use has not been studied in controlled human trials.",
+        ],
+        "related": ["bpc-157", "tb-500", "epitalon"],
+    },
+    {
+        "slug": "kpv", "name": "KPV", "aka": ["Lys-Pro-Val", "alpha-MSH (11-13)"],
+        "category": "gut", "evidence": "preclinical",
+        "kind": "Tripeptide from the tail of alpha-MSH",
+        "status": "Not approved for any human use",
+        "tagline": "A three-amino-acid fragment of alpha-MSH studied for calming gut inflammation in colitis models.",
+        "overview": [
+            "KPV is the last three amino acids (lysine, proline, valine) of alpha-melanocyte-stimulating hormone, a natural anti-inflammatory hormone [[18061177]].",
+            "Research has focused on inflammatory bowel disease, mostly in mouse and rat colitis models [[18061177]] [[28143741]].",
+        ],
+        "mechanism": [
+            "KPV is carried into gut lining and immune cells by PepT1, a transporter that becomes more active in inflamed colon tissue [[18061177]].",
+            "Inside cells it blocks NF-κB and MAP kinase inflammatory signaling, lowering inflammatory cytokines at very low concentrations [[18061177]].",
+        ],
+        "findings": [
+            "Given in drinking water, KPV reduced the severity of chemically induced colitis in mice [[18061177]].",
+            "Delivering KPV in targeted nanoparticles helped gut lining heal and reduced inflammation in a mouse colitis model [[28143741]].",
+            "KPV breaks down quickly. A stabilizing hydrogel improved its effect when given rectally in rats [[34547895]].",
+        ],
+        "safety": [
+            "No human clinical trials have been published, so human safety is unknown.",
+        ],
+        "related": ["bpc-157", "selank"],
+    },
+    # -------------------------------------------------------------------- glp
+    {
+        "slug": "semaglutide", "name": "Semaglutide", "aka": ["Wegovy", "Ozempic", "Rybelsus"],
+        "category": "glp", "evidence": "approved",
+        "kind": "GLP-1 receptor agonist",
+        "status": "FDA-approved (type 2 diabetes, chronic weight management)",
+        "tagline": "The once-weekly GLP-1 drug behind the modern weight-loss era, with large outcome trials behind it.",
+        "overview": [
+            "Semaglutide is a long-acting version of GLP-1, a gut hormone released after eating. It is approved for type 2 diabetes and for chronic weight management.",
+            "In the STEP 1 trial of 1,961 adults with overweight or obesity, weekly semaglutide led to an average 14.9% weight loss over 68 weeks, compared with 2.4% on placebo [[33567185]].",
+        ],
+        "mechanism": [
+            "It activates GLP-1 receptors in the pancreas (more insulin when glucose is high, less glucagon), the stomach (slower emptying) and the brain (less appetite and food reward).",
+        ],
+        "findings": [
+            "STEP 1: 86% of people on semaglutide lost at least 5% of body weight, versus 32% on placebo [[33567185]].",
+            "A pooled analysis of four trials found semaglutide lowered the risk of cardiovascular death or worsening heart failure in people with heart failure with preserved ejection fraction [[39222642]].",
+            "A post hoc analysis of the STEP trials found no increase in depression or suicidal thoughts compared with placebo [[39226070]].",
+        ],
+        "safety": [
+            "Nausea, vomiting, diarrhea and constipation are the most common side effects, mostly while the dose is being increased [[33567185]].",
+            "Prescribing information lists warnings including pancreatitis, gallbladder disease and a boxed warning on thyroid C-cell tumors seen in rodents.",
+        ],
+        "related": ["tirzepatide", "cagrilintide", "retatrutide", "amycretin"],
+    },
+    {
+        "slug": "tirzepatide", "name": "Tirzepatide", "aka": ["Zepbound", "Mounjaro"],
+        "category": "glp", "evidence": "approved",
+        "kind": "Dual GIP and GLP-1 receptor agonist",
+        "status": "FDA-approved (type 2 diabetes, chronic weight management)",
+        "tagline": "A dual GIP and GLP-1 agonist that pushed average trial weight loss past 20%.",
+        "overview": [
+            "Tirzepatide is a single molecule that activates two gut-hormone receptors, GIP and GLP-1. It is approved for type 2 diabetes and chronic weight management.",
+            "In SURMOUNT-1, adults with obesity lost 15% to 21% of body weight over 72 weeks depending on dose, compared with 3.1% on placebo [[35658024]].",
+        ],
+        "mechanism": [
+            "GLP-1 activity lowers appetite and slows stomach emptying. Adding GIP activity is thought to add to the effects on appetite, insulin release and fat tissue, though how much GIP contributes is still debated.",
+        ],
+        "findings": [
+            "SURMOUNT-1 (2,539 adults): average weight change was -15.0%, -19.5% and -20.9% across the three doses studied, versus -3.1% with placebo [[35658024]].",
+        ],
+        "safety": [
+            "Gastrointestinal side effects were the most common and mostly mild to moderate, occurring mainly during dose escalation [[35658024]].",
+            "Warnings are similar to other drugs in this class, including pancreatitis, gallbladder disease and a boxed warning on thyroid C-cell tumors in rodents.",
+        ],
+        "related": ["semaglutide", "retatrutide", "cagrilintide"],
+    },
+    {
+        "slug": "retatrutide", "name": "Retatrutide", "aka": ["LY3437943"],
+        "category": "glp", "evidence": "trials",
+        "kind": "Triple GIP, GLP-1 and glucagon receptor agonist",
+        "status": "Investigational; not approved",
+        "tagline": "A triple-hormone agonist that produced about 24% average weight loss at 48 weeks in its phase 2 trial.",
+        "overview": [
+            "Retatrutide activates three receptors: GIP, GLP-1 and glucagon. It is still in development and is not approved for any use.",
+            "In its phase 2 trial of 338 adults with obesity, the highest dose produced an average 24.2% weight loss at 48 weeks, compared with 2.1% on placebo [[37366315]].",
+        ],
+        "mechanism": [
+            "GIP and GLP-1 activity reduce appetite and improve insulin response. The added glucagon activity is thought to raise energy expenditure and increase fat burning in the liver.",
+        ],
+        "findings": [
+            "At 48 weeks, every participant on the two highest doses lost at least 5% of body weight, and 83% on the highest dose lost at least 15% [[37366315]].",
+            "Weight loss had not fully leveled off by 48 weeks at the higher doses [[37366315]].",
+        ],
+        "safety": [
+            "Gastrointestinal side effects were the most common and related to dose. Heart rate rose in a dose-dependent way and peaked around 24 weeks [[37366315]].",
+            "Larger phase 3 trials are needed to define long-term safety.",
+        ],
+        "related": ["tirzepatide", "semaglutide", "amycretin"],
+    },
+    {
+        "slug": "cagrilintide", "name": "Cagrilintide", "aka": ["CagriSema (with semaglutide)"],
+        "category": "glp", "evidence": "trials",
+        "kind": "Long-acting amylin analogue",
+        "status": "Investigational; not approved",
+        "tagline": "A long-acting amylin analogue studied mainly in combination with semaglutide as CagriSema.",
+        "overview": [
+            "Amylin is a hormone released from the pancreas alongside insulin. It signals fullness and slows stomach emptying. Cagrilintide is a long-acting, once-weekly version of it [[33894838]].",
+            "It is being developed mostly as a combination with semaglutide, called CagriSema.",
+        ],
+        "mechanism": [
+            "Cagrilintide activates amylin and calcitonin receptors in the brain, which reduces appetite through a different pathway than GLP-1. Pairing the two is meant to add their effects together [[33894838]].",
+        ],
+        "findings": [
+            "REDEFINE 1 (3,417 adults with overweight or obesity): cagrilintide plus semaglutide led to an average 20.4% weight loss at 68 weeks, versus 3.0% with placebo [[40544433]].",
+            "REDEFINE 2 (adults with obesity and type 2 diabetes): average weight loss was 13.7% versus 3.4% with placebo [[40544432]].",
+            "In REDEFINE 1, the combination produced more weight loss than either drug alone [[40544433]].",
+        ],
+        "safety": [
+            "Gastrointestinal side effects were the most common, similar to GLP-1 drugs [[40544433]].",
+        ],
+        "related": ["semaglutide", "amycretin", "tirzepatide"],
+    },
+    {
+        "slug": "amycretin", "name": "Amycretin", "aka": ["NNC0487-0111"],
+        "category": "glp", "evidence": "trials",
+        "kind": "Single-molecule GLP-1 and amylin receptor agonist",
+        "status": "Investigational; not approved",
+        "tagline": "One molecule that hits both GLP-1 and amylin receptors, with striking early weight-loss results.",
+        "overview": [
+            "Amycretin combines GLP-1 and amylin activity in a single molecule, rather than giving two drugs together like CagriSema [[40550231]].",
+            "It has been tested as a weekly injection and as an oral tablet in early-phase trials [[40550229]] [[40550231]].",
+        ],
+        "mechanism": [
+            "By activating both the GLP-1 and amylin receptors, it targets two separate appetite and fullness pathways at once. Rodent studies showed weight loss and improved metabolic markers [[40706446]].",
+        ],
+        "findings": [
+            "In a phase 1b/2a trial of weekly injections, average weight change was -24.3% at 36 weeks at the highest dose studied, versus -1.1% with placebo [[40550231]].",
+            "A first-in-human trial of the oral form found it safe and tolerable enough to keep studying [[40550229]].",
+        ],
+        "safety": [
+            "Gastrointestinal side effects were frequent and rose with dose, at rates similar to early studies of GLP-1 and amylin drugs. Many participants left the injection trial early [[40550231]].",
+        ],
+        "related": ["cagrilintide", "semaglutide", "retatrutide"],
+    },
+    # --------------------------------------------------------------------- gh
+    {
+        "slug": "tesamorelin", "name": "Tesamorelin", "aka": ["Egrifta"],
+        "category": "gh", "evidence": "approved",
+        "kind": "Growth hormone-releasing hormone (GHRH) analogue",
+        "status": "FDA-approved (excess abdominal fat in HIV lipodystrophy)",
+        "tagline": "The only FDA-approved GHRH analogue, used to reduce visceral belly fat in people with HIV.",
+        "overview": [
+            "Tesamorelin is a stabilized version of GHRH, the hypothalamic hormone that tells the pituitary to release growth hormone. It is approved to reduce excess abdominal fat in people with HIV-associated lipodystrophy.",
+        ],
+        "mechanism": [
+            "It binds GHRH receptors in the pituitary and increases the body's own pulsatile growth hormone release, which raises IGF-1. Growth hormone promotes breakdown of visceral fat.",
+        ],
+        "findings": [
+            "Over 52 weeks, visceral fat stayed about 18% lower than baseline and triglycerides fell, while glucose measures did not change in a clinically meaningful way [[18690162]].",
+            "When treatment stopped, visceral fat came back [[18690162]].",
+            "In people who responded, fat density on CT scans also improved, a sign of healthier fat tissue [[33756511]].",
+        ],
+        "safety": [
+            "It was generally well tolerated over 52 weeks in the trial extension [[18690162]].",
+        ],
+        "related": ["cjc-1295", "ipamorelin"],
+    },
+    {
+        "slug": "cjc-1295", "name": "CJC-1295", "aka": ["DAC:GRF", "CJC-1295 with DAC"],
+        "category": "gh", "evidence": "limited",
+        "kind": "Long-acting GHRH analogue",
+        "status": "Not approved for any human use",
+        "tagline": "A long-acting GHRH analogue that raised growth hormone and IGF-1 for days after one injection in a small human study.",
+        "overview": [
+            "CJC-1295 is a modified GHRH analogue designed to bind albumin in the blood, which makes it last far longer than natural GHRH [[16352683]].",
+            "The main published human data come from one randomized, placebo-controlled study in healthy adults [[16352683]].",
+        ],
+        "mechanism": [
+            "Like tesamorelin, it activates GHRH receptors in the pituitary to increase growth hormone release, which in turn raises IGF-1. Its albumin binding gave it an estimated half-life of about 6 to 8 days [[16352683]].",
+        ],
+        "findings": [
+            "One injection raised average growth hormone levels 2- to 10-fold for 6 days or more, and IGF-1 1.5- to 3-fold for 9 to 11 days [[16352683]].",
+            "With repeated doses, IGF-1 stayed above baseline for up to 28 days [[16352683]].",
+        ],
+        "safety": [
+            "No serious adverse reactions were reported in that study, but it was small and short [[16352683]].",
+            "It is prohibited in tested sport.",
+        ],
+        "related": ["ipamorelin", "tesamorelin"],
+    },
+    {
+        "slug": "ipamorelin", "name": "Ipamorelin", "aka": ["NNC 26-0161"],
+        "category": "gh", "evidence": "limited",
+        "kind": "Growth hormone secretagogue (ghrelin receptor agonist)",
+        "status": "Not approved for any human use",
+        "tagline": "A ghrelin-receptor agonist known for releasing growth hormone without the cortisol and prolactin spikes of older secretagogues.",
+        "overview": [
+            "Ipamorelin is a five-amino-acid peptide developed in the 1990s. It was described as the first growth hormone secretagogue selective for growth hormone [[9849822]].",
+        ],
+        "mechanism": [
+            "It activates the ghrelin receptor (GHS-R1a) in the pituitary and hypothalamus, triggering a pulse of growth hormone. This is a different receptor than GHRH analogues like CJC-1295 use [[9849822]].",
+            "Unlike GHRP-6 and GHRP-2, it did not raise ACTH or cortisol in animal studies, even at doses more than 200 times higher than needed for growth hormone release [[9849822]].",
+        ],
+        "findings": [
+            "In its original pharmacology work, ipamorelin showed growth hormone release potency similar to GHRP-6 with much better selectivity [[9849822]].",
+        ],
+        "safety": [
+            "Long-term human safety data are lacking.",
+            "It is prohibited in tested sport.",
+        ],
+        "related": ["cjc-1295", "tesamorelin"],
+    },
+    # ----------------------------------------------------------------- energy
+    {
+        "slug": "ss-31", "name": "SS-31", "aka": ["Elamipretide", "Forzinity", "Bendavia"],
+        "category": "energy", "evidence": "approved",
+        "kind": "Mitochondria-targeted tetrapeptide",
+        "status": "FDA accelerated approval (Barth syndrome, 2025)",
+        "tagline": "A mitochondria-targeting peptide that became the first approved treatment for Barth syndrome.",
+        "overview": [
+            "SS-31, developed as elamipretide, is a small peptide that concentrates in the inner membrane of mitochondria, the energy-producing parts of cells.",
+            "In September 2025 the FDA granted it accelerated approval as Forzinity, the first treatment for Barth syndrome, a rare inherited mitochondrial disease [[fda-forzinity]].",
+        ],
+        "mechanism": [
+            "It binds to the inner part of mitochondria, where it improves mitochondrial structure and function, according to the FDA's approval announcement [[fda-forzinity]].",
+        ],
+        "findings": [
+            "In a dose-escalation trial in primary mitochondrial myopathy, the highest dose improved 6-minute walk distance after 5 days [[29500292]].",
+            "A 4-week crossover trial showed a meaningful walk-test change that did not reach statistical significance [[32096613]].",
+            "The larger phase 3 MMPOWER-3 trial (218 people) did not meet its primary endpoints [[37268435]].",
+            "In dry age-related macular degeneration, it missed its main endpoints but slowed loss of one retinal layer [[39605874]].",
+        ],
+        "safety": [
+            "In MMPOWER-3 it was well tolerated, with most adverse events mild to moderate [[37268435]].",
+        ],
+        "related": ["mots-c", "slu-pp-332"],
+    },
+    {
+        "slug": "mots-c", "name": "MOTS-c", "aka": ["Mitochondrial ORF of the 12S rRNA type-c"],
+        "category": "energy", "evidence": "preclinical",
+        "kind": "Mitochondrial-derived peptide, 16 amino acids",
+        "status": "Not approved for any human use",
+        "tagline": "A peptide encoded in mitochondrial DNA that acts like an exercise signal in mouse studies.",
+        "overview": [
+            "MOTS-c is a 16-amino-acid peptide encoded in mitochondrial DNA rather than in the cell nucleus. It was discovered in 2015 [[25738459]].",
+        ],
+        "mechanism": [
+            "It mainly acts in skeletal muscle, where it slows the folate cycle and purine production. This activates AMPK, a key energy sensor that is also switched on by exercise [[25738459]].",
+        ],
+        "findings": [
+            "In mice, MOTS-c prevented age-related and high-fat-diet insulin resistance and diet-induced obesity [[25738459]].",
+            "Reviews describe research interest in aging, heart disease, insulin resistance and inflammation, all in animal or lab models [[36761202]].",
+            "In humans, blood MOTS-c levels have been measured, but not changed by treatment. One study found they rose with lipid infusion and fell with insulin [[31066084]].",
+        ],
+        "safety": [
+            "No controlled human trials of MOTS-c treatment have been published, so human safety is unknown.",
+        ],
+        "related": ["ss-31", "slu-pp-332"],
+    },
+    {
+        "slug": "slu-pp-332", "name": "SLU-PP-332", "aka": ["ERR agonist"],
+        "category": "energy", "evidence": "preclinical",
+        "kind": "Small molecule (not a peptide), ERR agonist",
+        "status": "Not approved for any human use",
+        "tagline": "A small-molecule 'exercise mimetic' that turned on endurance-training genes in mice.",
+        "overview": [
+            "SLU-PP-332 is often grouped with peptides, but it is a synthetic small molecule. It activates the estrogen-related receptors (ERRα, β and γ), which are not estrogen receptors despite the name [[37739806]].",
+        ],
+        "mechanism": [
+            "ERRs control genes for mitochondrial growth, fat burning and oxidative energy production. They drive much of how muscle adapts to aerobic exercise, so activating them mimics part of that response [[41421047]].",
+        ],
+        "findings": [
+            "In obese mice, it raised energy expenditure and fat burning, lowered fat mass and improved insulin sensitivity [[37739806]].",
+            "It improved running endurance in mice, but it is not well absorbed when taken by mouth. A newer relative, SLU-PP-915, is orally active [[41421047]].",
+        ],
+        "safety": [
+            "There are no human studies of any kind, so human safety is unknown.",
+        ],
+        "related": ["mots-c", "ss-31"],
+    },
+    # -------------------------------------------------------------- nootropic
+    {
+        "slug": "semax", "name": "Semax", "aka": ["ACTH(4-7)-Pro-Gly-Pro", "Met-Glu-His-Phe-Pro-Gly-Pro"],
+        "category": "nootropic", "evidence": "limited",
+        "kind": "Synthetic ACTH fragment analogue, 7 amino acids",
+        "status": "Registered medicine in Russia; not approved in the US",
+        "tagline": "A Russian-developed ACTH fragment used for stroke there, studied mainly for brain protection.",
+        "overview": [
+            "Semax is a seven-amino-acid peptide built from a fragment of ACTH, with a Pro-Gly-Pro tail added for stability. It has no hormonal (cortisol-raising) activity. It is used in Russia in the treatment of ischemic stroke [[34201112]].",
+        ],
+        "mechanism": [
+            "In rat stroke models, Semax shifted brain gene and protein expression toward less inflammation and cell death and more recovery activity [[34201112]] [[28255762]].",
+            "Researchers propose its protective effect works partly through communication between the nervous and immune systems [[28255762]].",
+        ],
+        "findings": [
+            "After experimental stroke in rats, it reversed many of the gene-expression changes caused by ischemia [[39767736]].",
+            "Most published work comes from Russian research groups and uses animal models. Large Western randomized trials are lacking.",
+        ],
+        "safety": [
+            "Not approved by the FDA, and long-term human safety outside Russian clinical use is not well documented.",
+        ],
+        "related": ["selank", "ce-123", "pinealon"],
+    },
+    {
+        "slug": "selank", "name": "Selank", "aka": ["TP-7", "Thr-Lys-Pro-Arg-Pro-Gly-Pro"],
+        "category": "nootropic", "evidence": "limited",
+        "kind": "Synthetic tuftsin analogue, 7 amino acids",
+        "status": "Registered medicine in Russia; not approved in the US",
+        "tagline": "A Russian anxiolytic peptide studied as an add-on to reduce anxiety and benzodiazepine side effects.",
+        "overview": [
+            "Selank is a synthetic analogue of tuftsin, a small immune peptide, with a Pro-Gly-Pro tail added for stability. It was developed in Russia as an anti-anxiety medicine.",
+        ],
+        "mechanism": [
+            "Its anxiety-reducing effect in animals is described as comparable to benzodiazepines, and researchers think the mechanisms may overlap [[28280289]].",
+            "It also has immune effects. In lab tests it suppressed IL-6 gene expression in blood cells from people with depression [[18577961]].",
+        ],
+        "findings": [
+            "In a randomized clinical study, adding Selank to phenazepam (a benzodiazepine) for anxiety disorders reduced side effects like sedation and memory problems [[26356395]].",
+            "In rats under chronic stress, Selank alone or with diazepam lowered anxiety behavior [[28280289]].",
+        ],
+        "safety": [
+            "Not approved by the FDA. Published human studies are small and mostly in Russian journals.",
+        ],
+        "related": ["semax", "kpv"],
+    },
+    {
+        "slug": "ce-123", "name": "CE-123", "aka": ["(S)-CE-123"],
+        "category": "nootropic", "evidence": "preclinical",
+        "kind": "Small molecule (not a peptide), modafinil analogue",
+        "status": "Not approved for any human use",
+        "tagline": "A modafinil-derived dopamine reuptake inhibitor that improved memory in rats.",
+        "overview": [
+            "CE-123 is a synthetic small molecule designed from modafinil to block the dopamine transporter more strongly and selectively [[31841637]].",
+        ],
+        "mechanism": [
+            "It is an atypical dopamine reuptake inhibitor: it raises dopamine in brain areas involved in memory and attention, with only a small, short effect in reward areas linked to addiction [[32443397]].",
+        ],
+        "findings": [
+            "A daily single dose improved memory learning and recall in rats, linked to increased D1 dopamine receptor levels in the hippocampus [[29410048]].",
+            "It did not trigger a behavioral marker of drug reward in rats [[32443397]].",
+        ],
+        "safety": [
+            "There are no human studies, so human safety is unknown.",
+        ],
+        "related": ["semax", "selank"],
+    },
+    # ----------------------------------------------------------- bioregulator
+    {
+        "slug": "epitalon", "name": "Epitalon", "aka": ["Epithalon", "AEDG", "Ala-Glu-Asp-Gly"],
+        "category": "bioregulator", "evidence": "preclinical",
+        "kind": "Synthetic tetrapeptide",
+        "status": "Not approved for any human use",
+        "tagline": "A four-amino-acid pineal peptide best known for activating telomerase in cell studies.",
+        "overview": [
+            "Epitalon is a four-amino-acid peptide (Ala-Glu-Asp-Gly) modeled on epithalamin, an extract of the pineal gland. Most research comes from the St. Petersburg Institute of Bioregulation and Gerontology [[40141333]].",
+        ],
+        "mechanism": [
+            "Studies report effects on melatonin production, antioxidant activity and telomerase, the enzyme that maintains telomeres at the ends of chromosomes. Reviewers say it is still unclear whether these are its only mechanisms [[40141333]].",
+        ],
+        "findings": [
+            "In human cell lines, epitalon lengthened telomeres in normal cells by raising telomerase activity [[40908429]].",
+            "In cattle embryo research, epitalon-activated telomerase improved egg maturation and embryo quality in the lab [[39788414]].",
+        ],
+        "safety": [
+            "Well-controlled human trials are lacking, so human safety and benefit are not established.",
+        ],
+        "related": ["pinealon", "ghk-cu"],
+    },
+    {
+        "slug": "pinealon", "name": "Pinealon", "aka": ["EDR peptide", "Glu-Asp-Arg"],
+        "category": "bioregulator", "evidence": "preclinical",
+        "kind": "Synthetic tripeptide",
+        "status": "Not approved for any human use",
+        "tagline": "A three-amino-acid 'brain bioregulator' that protected neurons from oxidative stress in lab studies.",
+        "overview": [
+            "Pinealon is a three-amino-acid peptide (Glu-Asp-Arg) from the same St. Petersburg bioregulator research program as epitalon [[33396470]].",
+        ],
+        "mechanism": [
+            "In cell studies it limited the build-up of reactive oxygen species and reduced cell death under oxidative stress [[21978084]].",
+            "Researchers propose it can enter cells and influence gene expression directly, affecting antioxidant enzymes and cell-death proteins [[33396470]] [[21978084]].",
+        ],
+        "findings": [
+            "It protected brain and other cells from oxidative damage in the lab [[21978084]].",
+            "In rats, it showed the strongest anti-hypoxia effect among several short peptides tested [[18546825]].",
+            "Its developers report improved memory in elderly patients, but these reports are not from large randomized trials [[33396470]].",
+        ],
+        "safety": [
+            "Human safety has not been established in controlled trials.",
+        ],
+        "related": ["epitalon", "semax"],
+    },
+]
