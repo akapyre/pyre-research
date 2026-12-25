@@ -3,194 +3,287 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Compounds Library — PYRE</title>
+<title>compounds | pyre research library</title>
 <meta name="description" content="Research summaries of peptides and related compounds: mechanism, evidence level and citations.">
 <link rel="canonical" href="https://pyreresearch.com/compounds/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://pyreresearch.com/compounds/">
-<meta property="og:title" content="Compounds Library — PYRE">
+<meta property="og:title" content="compounds | pyre research library">
 <meta property="og:description" content="Research summaries of peptides and related compounds: mechanism, evidence level and citations.">
 <meta property="og:image" content="https://pyreresearch.com/og-image.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23060509'/%3E%3Ctext x='50' y='68' font-family='Georgia, serif' font-weight='700' font-size='56' fill='%23c4b5fd' text-anchor='middle'%3EP%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="../compounds/compounds.css">
 </head>
 <body>
+<div class="bg-grid" aria-hidden="true"></div>
 <nav class="nav">
   <div class="nav-inner">
-    <a class="nav-brand" href="../index.html"><span class="nav-mark">P</span><span class="nav-brand-text">PYRE<span>.</span></span></a>
+    <a class="brand" href="../index.html">pyre<span>.</span></a>
     <div class="nav-links">
-      <a href="../index.html">Home</a>
-      <a href="../compounds/index.html">Compounds</a>
-      <a href="../calculators.html">Tools</a>
+      <a href="../index.html">home</a>
+      <a href="../compounds/index.html" class="here">compounds</a>
+      <a href="../calculators.html">tools</a>
     </div>
-    <a class="nav-cta" href="https://www.skool.com/peptides-101-9175/about?ref=94d158cb9b9c4572948aa9f240f013f4" target="_blank" rel="noopener noreferrer">Join the Skool &rarr;</a>
+    <a class="nav-cta" href="https://www.skool.com/peptides-101-9175/about?ref=94d158cb9b9c4572948aa9f240f013f4" target="_blank" rel="noopener noreferrer">join the skool <span>&rarr;</span></a>
   </div>
 </nav>
 
-<header class="lib-hero">
-  <div class="wrap">
-    <div class="eyebrow">Research library</div>
-    <h1>Compounds</h1>
-    <p class="lib-sub">Plain-English summaries of what each compound is, how it works and what published studies actually show, with every claim linked to its source.</p>
-    <div class="search-row">
-      <input id="q" type="search" placeholder="Search 20 compounds, e.g. GLP-1, tendon, mitochondria" aria-label="Search compounds">
-    </div>
-    <div class="chips" role="tablist"><button class="chip active" data-cat="all">All</button><button class="chip" data-cat="healing">Healing &amp; recovery</button><button class="chip" data-cat="glp">GLP-1 &amp; metabolic</button><button class="chip" data-cat="gh">Growth hormone axis</button><button class="chip" data-cat="energy">Mitochondria &amp; energy</button><button class="chip" data-cat="nootropic">Nootropics &amp; mood</button><button class="chip" data-cat="bioregulator">Bioregulators &amp; longevity</button><button class="chip" data-cat="gut">Gut &amp; inflammation</button></div>
-  </div>
+<header class="lib-hero wrap">
+  <p class="kicker"><span class="pulse"></span>a peptide research library &middot; <b>20</b> compounds &middot; 55 references</p>
+  <h1 class="wordmark glow">compounds<span class="dot">.</span></h1>
+  <svg class="flourish" viewBox="0 0 560 40" aria-hidden="true"><path d="M0 34 H200 Q240 34 262 18 L280 6 L298 18 Q320 34 360 34 H560"/><circle cx="280" cy="6" r="3.5"/><circle cx="120" cy="34" r="3"/><circle cx="452" cy="34" r="2.5"/></svg>
+  <p class="lib-sub">what each compound is, how it works, and what the published studies actually show. every claim is cited.</p>
+  <label class="search">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input id="q" type="search" placeholder="search compounds, effects, pathways" aria-label="Search compounds" autocomplete="off">
+    <kbd>/</kbd>
+  </label>
+  <div class="chips"><button class="chip active" data-cat="all">all <span>20</span></button><button class="chip" data-cat="healing">healing &amp; recovery <span>3</span></button><button class="chip" data-cat="glp">glp-1 &amp; metabolic <span>5</span></button><button class="chip" data-cat="gh">growth hormone axis <span>3</span></button><button class="chip" data-cat="energy">mitochondria &amp; energy <span>3</span></button><button class="chip" data-cat="nootropic">nootropics &amp; mood <span>3</span></button><button class="chip" data-cat="bioregulator">bioregulators &amp; longevity <span>2</span></button><button class="chip" data-cat="gut">gut &amp; inflammation <span>1</span></button></div>
 </header>
 <main class="wrap">
   <div class="grid" id="grid">
-    <a class="card" href="amycretin.html" data-cat="glp" data-search="amycretin nnc0487-0111 single-molecule glp-1 and amylin receptor agonist one molecule that hits both glp-1 and amylin receptors, with striking early weight-loss results.">
-      <div class="card-top"><span class="card-cat">GLP-1 &amp; metabolic</span><span class="badge tone-good">Human trials</span></div>
-      <h3>Amycretin</h3>
-      <div class="card-kind">Single-molecule GLP-1 and amylin receptor agonist</div>
-      <p>One molecule that hits both GLP-1 and amylin receptors, with striking early weight-loss results.</p>
+    <a class="card" href="amycretin.html" data-cat="glp" data-search="amycretin nnc0487-0111 single-molecule glp-1 and amylin receptor agonist one molecule that hits both glp-1 and amylin receptors, with striking early weight-loss results. glp-1 &amp; metabolic" style="--glow:#2dd4bf">
+      <div class="card-art"><div class="art-icon"><svg class="ico" width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z" />
+  <path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z" />
+  <path d="M7 21h10" />
+  <path d="M12 3v18" />
+  <path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2" /></svg></div></div>
+      <div class="card-body">
+        <span class="card-cat">glp-1 &amp; metabolic</span>
+        <h3 class="glow-soft">Amycretin <span class="arr">&rarr;</span></h3>
+        <p>One molecule that hits both GLP-1 and amylin receptors, with striking early weight-loss results.</p>
+        <span class="ladder" title="Human trials"><span class="rung on"><i></i><b>lab</b></span><span class="rung on"><i></i><b>animal</b></span><span class="rung on"><i></i><b>human</b></span><span class="rung "><i></i><b>approved</b></span></span>
+      </div>
     </a>
-    <a class="card" href="bpc-157.html" data-cat="healing" data-search="bpc-157 body protection compound 157 pl 14736 synthetic peptide, 15 amino acids a gastric-derived peptide with a large animal literature on tendon, ligament and gut healing, and almost no controlled human data.">
-      <div class="card-top"><span class="card-cat">Healing &amp; recovery</span><span class="badge tone-mid">Limited human data</span></div>
-      <h3>BPC-157</h3>
-      <div class="card-kind">Synthetic peptide, 15 amino acids</div>
-      <p>A gastric-derived peptide with a large animal literature on tendon, ligament and gut healing, and almost no controlled human data.</p>
+    <a class="card" href="bpc-157.html" data-cat="healing" data-search="bpc-157 body protection compound 157 pl 14736 synthetic peptide, 15 amino acids a gastric-derived peptide with a large animal literature on tendon, ligament and gut healing, and almost no controlled human data. healing &amp; recovery" style="--glow:#fb7185">
+      <div class="card-art"><svg class="chain" viewBox="0 0 300 120" role="img" aria-label="BPC-157 residue chain: G E P P P G K P A D D A G L V"><path d="M20.0,42.0 L57.1,22.0 L94.3,42.0 L131.4,22.0 L168.6,42.0 L205.7,22.0 L242.9,42.0 L280.0,22.0 L280.0,98.0 L242.9,78.0 L205.7,98.0 L168.6,78.0 L131.4,98.0 L94.3,78.0 L57.1,98.0"/><g><circle cx="20.0" cy="42.0" r="11"/><text x="20.0" y="45.6">G</text></g><g><circle cx="57.1" cy="22.0" r="11"/><text x="57.1" y="25.6">E</text></g><g><circle cx="94.3" cy="42.0" r="11"/><text x="94.3" y="45.6">P</text></g><g><circle cx="131.4" cy="22.0" r="11"/><text x="131.4" y="25.6">P</text></g><g><circle cx="168.6" cy="42.0" r="11"/><text x="168.6" y="45.6">P</text></g><g><circle cx="205.7" cy="22.0" r="11"/><text x="205.7" y="25.6">G</text></g><g><circle cx="242.9" cy="42.0" r="11"/><text x="242.9" y="45.6">K</text></g><g><circle cx="280.0" cy="22.0" r="11"/><text x="280.0" y="25.6">P</text></g><g><circle cx="280.0" cy="98.0" r="11"/><text x="280.0" y="101.6">A</text></g><g><circle cx="242.9" cy="78.0" r="11"/><text x="242.9" y="81.6">D</text></g><g><circle cx="205.7" cy="98.0" r="11"/><text x="205.7" y="101.6">D</text></g><g><circle cx="168.6" cy="78.0" r="11"/><text x="168.6" y="81.6">A</text></g><g><circle cx="131.4" cy="98.0" r="11"/><text x="131.4" y="101.6">G</text></g><g><circle cx="94.3" cy="78.0" r="11"/><text x="94.3" y="81.6">L</text></g><g><circle cx="57.1" cy="98.0" r="11"/><text x="57.1" y="101.6">V</text></g></svg></div>
+      <div class="card-body">
+        <span class="card-cat">healing &amp; recovery</span>
+        <h3 class="glow-soft">BPC-157 <span class="arr">&rarr;</span></h3>
+        <p>A gastric-derived peptide with a large animal literature on tendon, ligament and gut healing, and almost no controlled human data.</p>
+        <span class="ladder" title="Limited human data"><span class="rung on"><i></i><b>lab</b></span><span class="rung on"><i></i><b>animal</b></span><span class="rung half"><i></i><b>human</b></span><span class="rung "><i></i><b>approved</b></span></span>
+      </div>
     </a>
-    <a class="card" href="cagrilintide.html" data-cat="glp" data-search="cagrilintide cagrisema (with semaglutide) long-acting amylin analogue a long-acting amylin analogue studied mainly in combination with semaglutide as cagrisema.">
-      <div class="card-top"><span class="card-cat">GLP-1 &amp; metabolic</span><span class="badge tone-good">Human trials</span></div>
-      <h3>Cagrilintide</h3>
-      <div class="card-kind">Long-acting amylin analogue</div>
-      <p>A long-acting amylin analogue studied mainly in combination with semaglutide as CagriSema.</p>
+    <a class="card" href="cagrilintide.html" data-cat="glp" data-search="cagrilintide cagrisema (with semaglutide) long-acting amylin analogue a long-acting amylin analogue studied mainly in combination with semaglutide as cagrisema. glp-1 &amp; metabolic" style="--glow:#2dd4bf">
+      <div class="card-art"><div class="art-icon"><svg class="ico" width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z" />
+  <path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z" />
+  <path d="M7 21h10" />
+  <path d="M12 3v18" />
+  <path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2" /></svg></div></div>
+      <div class="card-body">
+        <span class="card-cat">glp-1 &amp; metabolic</span>
+        <h3 class="glow-soft">Cagrilintide <span class="arr">&rarr;</span></h3>
+        <p>A long-acting amylin analogue studied mainly in combination with semaglutide as CagriSema.</p>
+        <span class="ladder" title="Human trials"><span class="rung on"><i></i><b>lab</b></span><span class="rung on"><i></i><b>animal</b></span><span class="rung on"><i></i><b>human</b></span><span class="rung "><i></i><b>approved</b></span></span>
+      </div>
     </a>
-    <a class="card" href="ce-123.html" data-cat="nootropic" data-search="ce-123 (s)-ce-123 small molecule (not a peptide), modafinil analogue a modafinil-derived dopamine reuptake inhibitor that improved memory in rats.">
-      <div class="card-top"><span class="card-cat">Nootropics &amp; mood</span><span class="badge tone-low">Animal &amp; lab only</span></div>
-      <h3>CE-123</h3>
-      <div class="card-kind">Small molecule (not a peptide), modafinil analogue</div>
-      <p>A modafinil-derived dopamine reuptake inhibitor that improved memory in rats.</p>
+    <a class="card" href="ce-123.html" data-cat="nootropic" data-search="ce-123 (s)-ce-123 small molecule (not a peptide), modafinil analogue a modafinil-derived dopamine reuptake inhibitor that improved memory in rats. nootropics &amp; mood" style="--glow:#a78bfa">
+      <div class="card-art"><div class="art-icon"><svg class="ico" width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z" />
+  <path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z" />
+  <path d="M15 13a4.5 4.5 0 0 1-3-4 4.5 4.5 0 0 1-3 4" />
+  <path d="M17.599 6.5a3 3 0 0 0 .399-1.375" />
+  <path d="M6.003 5.125A3 3 0 0 0 6.401 6.5" />
+  <path d="M3.477 10.896a4 4 0 0 1 .585-.396" />
+  <path d="M19.938 10.5a4 4 0 0 1 .585.396" />
+  <path d="M6 18a4 4 0 0 1-1.967-.516" />
+  <path d="M19.967 17.484A4 4 0 0 1 18 18" /></svg></div></div>
+      <div class="card-body">
+        <span class="card-cat">nootropics &amp; mood</span>
+        <h3 class="glow-soft">CE-123 <span class="arr">&rarr;</span></h3>
+        <p>A modafinil-derived dopamine reuptake inhibitor that improved memory in rats.</p>
+        <span class="ladder" title="Animal &amp; lab only"><span class="rung on"><i></i><b>lab</b></span><span class="rung on"><i></i><b>animal</b></span><span class="rung "><i></i><b>human</b></span><span class="rung "><i></i><b>approved</b></span></span>
+      </div>
     </a>
-    <a class="card" href="cjc-1295.html" data-cat="gh" data-search="cjc-1295 dac:grf cjc-1295 with dac long-acting ghrh analogue a long-acting ghrh analogue that raised growth hormone and igf-1 for days after one injection in a small human study.">
-      <div class="card-top"><span class="card-cat">Growth hormone axis</span><span class="badge tone-mid">Limited human data</span></div>
-      <h3>CJC-1295</h3>
-      <div class="card-kind">Long-acting GHRH analogue</div>
-      <p>A long-acting GHRH analogue that raised growth hormone and IGF-1 for days after one injection in a small human study.</p>
+    <a class="card" href="cjc-1295.html" data-cat="gh" data-search="cjc-1295 dac:grf cjc-1295 with dac long-acting ghrh analogue a long-acting ghrh analogue that raised growth hormone and igf-1 for days after one injection in a small human study. growth hormone axis" style="--glow:#fbbf24">
+      <div class="card-art"><div class="art-icon"><svg class="ico" width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17" />
+  <polyline points="16 7 22 7 22 13" /></svg></div></div>
+      <div class="card-body">
+        <span class="card-cat">growth hormone axis</span>
+        <h3 class="glow-soft">CJC-1295 <span class="arr">&rarr;</span></h3>
+        <p>A long-acting GHRH analogue that raised growth hormone and IGF-1 for days after one injection in a small human study.</p>
+        <span class="ladder" title="Limited human data"><span class="rung on"><i></i><b>lab</b></span><span class="rung on"><i></i><b>animal</b></span><span class="rung half"><i></i><b>human</b></span><span class="rung "><i></i><b>approved</b></span></span>
+      </div>
     </a>
-    <a class="card" href="epitalon.html" data-cat="bioregulator" data-search="epitalon epithalon aedg ala-glu-asp-gly synthetic tetrapeptide a four-amino-acid pineal peptide best known for activating telomerase in cell studies.">
-      <div class="card-top"><span class="card-cat">Bioregulators &amp; longevity</span><span class="badge tone-low">Animal &amp; lab only</span></div>
-      <h3>Epitalon</h3>
-      <div class="card-kind">Synthetic tetrapeptide</div>
-      <p>A four-amino-acid pineal peptide best known for activating telomerase in cell studies.</p>
+    <a class="card" href="epitalon.html" data-cat="bioregulator" data-search="epitalon epithalon aedg ala-glu-asp-gly synthetic tetrapeptide a four-amino-acid pineal peptide best known for activating telomerase in cell studies. bioregulators &amp; longevity" style="--glow:#60a5fa">
+      <div class="card-art"><svg class="chain" viewBox="0 0 300 120" role="img" aria-label="Epitalon residue chain: A E D G"><path d="M84.0,70.0 L128.0,50.0 L172.0,70.0 L216.0,50.0"/><g><circle cx="84.0" cy="70.0" r="13"/><text x="84.0" y="73.6">A</text></g><g><circle cx="128.0" cy="50.0" r="13"/><text x="128.0" y="53.6">E</text></g><g><circle cx="172.0" cy="70.0" r="13"/><text x="172.0" y="73.6">D</text></g><g><circle cx="216.0" cy="50.0" r="13"/><text x="216.0" y="53.6">G</text></g></svg></div>
+      <div class="card-body">
+        <span class="card-cat">bioregulators &amp; longevity</span>
+        <h3 class="glow-soft">Epitalon <span class="arr">&rarr;</span></h3>
+        <p>A four-amino-acid pineal peptide best known for activating telomerase in cell studies.</p>
+        <span class="ladder" title="Animal &amp; lab only"><span class="rung on"><i></i><b>lab</b></span><span class="rung on"><i></i><b>animal</b></span><span class="rung "><i></i><b>human</b></span><span class="rung "><i></i><b>approved</b></span></span>
+      </div>
     </a>
-    <a class="card" href="ghk-cu.html" data-cat="healing" data-search="ghk-cu copper peptide glycyl-l-histidyl-l-lysine copper naturally occurring tripeptide bound to copper a copper-binding tripeptide found in human blood, best known from skin care and wound-healing research.">
-      <div class="card-top"><span class="card-cat">Healing &amp; recovery</span><span class="badge tone-mid">Limited human data</span></div>
-      <h3>GHK-Cu</h3>
-      <div class="card-kind">Naturally occurring tripeptide bound to copper</div>
-      <p>A copper-binding tripeptide found in human blood, best known from skin care and wound-healing research.</p>
+    <a class="card" href="ghk-cu.html" data-cat="healing" data-search="ghk-cu copper peptide glycyl-l-histidyl-l-lysine copper naturally occurring tripeptide bound to copper a copper-binding tripeptide found in human blood, best known from skin care and wound-healing research. healing &amp; recovery" style="--glow:#fb7185">
+      <div class="card-art"><svg class="chain" viewBox="0 0 300 120" role="img" aria-label="GHK-Cu residue chain: G H K Cu"><path d="M84.0,70.0 L128.0,50.0 L172.0,70.0 L216.0,50.0"/><g><circle cx="84.0" cy="70.0" r="13"/><text x="84.0" y="73.6">G</text></g><g><circle cx="128.0" cy="50.0" r="13"/><text x="128.0" y="53.6">H</text></g><g><circle cx="172.0" cy="70.0" r="13"/><text x="172.0" y="73.6">K</text></g><g><circle cx="216.0" cy="50.0" r="13"/><text x="216.0" y="53.6">Cu</text></g></svg></div>
+      <div class="card-body">
+        <span class="card-cat">healing &amp; recovery</span>
+        <h3 class="glow-soft">GHK-Cu <span class="arr">&rarr;</span></h3>
+        <p>A copper-binding tripeptide found in human blood, best known from skin care and wound-healing research.</p>
+        <span class="ladder" title="Limited human data"><span class="rung on"><i></i><b>lab</b></span><span class="rung on"><i></i><b>animal</b></span><span class="rung half"><i></i><b>human</b></span><span class="rung "><i></i><b>approved</b></span></span>
+      </div>
     </a>
-    <a class="card" href="ipamorelin.html" data-cat="gh" data-search="ipamorelin nnc 26-0161 growth hormone secretagogue (ghrelin receptor agonist) a ghrelin-receptor agonist known for releasing growth hormone without the cortisol and prolactin spikes of older secretagogues.">
-      <div class="card-top"><span class="card-cat">Growth hormone axis</span><span class="badge tone-mid">Limited human data</span></div>
-      <h3>Ipamorelin</h3>
-      <div class="card-kind">Growth hormone secretagogue (ghrelin receptor agonist)</div>
-      <p>A ghrelin-receptor agonist known for releasing growth hormone without the cortisol and prolactin spikes of older secretagogues.</p>
+    <a class="card" href="ipamorelin.html" data-cat="gh" data-search="ipamorelin nnc 26-0161 growth hormone secretagogue (ghrelin receptor agonist) a ghrelin-receptor agonist known for releasing growth hormone without the cortisol and prolactin spikes of older secretagogues. growth hormone axis" style="--glow:#fbbf24">
+      <div class="card-art"><svg class="chain" viewBox="0 0 300 120" role="img" aria-label="Ipamorelin residue chain: Aib H Nal dF K"><path d="M62.0,70.0 L106.0,50.0 L150.0,70.0 L194.0,50.0 L238.0,70.0"/><g><circle cx="62.0" cy="70.0" r="16"/><text x="62.0" y="73.6">Aib</text></g><g><circle cx="106.0" cy="50.0" r="13"/><text x="106.0" y="53.6">H</text></g><g><circle cx="150.0" cy="70.0" r="16"/><text x="150.0" y="73.6">Nal</text></g><g><circle cx="194.0" cy="50.0" r="13"/><text x="194.0" y="53.6">dF</text></g><g><circle cx="238.0" cy="70.0" r="13"/><text x="238.0" y="73.6">K</text></g></svg></div>
+      <div class="card-body">
+        <span class="card-cat">growth hormone axis</span>
+        <h3 class="glow-soft">Ipamorelin <span class="arr">&rarr;</span></h3>
+        <p>A ghrelin-receptor agonist known for releasing growth hormone without the cortisol and prolactin spikes of older secretagogues.</p>
+        <span class="ladder" title="Limited human data"><span class="rung on"><i></i><b>lab</b></span><span class="rung on"><i></i><b>animal</b></span><span class="rung half"><i></i><b>human</b></span><span class="rung "><i></i><b>approved</b></span></span>
+      </div>
     </a>
-    <a class="card" href="kpv.html" data-cat="gut" data-search="kpv lys-pro-val alpha-msh (11-13) tripeptide from the tail of alpha-msh a three-amino-acid fragment of alpha-msh studied for calming gut inflammation in colitis models.">
-      <div class="card-top"><span class="card-cat">Gut &amp; inflammation</span><span class="badge tone-low">Animal &amp; lab only</span></div>
-      <h3>KPV</h3>
-      <div class="card-kind">Tripeptide from the tail of alpha-MSH</div>
-      <p>A three-amino-acid fragment of alpha-MSH studied for calming gut inflammation in colitis models.</p>
+    <a class="card" href="kpv.html" data-cat="gut" data-search="kpv lys-pro-val alpha-msh (11-13) tripeptide from the tail of alpha-msh a three-amino-acid fragment of alpha-msh studied for calming gut inflammation in colitis models. gut &amp; inflammation" style="--glow:#4ade80">
+      <div class="card-art"><svg class="chain" viewBox="0 0 300 120" role="img" aria-label="KPV residue chain: K P V"><path d="M106.0,70.0 L150.0,50.0 L194.0,70.0"/><g><circle cx="106.0" cy="70.0" r="13"/><text x="106.0" y="73.6">K</text></g><g><circle cx="150.0" cy="50.0" r="13"/><text x="150.0" y="53.6">P</text></g><g><circle cx="194.0" cy="70.0" r="13"/><text x="194.0" y="73.6">V</text></g></svg></div>
+      <div class="card-body">
+        <span class="card-cat">gut &amp; inflammation</span>
+        <h3 class="glow-soft">KPV <span class="arr">&rarr;</span></h3>
+        <p>A three-amino-acid fragment of alpha-MSH studied for calming gut inflammation in colitis models.</p>
+        <span class="ladder" title="Animal &amp; lab only"><span class="rung on"><i></i><b>lab</b></span><span class="rung on"><i></i><b>animal</b></span><span class="rung "><i></i><b>human</b></span><span class="rung "><i></i><b>approved</b></span></span>
+      </div>
     </a>
-    <a class="card" href="mots-c.html" data-cat="energy" data-search="mots-c mitochondrial orf of the 12s rrna type-c mitochondrial-derived peptide, 16 amino acids a peptide encoded in mitochondrial dna that acts like an exercise signal in mouse studies.">
-      <div class="card-top"><span class="card-cat">Mitochondria &amp; energy</span><span class="badge tone-low">Animal &amp; lab only</span></div>
-      <h3>MOTS-c</h3>
-      <div class="card-kind">Mitochondrial-derived peptide, 16 amino acids</div>
-      <p>A peptide encoded in mitochondrial DNA that acts like an exercise signal in mouse studies.</p>
+    <a class="card" href="mots-c.html" data-cat="energy" data-search="mots-c mitochondrial orf of the 12s rrna type-c mitochondrial-derived peptide, 16 amino acids a peptide encoded in mitochondrial dna that acts like an exercise signal in mouse studies. mitochondria &amp; energy" style="--glow:#facc15">
+      <div class="card-art"><svg class="chain" viewBox="0 0 300 120" role="img" aria-label="MOTS-c residue chain: M R W Q E M G Y I F Y P R K L R"><path d="M20.0,42.0 L57.1,22.0 L94.3,42.0 L131.4,22.0 L168.6,42.0 L205.7,22.0 L242.9,42.0 L280.0,22.0 L280.0,98.0 L242.9,78.0 L205.7,98.0 L168.6,78.0 L131.4,98.0 L94.3,78.0 L57.1,98.0 L20.0,78.0"/><g><circle cx="20.0" cy="42.0" r="11"/><text x="20.0" y="45.6">M</text></g><g><circle cx="57.1" cy="22.0" r="11"/><text x="57.1" y="25.6">R</text></g><g><circle cx="94.3" cy="42.0" r="11"/><text x="94.3" y="45.6">W</text></g><g><circle cx="131.4" cy="22.0" r="11"/><text x="131.4" y="25.6">Q</text></g><g><circle cx="168.6" cy="42.0" r="11"/><text x="168.6" y="45.6">E</text></g><g><circle cx="205.7" cy="22.0" r="11"/><text x="205.7" y="25.6">M</text></g><g><circle cx="242.9" cy="42.0" r="11"/><text x="242.9" y="45.6">G</text></g><g><circle cx="280.0" cy="22.0" r="11"/><text x="280.0" y="25.6">Y</text></g><g><circle cx="280.0" cy="98.0" r="11"/><text x="280.0" y="101.6">I</text></g><g><circle cx="242.9" cy="78.0" r="11"/><text x="242.9" y="81.6">F</text></g><g><circle cx="205.7" cy="98.0" r="11"/><text x="205.7" y="101.6">Y</text></g><g><circle cx="168.6" cy="78.0" r="11"/><text x="168.6" y="81.6">P</text></g><g><circle cx="131.4" cy="98.0" r="11"/><text x="131.4" y="101.6">R</text></g><g><circle cx="94.3" cy="78.0" r="11"/><text x="94.3" y="81.6">K</text></g><g><circle cx="57.1" cy="98.0" r="11"/><text x="57.1" y="101.6">L</text></g><g><circle cx="20.0" cy="78.0" r="11"/><text x="20.0" y="81.6">R</text></g></svg></div>
+      <div class="card-body">
+        <span class="card-cat">mitochondria &amp; energy</span>
+        <h3 class="glow-soft">MOTS-c <span class="arr">&rarr;</span></h3>
+        <p>A peptide encoded in mitochondrial DNA that acts like an exercise signal in mouse studies.</p>
+        <span class="ladder" title="Animal &amp; lab only"><span class="rung on"><i></i><b>lab</b></span><span class="rung on"><i></i><b>animal</b></span><span class="rung "><i></i><b>human</b></span><span class="rung "><i></i><b>approved</b></span></span>
+      </div>
     </a>
-    <a class="card" href="pinealon.html" data-cat="bioregulator" data-search="pinealon edr peptide glu-asp-arg synthetic tripeptide a three-amino-acid &#x27;brain bioregulator&#x27; that protected neurons from oxidative stress in lab studies.">
-      <div class="card-top"><span class="card-cat">Bioregulators &amp; longevity</span><span class="badge tone-low">Animal &amp; lab only</span></div>
-      <h3>Pinealon</h3>
-      <div class="card-kind">Synthetic tripeptide</div>
-      <p>A three-amino-acid &#x27;brain bioregulator&#x27; that protected neurons from oxidative stress in lab studies.</p>
+    <a class="card" href="pinealon.html" data-cat="bioregulator" data-search="pinealon edr peptide glu-asp-arg synthetic tripeptide a three-amino-acid &#x27;brain bioregulator&#x27; that protected neurons from oxidative stress in lab studies. bioregulators &amp; longevity" style="--glow:#60a5fa">
+      <div class="card-art"><svg class="chain" viewBox="0 0 300 120" role="img" aria-label="Pinealon residue chain: E D R"><path d="M106.0,70.0 L150.0,50.0 L194.0,70.0"/><g><circle cx="106.0" cy="70.0" r="13"/><text x="106.0" y="73.6">E</text></g><g><circle cx="150.0" cy="50.0" r="13"/><text x="150.0" y="53.6">D</text></g><g><circle cx="194.0" cy="70.0" r="13"/><text x="194.0" y="73.6">R</text></g></svg></div>
+      <div class="card-body">
+        <span class="card-cat">bioregulators &amp; longevity</span>
+        <h3 class="glow-soft">Pinealon <span class="arr">&rarr;</span></h3>
+        <p>A three-amino-acid &#x27;brain bioregulator&#x27; that protected neurons from oxidative stress in lab studies.</p>
+        <span class="ladder" title="Animal &amp; lab only"><span class="rung on"><i></i><b>lab</b></span><span class="rung on"><i></i><b>animal</b></span><span class="rung "><i></i><b>human</b></span><span class="rung "><i></i><b>approved</b></span></span>
+      </div>
     </a>
-    <a class="card" href="retatrutide.html" data-cat="glp" data-search="retatrutide ly3437943 triple gip, glp-1 and glucagon receptor agonist a triple-hormone agonist that produced about 24% average weight loss at 48 weeks in its phase 2 trial.">
-      <div class="card-top"><span class="card-cat">GLP-1 &amp; metabolic</span><span class="badge tone-good">Human trials</span></div>
-      <h3>Retatrutide</h3>
-      <div class="card-kind">Triple GIP, GLP-1 and glucagon receptor agonist</div>
-      <p>A triple-hormone agonist that produced about 24% average weight loss at 48 weeks in its phase 2 trial.</p>
+    <a class="card" href="retatrutide.html" data-cat="glp" data-search="retatrutide ly3437943 triple gip, glp-1 and glucagon receptor agonist a triple-hormone agonist that produced about 24% average weight loss at 48 weeks in its phase 2 trial. glp-1 &amp; metabolic" style="--glow:#2dd4bf">
+      <div class="card-art"><div class="art-icon"><svg class="ico" width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z" />
+  <path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z" />
+  <path d="M7 21h10" />
+  <path d="M12 3v18" />
+  <path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2" /></svg></div></div>
+      <div class="card-body">
+        <span class="card-cat">glp-1 &amp; metabolic</span>
+        <h3 class="glow-soft">Retatrutide <span class="arr">&rarr;</span></h3>
+        <p>A triple-hormone agonist that produced about 24% average weight loss at 48 weeks in its phase 2 trial.</p>
+        <span class="ladder" title="Human trials"><span class="rung on"><i></i><b>lab</b></span><span class="rung on"><i></i><b>animal</b></span><span class="rung on"><i></i><b>human</b></span><span class="rung "><i></i><b>approved</b></span></span>
+      </div>
     </a>
-    <a class="card" href="selank.html" data-cat="nootropic" data-search="selank tp-7 thr-lys-pro-arg-pro-gly-pro synthetic tuftsin analogue, 7 amino acids a russian anxiolytic peptide studied as an add-on to reduce anxiety and benzodiazepine side effects.">
-      <div class="card-top"><span class="card-cat">Nootropics &amp; mood</span><span class="badge tone-mid">Limited human data</span></div>
-      <h3>Selank</h3>
-      <div class="card-kind">Synthetic tuftsin analogue, 7 amino acids</div>
-      <p>A Russian anxiolytic peptide studied as an add-on to reduce anxiety and benzodiazepine side effects.</p>
+    <a class="card" href="selank.html" data-cat="nootropic" data-search="selank tp-7 thr-lys-pro-arg-pro-gly-pro synthetic tuftsin analogue, 7 amino acids a russian anxiolytic peptide studied as an add-on to reduce anxiety and benzodiazepine side effects. nootropics &amp; mood" style="--glow:#a78bfa">
+      <div class="card-art"><svg class="chain" viewBox="0 0 300 120" role="img" aria-label="Selank residue chain: T K P R P G P"><path d="M20.0,70.0 L63.3,50.0 L106.7,70.0 L150.0,50.0 L193.3,70.0 L236.7,50.0 L280.0,70.0"/><g><circle cx="20.0" cy="70.0" r="13"/><text x="20.0" y="73.6">T</text></g><g><circle cx="63.3" cy="50.0" r="13"/><text x="63.3" y="53.6">K</text></g><g><circle cx="106.7" cy="70.0" r="13"/><text x="106.7" y="73.6">P</text></g><g><circle cx="150.0" cy="50.0" r="13"/><text x="150.0" y="53.6">R</text></g><g><circle cx="193.3" cy="70.0" r="13"/><text x="193.3" y="73.6">P</text></g><g><circle cx="236.7" cy="50.0" r="13"/><text x="236.7" y="53.6">G</text></g><g><circle cx="280.0" cy="70.0" r="13"/><text x="280.0" y="73.6">P</text></g></svg></div>
+      <div class="card-body">
+        <span class="card-cat">nootropics &amp; mood</span>
+        <h3 class="glow-soft">Selank <span class="arr">&rarr;</span></h3>
+        <p>A Russian anxiolytic peptide studied as an add-on to reduce anxiety and benzodiazepine side effects.</p>
+        <span class="ladder" title="Limited human data"><span class="rung on"><i></i><b>lab</b></span><span class="rung on"><i></i><b>animal</b></span><span class="rung half"><i></i><b>human</b></span><span class="rung "><i></i><b>approved</b></span></span>
+      </div>
     </a>
-    <a class="card" href="semaglutide.html" data-cat="glp" data-search="semaglutide wegovy ozempic rybelsus glp-1 receptor agonist the once-weekly glp-1 drug behind the modern weight-loss era, with large outcome trials behind it.">
-      <div class="card-top"><span class="card-cat">GLP-1 &amp; metabolic</span><span class="badge tone-strong">Approved drug</span></div>
-      <h3>Semaglutide</h3>
-      <div class="card-kind">GLP-1 receptor agonist</div>
-      <p>The once-weekly GLP-1 drug behind the modern weight-loss era, with large outcome trials behind it.</p>
+    <a class="card" href="semaglutide.html" data-cat="glp" data-search="semaglutide wegovy ozempic rybelsus glp-1 receptor agonist the once-weekly glp-1 drug behind the modern weight-loss era, with large outcome trials behind it. glp-1 &amp; metabolic" style="--glow:#2dd4bf">
+      <div class="card-art"><div class="art-icon"><svg class="ico" width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z" />
+  <path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z" />
+  <path d="M7 21h10" />
+  <path d="M12 3v18" />
+  <path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2" /></svg></div></div>
+      <div class="card-body">
+        <span class="card-cat">glp-1 &amp; metabolic</span>
+        <h3 class="glow-soft">Semaglutide <span class="arr">&rarr;</span></h3>
+        <p>The once-weekly GLP-1 drug behind the modern weight-loss era, with large outcome trials behind it.</p>
+        <span class="ladder" title="Approved drug"><span class="rung on"><i></i><b>lab</b></span><span class="rung on"><i></i><b>animal</b></span><span class="rung on"><i></i><b>human</b></span><span class="rung on"><i></i><b>approved</b></span></span>
+      </div>
     </a>
-    <a class="card" href="semax.html" data-cat="nootropic" data-search="semax acth(4-7)-pro-gly-pro met-glu-his-phe-pro-gly-pro synthetic acth fragment analogue, 7 amino acids a russian-developed acth fragment used for stroke there, studied mainly for brain protection.">
-      <div class="card-top"><span class="card-cat">Nootropics &amp; mood</span><span class="badge tone-mid">Limited human data</span></div>
-      <h3>Semax</h3>
-      <div class="card-kind">Synthetic ACTH fragment analogue, 7 amino acids</div>
-      <p>A Russian-developed ACTH fragment used for stroke there, studied mainly for brain protection.</p>
+    <a class="card" href="semax.html" data-cat="nootropic" data-search="semax acth(4-7)-pro-gly-pro met-glu-his-phe-pro-gly-pro synthetic acth fragment analogue, 7 amino acids a russian-developed acth fragment used for stroke there, studied mainly for brain protection. nootropics &amp; mood" style="--glow:#a78bfa">
+      <div class="card-art"><svg class="chain" viewBox="0 0 300 120" role="img" aria-label="Semax residue chain: M E H F P G P"><path d="M20.0,70.0 L63.3,50.0 L106.7,70.0 L150.0,50.0 L193.3,70.0 L236.7,50.0 L280.0,70.0"/><g><circle cx="20.0" cy="70.0" r="13"/><text x="20.0" y="73.6">M</text></g><g><circle cx="63.3" cy="50.0" r="13"/><text x="63.3" y="53.6">E</text></g><g><circle cx="106.7" cy="70.0" r="13"/><text x="106.7" y="73.6">H</text></g><g><circle cx="150.0" cy="50.0" r="13"/><text x="150.0" y="53.6">F</text></g><g><circle cx="193.3" cy="70.0" r="13"/><text x="193.3" y="73.6">P</text></g><g><circle cx="236.7" cy="50.0" r="13"/><text x="236.7" y="53.6">G</text></g><g><circle cx="280.0" cy="70.0" r="13"/><text x="280.0" y="73.6">P</text></g></svg></div>
+      <div class="card-body">
+        <span class="card-cat">nootropics &amp; mood</span>
+        <h3 class="glow-soft">Semax <span class="arr">&rarr;</span></h3>
+        <p>A Russian-developed ACTH fragment used for stroke there, studied mainly for brain protection.</p>
+        <span class="ladder" title="Limited human data"><span class="rung on"><i></i><b>lab</b></span><span class="rung on"><i></i><b>animal</b></span><span class="rung half"><i></i><b>human</b></span><span class="rung "><i></i><b>approved</b></span></span>
+      </div>
     </a>
-    <a class="card" href="slu-pp-332.html" data-cat="energy" data-search="slu-pp-332 err agonist small molecule (not a peptide), err agonist a small-molecule &#x27;exercise mimetic&#x27; that turned on endurance-training genes in mice.">
-      <div class="card-top"><span class="card-cat">Mitochondria &amp; energy</span><span class="badge tone-low">Animal &amp; lab only</span></div>
-      <h3>SLU-PP-332</h3>
-      <div class="card-kind">Small molecule (not a peptide), ERR agonist</div>
-      <p>A small-molecule &#x27;exercise mimetic&#x27; that turned on endurance-training genes in mice.</p>
+    <a class="card" href="slu-pp-332.html" data-cat="energy" data-search="slu-pp-332 err agonist small molecule (not a peptide), err agonist a small-molecule &#x27;exercise mimetic&#x27; that turned on endurance-training genes in mice. mitochondria &amp; energy" style="--glow:#facc15">
+      <div class="card-art"><div class="art-icon"><svg class="ico" width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z" /></svg></div></div>
+      <div class="card-body">
+        <span class="card-cat">mitochondria &amp; energy</span>
+        <h3 class="glow-soft">SLU-PP-332 <span class="arr">&rarr;</span></h3>
+        <p>A small-molecule &#x27;exercise mimetic&#x27; that turned on endurance-training genes in mice.</p>
+        <span class="ladder" title="Animal &amp; lab only"><span class="rung on"><i></i><b>lab</b></span><span class="rung on"><i></i><b>animal</b></span><span class="rung "><i></i><b>human</b></span><span class="rung "><i></i><b>approved</b></span></span>
+      </div>
     </a>
-    <a class="card" href="ss-31.html" data-cat="energy" data-search="ss-31 elamipretide forzinity bendavia mitochondria-targeted tetrapeptide a mitochondria-targeting peptide that became the first approved treatment for barth syndrome.">
-      <div class="card-top"><span class="card-cat">Mitochondria &amp; energy</span><span class="badge tone-strong">Approved drug</span></div>
-      <h3>SS-31</h3>
-      <div class="card-kind">Mitochondria-targeted tetrapeptide</div>
-      <p>A mitochondria-targeting peptide that became the first approved treatment for Barth syndrome.</p>
+    <a class="card" href="ss-31.html" data-cat="energy" data-search="ss-31 elamipretide forzinity bendavia mitochondria-targeted tetrapeptide a mitochondria-targeting peptide that became the first approved treatment for barth syndrome. mitochondria &amp; energy" style="--glow:#facc15">
+      <div class="card-art"><svg class="chain" viewBox="0 0 300 120" role="img" aria-label="SS-31 residue chain: dR Dmt K F"><path d="M84.0,70.0 L128.0,50.0 L172.0,70.0 L216.0,50.0"/><g><circle cx="84.0" cy="70.0" r="13"/><text x="84.0" y="73.6">dR</text></g><g><circle cx="128.0" cy="50.0" r="16"/><text x="128.0" y="53.6">Dmt</text></g><g><circle cx="172.0" cy="70.0" r="13"/><text x="172.0" y="73.6">K</text></g><g><circle cx="216.0" cy="50.0" r="13"/><text x="216.0" y="53.6">F</text></g></svg></div>
+      <div class="card-body">
+        <span class="card-cat">mitochondria &amp; energy</span>
+        <h3 class="glow-soft">SS-31 <span class="arr">&rarr;</span></h3>
+        <p>A mitochondria-targeting peptide that became the first approved treatment for Barth syndrome.</p>
+        <span class="ladder" title="Approved drug"><span class="rung on"><i></i><b>lab</b></span><span class="rung on"><i></i><b>animal</b></span><span class="rung on"><i></i><b>human</b></span><span class="rung on"><i></i><b>approved</b></span></span>
+      </div>
     </a>
-    <a class="card" href="tb-500.html" data-cat="healing" data-search="tb-500 thymosin beta-4 fragment lkktetq synthetic fragment of thymosin beta-4 a short fragment of thymosin beta-4, a natural actin-binding protein studied for wound and eye healing.">
-      <div class="card-top"><span class="card-cat">Healing &amp; recovery</span><span class="badge tone-low">Animal &amp; lab only</span></div>
-      <h3>TB-500</h3>
-      <div class="card-kind">Synthetic fragment of thymosin beta-4</div>
-      <p>A short fragment of thymosin beta-4, a natural actin-binding protein studied for wound and eye healing.</p>
+    <a class="card" href="tb-500.html" data-cat="healing" data-search="tb-500 thymosin beta-4 fragment lkktetq synthetic fragment of thymosin beta-4 a short fragment of thymosin beta-4, a natural actin-binding protein studied for wound and eye healing. healing &amp; recovery" style="--glow:#fb7185">
+      <div class="card-art"><svg class="chain" viewBox="0 0 300 120" role="img" aria-label="TB-500 residue chain: L K K T E T Q"><path d="M20.0,70.0 L63.3,50.0 L106.7,70.0 L150.0,50.0 L193.3,70.0 L236.7,50.0 L280.0,70.0"/><g><circle cx="20.0" cy="70.0" r="13"/><text x="20.0" y="73.6">L</text></g><g><circle cx="63.3" cy="50.0" r="13"/><text x="63.3" y="53.6">K</text></g><g><circle cx="106.7" cy="70.0" r="13"/><text x="106.7" y="73.6">K</text></g><g><circle cx="150.0" cy="50.0" r="13"/><text x="150.0" y="53.6">T</text></g><g><circle cx="193.3" cy="70.0" r="13"/><text x="193.3" y="73.6">E</text></g><g><circle cx="236.7" cy="50.0" r="13"/><text x="236.7" y="53.6">T</text></g><g><circle cx="280.0" cy="70.0" r="13"/><text x="280.0" y="73.6">Q</text></g></svg></div>
+      <div class="card-body">
+        <span class="card-cat">healing &amp; recovery</span>
+        <h3 class="glow-soft">TB-500 <span class="arr">&rarr;</span></h3>
+        <p>A short fragment of thymosin beta-4, a natural actin-binding protein studied for wound and eye healing.</p>
+        <span class="ladder" title="Animal &amp; lab only"><span class="rung on"><i></i><b>lab</b></span><span class="rung on"><i></i><b>animal</b></span><span class="rung "><i></i><b>human</b></span><span class="rung "><i></i><b>approved</b></span></span>
+      </div>
     </a>
-    <a class="card" href="tesamorelin.html" data-cat="gh" data-search="tesamorelin egrifta growth hormone-releasing hormone (ghrh) analogue the only fda-approved ghrh analogue, used to reduce visceral belly fat in people with hiv.">
-      <div class="card-top"><span class="card-cat">Growth hormone axis</span><span class="badge tone-strong">Approved drug</span></div>
-      <h3>Tesamorelin</h3>
-      <div class="card-kind">Growth hormone-releasing hormone (GHRH) analogue</div>
-      <p>The only FDA-approved GHRH analogue, used to reduce visceral belly fat in people with HIV.</p>
+    <a class="card" href="tesamorelin.html" data-cat="gh" data-search="tesamorelin egrifta growth hormone-releasing hormone (ghrh) analogue the only fda-approved ghrh analogue, used to reduce visceral belly fat in people with hiv. growth hormone axis" style="--glow:#fbbf24">
+      <div class="card-art"><div class="art-icon"><svg class="ico" width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17" />
+  <polyline points="16 7 22 7 22 13" /></svg></div></div>
+      <div class="card-body">
+        <span class="card-cat">growth hormone axis</span>
+        <h3 class="glow-soft">Tesamorelin <span class="arr">&rarr;</span></h3>
+        <p>The only FDA-approved GHRH analogue, used to reduce visceral belly fat in people with HIV.</p>
+        <span class="ladder" title="Approved drug"><span class="rung on"><i></i><b>lab</b></span><span class="rung on"><i></i><b>animal</b></span><span class="rung on"><i></i><b>human</b></span><span class="rung on"><i></i><b>approved</b></span></span>
+      </div>
     </a>
-    <a class="card" href="tirzepatide.html" data-cat="glp" data-search="tirzepatide zepbound mounjaro dual gip and glp-1 receptor agonist a dual gip and glp-1 agonist that pushed average trial weight loss past 20%.">
-      <div class="card-top"><span class="card-cat">GLP-1 &amp; metabolic</span><span class="badge tone-strong">Approved drug</span></div>
-      <h3>Tirzepatide</h3>
-      <div class="card-kind">Dual GIP and GLP-1 receptor agonist</div>
-      <p>A dual GIP and GLP-1 agonist that pushed average trial weight loss past 20%.</p>
+    <a class="card" href="tirzepatide.html" data-cat="glp" data-search="tirzepatide zepbound mounjaro dual gip and glp-1 receptor agonist a dual gip and glp-1 agonist that pushed average trial weight loss past 20%. glp-1 &amp; metabolic" style="--glow:#2dd4bf">
+      <div class="card-art"><div class="art-icon"><svg class="ico" width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z" />
+  <path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z" />
+  <path d="M7 21h10" />
+  <path d="M12 3v18" />
+  <path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2" /></svg></div></div>
+      <div class="card-body">
+        <span class="card-cat">glp-1 &amp; metabolic</span>
+        <h3 class="glow-soft">Tirzepatide <span class="arr">&rarr;</span></h3>
+        <p>A dual GIP and GLP-1 agonist that pushed average trial weight loss past 20%.</p>
+        <span class="ladder" title="Approved drug"><span class="rung on"><i></i><b>lab</b></span><span class="rung on"><i></i><b>animal</b></span><span class="rung on"><i></i><b>human</b></span><span class="rung on"><i></i><b>approved</b></span></span>
+      </div>
     </a>
   </div>
-  <p class="empty" id="empty" hidden>No compounds match that search.</p>
-
-  <section class="levels">
-    <h2>How to read the evidence labels</h2>
-    <ul><li><span class="badge tone-strong">Approved drug</span> <span>Approved by the FDA for at least one medical use.</span></li><li><span class="badge tone-good">Human trials</span> <span>Tested in randomized human trials, but not approved for any use.</span></li><li><span class="badge tone-mid">Limited human data</span> <span>Mostly animal and lab work, with only small or uncontrolled human studies.</span></li><li><span class="badge tone-low">Animal &amp; lab only</span> <span>No published human trials. Results come from cells and animals.</span></li></ul>
+  <p class="empty" id="empty" hidden>nothing matches that search.</p>
+  <section class="panel legend">
+    <div class="mini-h">// how to read it</div>
+    <h2 class="glow-soft">the evidence ladder</h2>
+    <ul><li><span class="ladder" title="Animal &amp; lab only"><span class="rung on"><i></i><b>lab</b></span><span class="rung on"><i></i><b>animal</b></span><span class="rung "><i></i><b>human</b></span><span class="rung "><i></i><b>approved</b></span></span><span><b>Animal &amp; lab only.</b> No published human trials. Results come from cells and animals.</span></li><li><span class="ladder" title="Limited human data"><span class="rung on"><i></i><b>lab</b></span><span class="rung on"><i></i><b>animal</b></span><span class="rung half"><i></i><b>human</b></span><span class="rung "><i></i><b>approved</b></span></span><span><b>Limited human data.</b> Mostly animal and lab work, with only small or uncontrolled human studies.</span></li><li><span class="ladder" title="Human trials"><span class="rung on"><i></i><b>lab</b></span><span class="rung on"><i></i><b>animal</b></span><span class="rung on"><i></i><b>human</b></span><span class="rung "><i></i><b>approved</b></span></span><span><b>Human trials.</b> Tested in randomized human trials, but not approved for any use.</span></li><li><span class="ladder" title="Approved drug"><span class="rung on"><i></i><b>lab</b></span><span class="rung on"><i></i><b>animal</b></span><span class="rung on"><i></i><b>human</b></span><span class="rung on"><i></i><b>approved</b></span></span><span><b>Approved drug.</b> Approved by the FDA for at least one medical use.</span></li></ul>
   </section>
 </main>
 <script>
-(function () {
-  var q = document.getElementById('q'), cards = [].slice.call(document.querySelectorAll('.card'));
-  var chips = [].slice.call(document.querySelectorAll('.chip')), empty = document.getElementById('empty');
-  var cat = new URLSearchParams(location.search).get('cat') || 'all';
-  function apply() {
-    var term = q.value.trim().toLowerCase(), shown = 0;
-    cards.forEach(function (c) {
-      var ok = (cat === 'all' || c.dataset.cat === cat) && (!term || c.dataset.search.indexOf(term) !== -1);
+{
+  const q = document.getElementById('q'), cards = [...document.querySelectorAll('.card')];
+  const chips = [...document.querySelectorAll('.chip')], empty = document.getElementById('empty');
+  let cat = new URLSearchParams(location.search).get('cat') || 'all';
+  const apply = () => {
+    const term = q.value.trim().toLowerCase(); let shown = 0;
+    cards.forEach(c => {
+      const ok = (cat === 'all' || c.dataset.cat === cat) && (!term || c.dataset.search.includes(term));
       c.hidden = !ok; if (ok) shown++;
     });
-    chips.forEach(function (b) { b.classList.toggle('active', b.dataset.cat === cat); });
+    chips.forEach(b => b.classList.toggle('active', b.dataset.cat === cat));
     empty.hidden = shown !== 0;
-  }
-  chips.forEach(function (b) { b.addEventListener('click', function () { cat = b.dataset.cat; apply(); }); });
+  };
+  chips.forEach(b => b.addEventListener('click', () => { cat = b.dataset.cat; apply(); }));
   q.addEventListener('input', apply);
+  addEventListener('keydown', e => { if (e.key === '/' && document.activeElement !== q) { e.preventDefault(); q.focus(); } });
   apply();
-})();
+}
 </script>
 
 <footer>
-  <p><b>Educational use only.</b> This library summarizes published research for education. It is not medical advice, it does not recommend using any compound, and nothing here is a dosing guide. Many compounds listed are not approved for human use. Talk to a qualified healthcare professional about any health decision.</p><p><b>About the sources.</b> Every claim links to its source. Evidence labels describe how much human research exists, not whether something works or is safe for you.</p>
-  <div class="copyright">&copy; 2026 PYRE &mdash; pyreresearch.com</div>
+  <p><b>educational use only.</b> This library summarizes published research for education. It is not medical advice, it does not recommend using any compound, and nothing here is a dosing guide. Many compounds listed are not approved for human use. Talk to a qualified healthcare professional about any health decision.</p><p><b>about the sources.</b> Every claim links to its source. The evidence ladder shows how far the research has reached, not whether something works or is safe for you.</p>
+  <div class="copyright">&copy; 2026 pyre &middot; pyreresearch.com</div>
 </footer>
 </body>
 </html>

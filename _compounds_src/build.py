@@ -3,9 +3,11 @@
 
 Run from anywhere:  python3 _compounds_src/build.py
 Edit data.py (content) or refs.json (citations), then rebuild and commit.
+Category icons are from Lucide (ISC license, see icons/LICENSE-lucide).
 """
 import html
 import json
+import math
 import os
 import re
 import sys
@@ -19,24 +21,71 @@ import data  # noqa: E402
 
 REFS = json.load(open(os.path.join(HERE, "refs.json"), encoding="utf-8"))
 BY_SLUG = {c["slug"]: c for c in data.COMPOUNDS}
-REVIEWED = date.today().strftime("%b %-d, %Y")
+TODAY = date.today()
 E = html.escape
+LADDER = ["lab", "animal", "human", "approved"]
+LADDER_FILL = {"preclinical": 2, "limited": 2.5, "trials": 3, "approved": 4}
 
 FAVICON = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E"
            "%3Crect width='100' height='100' rx='22' fill='%23060509'/%3E%3Ctext x='50' y='68' "
            "font-family='Georgia, serif' font-weight='700' font-size='56' fill='%23c4b5fd' "
            "text-anchor='middle'%3EP%3C/text%3E%3C/svg%3E")
 
-DISCLAIMER = ("<p><b>Educational use only.</b> This library summarizes published research for education. "
+DISCLAIMER = ("<p><b>educational use only.</b> This library summarizes published research for education. "
               "It is not medical advice, it does not recommend using any compound, and nothing here is a dosing "
               "guide. Many compounds listed are not approved for human use. Talk to a qualified healthcare "
               "professional about any health decision.</p>"
-              "<p><b>About the sources.</b> Every claim links to its source. Evidence labels describe how much "
-              "human research exists, not whether something works or is safe for you.</p>")
+              "<p><b>about the sources.</b> Every claim links to its source. The evidence ladder shows how far the "
+              "research has reached, not whether something works or is safe for you.</p>")
 
 
-def page(title, desc, canonical, body, depth=1):
-    up = "../" * depth
+def icon(name, size=24, cls="ico"):
+    svg = open(os.path.join(HERE, "icons", name + ".svg"), encoding="utf-8").read()
+    svg = re.sub(r"<!--.*?-->", "", svg, flags=re.S)
+    inner = re.search(r"<svg[^>]*>(.*)</svg>", svg, re.S).group(1)
+    return (f'<svg class="{cls}" width="{size}" height="{size}" viewBox="0 0 24 24" fill="none" '
+            f'stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" '
+            f'aria-hidden="true">{inner.strip()}</svg>')
+
+
+def chain_svg(c, w=320, h=150):
+    """Glowing line drawing: the peptide's own residue chain, or its category icon."""
+    seq = c.get("sequence")
+    if not seq:
+        return f'<div class="art-icon">{icon(data.CATEGORIES[c["category"]]["icon"], 72)}</div>'
+    res = seq.split()
+    n = len(res)
+    rows = 1 if n <= 8 else 2
+    per = math.ceil(n / rows)
+    gap = min(44, (w - 40) / max(per - 1, 1))
+    r = 13 if n <= 8 else 11
+    pts = []
+    for i, _ in enumerate(res):
+        row, col = divmod(i, per)
+        if row % 2:
+            col = per - 1 - col
+        x = (w - gap * (per - 1)) / 2 + col * gap
+        base = h / 2 if rows == 1 else (h / 2 - 28 + row * 56)
+        y = base + (-10 if i % 2 else 10)
+        pts.append((x, y))
+    path = "M" + " L".join(f"{x:.1f},{y:.1f}" for x, y in pts)
+    nodes = "".join(
+        f'<g><circle cx="{x:.1f}" cy="{y:.1f}" r="{r if len(t) < 3 else r + 3}"/>'
+        f'<text x="{x:.1f}" y="{y + 3.6:.1f}">{E(t)}</text></g>' for (x, y), t in zip(pts, res))
+    return (f'<svg class="chain" viewBox="0 0 {w} {h}" role="img" aria-label="{E(c["name"])} residue chain: {E(seq)}">'
+            f'<path d="{path}"/>{nodes}</svg>')
+
+
+def ladder(level, big=False):
+    fill = LADDER_FILL[level]
+    cells = ""
+    for i, name in enumerate(LADDER, 1):
+        state = "on" if i <= fill else ("half" if i - 0.5 == fill else "")
+        cells += f'<span class="rung {state}"><i></i><b>{name}</b></span>'
+    return f'<span class="ladder{" big" if big else ""}" title="{E(data.EVIDENCE[level]["label"])}">{cells}</span>'
+
+
+def page(title, desc, canonical, body):
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -51,24 +100,25 @@ def page(title, desc, canonical, body, depth=1):
 <meta property="og:description" content="{E(desc)}">
 <meta property="og:image" content="https://pyreresearch.com/og-image.png">
 <link rel="icon" href="{FAVICON}">
-<link rel="stylesheet" href="{up}compounds/compounds.css">
+<link rel="stylesheet" href="../compounds/compounds.css">
 </head>
 <body>
+<div class="bg-grid" aria-hidden="true"></div>
 <nav class="nav">
   <div class="nav-inner">
-    <a class="nav-brand" href="{up}index.html"><span class="nav-mark">P</span><span class="nav-brand-text">PYRE<span>.</span></span></a>
+    <a class="brand" href="../index.html">pyre<span>.</span></a>
     <div class="nav-links">
-      <a href="{up}index.html">Home</a>
-      <a href="{up}compounds/index.html">Compounds</a>
-      <a href="{up}calculators.html">Tools</a>
+      <a href="../index.html">home</a>
+      <a href="../compounds/index.html" class="here">compounds</a>
+      <a href="../calculators.html">tools</a>
     </div>
-    <a class="nav-cta" href="{data.SKOOL_JOIN}" target="_blank" rel="noopener noreferrer">Join the Skool &rarr;</a>
+    <a class="nav-cta" href="{data.SKOOL_JOIN}" target="_blank" rel="noopener noreferrer">join the skool <span>&rarr;</span></a>
   </div>
 </nav>
 {body}
 <footer>
   {DISCLAIMER}
-  <div class="copyright">&copy; 2026 PYRE &mdash; pyreresearch.com</div>
+  <div class="copyright">&copy; 2026 pyre &middot; pyreresearch.com</div>
 </footer>
 </body>
 </html>
@@ -79,27 +129,25 @@ def ref_html(key):
     if key in data.WEB_REFS:
         r = data.WEB_REFS[key]
         return (f'{E(r["title"])}. <span class="ref-src">{E(r["source"])}, {E(r["year"])}.</span> '
-                f'<a href="{E(r["url"])}" target="_blank" rel="noopener noreferrer">Source</a>'), "Official"
+                f'<a href="{E(r["url"])}" target="_blank" rel="noopener noreferrer">source</a>'), "official", r["year"]
     r = REFS[key]
     types = r.get("types", [])
     if any("Randomized" in t for t in types):
-        tag = "Randomized trial"
+        tag = "randomized"
     elif any(t in ("Review", "Systematic Review", "Meta-Analysis") for t in types):
-        tag = "Review"
+        tag = "review"
     elif any("Clinical Trial" in t for t in types):
-        tag = "Clinical trial"
+        tag = "trial"
     else:
-        tag = "Study"
-    links = f'<a href="https://pubmed.ncbi.nlm.nih.gov/{r["pmid"]}/" target="_blank" rel="noopener noreferrer">PubMed</a>'
+        tag = "study"
+    links = f'<a href="https://pubmed.ncbi.nlm.nih.gov/{r["pmid"]}/" target="_blank" rel="noopener noreferrer">pubmed</a>'
     if r.get("doi"):
-        links += f' &middot; <a href="https://doi.org/{E(r["doi"])}" target="_blank" rel="noopener noreferrer">DOI</a>'
-    return (f'{E(r["authors"])} {E(r["title"])}. <i>{E(r["journal"])}</i>. {E(str(r["year"]))}. {links}'), tag
+        links += f' &middot; <a href="https://doi.org/{E(r["doi"])}" target="_blank" rel="noopener noreferrer">doi</a>'
+    return (f'{E(r["authors"])} {E(r["title"])}. <i>{E(r["journal"])}</i>. {E(str(r["year"]))}. {links}'), tag, r["year"]
 
 
 def render_text(text, order):
-    """Escape text and turn [[key]] markers into numbered citation links."""
-    out = []
-    pos = 0
+    out, pos = [], 0
     for m in re.finditer(r"\s*\[\[([^\]]+)\]\]", text):
         out.append(E(text[pos:m.start()]))
         key = m.group(1)
@@ -108,15 +156,15 @@ def render_text(text, order):
         if key not in order:
             order.append(key)
         n = order.index(key) + 1
-        out.append(f'<sup class="cite"><a href="#ref-{n}">[{n}]</a></sup>')
+        out.append(f'<sup class="cite"><a href="#ref-{n}">{n}</a></sup>')
         pos = m.end()
     out.append(E(text[pos:]))
     return "".join(out)
 
 
-def badge(level):
-    ev = data.EVIDENCE[level]
-    return f'<span class="badge tone-{ev["tone"]}">{E(ev["label"])}</span>'
+def head2(anchor, title, sub):
+    return (f'<div class="h2row"><h2 class="glow-soft">{title}</h2><span class="sub">{sub}</span>'
+            f'<a class="anchor" href="#{anchor}" aria-label="link to {title}">#</a></div>')
 
 
 def compound_page(c):
@@ -124,131 +172,154 @@ def compound_page(c):
     cat = data.CATEGORIES[c["category"]]
     ev = data.EVIDENCE[c["evidence"]]
 
-    def paras(items):
-        return "".join(f"<p>{render_text(t, order)}</p>" for t in items)
+    overview = "".join(f"<p>{render_text(t, order)}</p>" for t in c["overview"])
+    mechanism = "".join(f"<p>{render_text(t, order)}</p>" for t in c["mechanism"])
+    findings = "".join(f'<li><span class="mk">&rsaquo;</span><span>{render_text(t, order)}</span></li>' for t in c["findings"])
+    safety = "".join(f'<li><span class="mk">&minus;</span><span>{render_text(t, order)}</span></li>' for t in c["safety"])
 
-    def bullets(items):
-        return "<ul>" + "".join(f"<li>{render_text(t, order)}</li>" for t in items) + "</ul>"
-
-    overview = paras(c["overview"])
-    mechanism = paras(c["mechanism"])
-    findings = bullets(c["findings"])
-    safety = bullets(c["safety"])
-
-    refs = ""
+    refs, tags, years = "", [], []
     for i, key in enumerate(order, 1):
-        body, tag = ref_html(key)
+        body, tag, year = ref_html(key)
+        tags.append(tag)
+        years.append(int(year))
         refs += f'<li id="ref-{i}"><span class="ref-tag">{E(tag)}</span> {body}</li>'
+    stats = [f"{len(order)} cited"]
+    if tags.count("randomized"):
+        stats.append(f'{tags.count("randomized")} randomized')
+    if tags.count("review"):
+        stats.append(f'{tags.count("review")} review' + ("s" if tags.count("review") > 1 else ""))
+    stats.append(f"newest {max(years)}")
 
-    related = ""
-    for slug in c.get("related", []):
-        r = BY_SLUG[slug]
-        related += (f'<a class="rel-card" href="{slug}.html"><span class="rel-name">{E(r["name"])}</span>'
-                    f'<span class="rel-kind">{E(r["kind"])}</span></a>')
+    related = "".join(
+        f'<a class="rel" href="{s}.html"><span class="rel-name">{E(BY_SLUG[s]["name"])} <span>&rarr;</span></span>'
+        f'<span class="rel-kind">{E(BY_SLUG[s]["kind"])}</span></a>' for s in c.get("related", []))
 
     aka = ", ".join(c.get("aka", []))
     body = f"""
-<main class="wrap article">
-  <div class="crumbs"><a href="index.html">Compounds</a> <span>/</span> <a href="index.html?cat={c['category']}">{E(cat['label'])}</a></div>
-  <header class="article-head">
-    <h1>{E(c['name'])}</h1>
-    {f'<div class="aka">Also known as {E(aka)}</div>' if aka else ''}
-    <p class="tagline">{E(c['tagline'])}</p>
-  </header>
+<div class="secbar">
+  <div class="secbar-inner">
+    <span class="sec-name">{E(c['name'])} <em>{E(cat['label'].lower())}</em></span>
+    <nav class="sec-links"><a href="#overview" class="dot">overview</a><a href="#mechanism">mechanism</a><a href="#research">research</a><a href="#safety">safety</a><a href="#references">references</a></nav>
+  </div>
+</div>
+<main class="wrap" style="--glow:{cat['glow']}">
+  <article class="panel hero">
+    <div class="crumbs"><a class="pill" href="index.html?cat={c['category']}">&larr; {E(cat['label'].lower())}</a><span>{E(c['kind'].lower())}</span></div>
+    <h1 class="glow">{E(c['name'])}<span class="dot">.</span></h1>
+    {f'<div class="aka">also known as {E(aka)}</div>' if aka else ''}
+    <div class="hero-grid">
+      <div class="hero-col">
+        <div class="mini-h">what it is</div>
+        <p class="tagline">{E(c['tagline'])}</p>
+        <dl class="facts">
+          <div><dt>type</dt><dd>{E(c['kind'])}</dd></div>
+          <div><dt>status</dt><dd>{E(c['status'])}</dd></div>
+          <div><dt>category</dt><dd>{E(cat['label'])}</dd></div>
+        </dl>
+      </div>
+      <div class="hero-col">
+        <div class="mini-h">evidence <span>{' &middot; '.join(stats)}</span></div>
+        {ladder(c['evidence'], big=True)}
+        <p class="ev-note"><b>{E(ev['label'])}.</b> {E(ev['desc'])}</p>
+        <a class="skool-mini" href="{E(cat['url'])}" target="_blank" rel="noopener noreferrer">
+          <span><b>go deeper in peptides 101</b><small>{E(cat['course'])} &middot; skool classroom</small></span><span class="go">open &rarr;</span>
+        </a>
+      </div>
+      <div class="art">{chain_svg(c)}</div>
+    </div>
+  </article>
 
-  <section class="facts">
-    <div class="fact"><span class="k">Type</span><span class="v">{E(c['kind'])}</span></div>
-    <div class="fact"><span class="k">Category</span><span class="v">{E(cat['label'])}</span></div>
-    <div class="fact"><span class="k">Regulatory status</span><span class="v">{E(c['status'])}</span></div>
-    <div class="fact"><span class="k">Evidence level</span><span class="v">{badge(c['evidence'])}<span class="ev-desc">{E(ev['desc'])}</span></span></div>
+  <section id="overview" class="block">{head2('overview', 'overview', 'what it is, in brief')}{overview}</section>
+  <section id="mechanism" class="block">{head2('mechanism', 'mechanism', 'how it acts')}{mechanism}</section>
+  <section id="research" class="block">{head2('research', 'research', 'what the studies found')}<ul class="marks">{findings}</ul></section>
+  <section id="safety" class="block">{head2('safety', 'safety', 'risks and unknowns, not medical advice')}<ul class="marks neg">{safety}</ul></section>
+
+  <section class="panel skool-box">
+    <div class="mini-h">// go deeper</div>
+    <h2 class="glow">{E(c['name'])} in the classroom<span class="dot">.</span></h2>
+    <p>The full breakdown lives in <b>{E(cat['course'])}</b> inside Peptides 101, my Skool community, with the context and Q&amp;A that don't fit on one page.</p>
+    <a class="btn" href="{E(cat['url'])}" target="_blank" rel="noopener noreferrer">open {E(cat['course'].lower())} &rarr;</a>
   </section>
 
-  <nav class="toc">
-    <a href="#overview">Overview</a><a href="#mechanism">How it works</a><a href="#research">Research</a><a href="#safety">Safety</a><a href="#references">References</a>
-  </nav>
+  {f'<section class="block">{head2("related", "related", "same pathways or questions")}<div class="rel-grid">{related}</div></section>' if related else ''}
 
-  <section id="overview" class="block"><h2>Overview</h2>{overview}</section>
-  <section id="mechanism" class="block"><h2>How it works</h2>{mechanism}</section>
-  <section id="research" class="block"><h2>What the research shows</h2>{findings}</section>
-  <section id="safety" class="block"><h2>Safety and unknowns</h2>{safety}</section>
-
-  <section class="skool-box">
-    <div class="kicker">Go deeper in Peptides 101</div>
-    <h2>{E(c['name'])} in the Classroom</h2>
-    <p>The full breakdown lives in <b>{E(cat['course'])}</b> inside my Skool community, with the context, Q&amp;A and updates that don't fit on one page.</p>
-    <a class="btn-primary" href="{E(cat['url'])}" target="_blank" rel="noopener noreferrer">Open {E(cat['course'])} &rarr;</a>
-  </section>
-
-  {f'<section class="block"><h2>Related compounds</h2><div class="rel-grid">{related}</div></section>' if related else ''}
-
-  <section id="references" class="block refs"><h2>References</h2><ol>{refs}</ol>
-    <p class="reviewed">Last reviewed {REVIEWED}.</p>
+  <section id="references" class="block refs">{head2('references', 'references', 'every source on this page')}<ol>{refs}</ol>
+    <p class="reviewed">checked {TODAY.isoformat()}</p>
   </section>
 </main>
 """
-    desc = f"{c['name']}: {c['tagline']}"
-    return page(f"{c['name']} — PYRE Compounds Library", desc,
+    return page(f"{c['name']} | pyre compounds", f"{c['name']}: {c['tagline']}",
                 f"https://pyreresearch.com/compounds/{c['slug']}.html", body)
 
 
 def index_page():
-    chips = '<button class="chip active" data-cat="all">All</button>' + "".join(
-        f'<button class="chip" data-cat="{k}">{E(v["label"])}</button>' for k, v in data.CATEGORIES.items()
-        if any(c["category"] == k for c in data.COMPOUNDS))
-    levels = "".join(f'<li>{badge(k)} <span>{E(v["desc"])}</span></li>' for k, v in data.EVIDENCE.items())
+    counts = {k: sum(1 for c in data.COMPOUNDS if c["category"] == k) for k in data.CATEGORIES}
+    chips = f'<button class="chip active" data-cat="all">all <span>{len(data.COMPOUNDS)}</span></button>' + "".join(
+        f'<button class="chip" data-cat="{k}">{E(v["label"].lower())} <span>{counts[k]}</span></button>'
+        for k, v in data.CATEGORIES.items() if counts[k])
+    nrefs = len({k for c in data.COMPOUNDS for t in c["overview"] + c["mechanism"] + c["findings"] + c["safety"]
+                 for k in re.findall(r"\[\[([^\]]+)\]\]", t)})
     cards = ""
     for c in sorted(data.COMPOUNDS, key=lambda x: x["name"].lower()):
-        search = " ".join([c["name"], *c.get("aka", []), c["kind"], c["tagline"]]).lower()
+        cat = data.CATEGORIES[c["category"]]
+        search = " ".join([c["name"], *c.get("aka", []), c["kind"], c["tagline"], cat["label"]]).lower()
         cards += f"""
-    <a class="card" href="{c['slug']}.html" data-cat="{c['category']}" data-search="{E(search)}">
-      <div class="card-top"><span class="card-cat">{E(data.CATEGORIES[c['category']]['label'])}</span>{badge(c['evidence'])}</div>
-      <h3>{E(c['name'])}</h3>
-      <div class="card-kind">{E(c['kind'])}</div>
-      <p>{E(c['tagline'])}</p>
+    <a class="card" href="{c['slug']}.html" data-cat="{c['category']}" data-search="{E(search)}" style="--glow:{cat['glow']}">
+      <div class="card-art">{chain_svg(c, 300, 120)}</div>
+      <div class="card-body">
+        <span class="card-cat">{E(cat['label'].lower())}</span>
+        <h3 class="glow-soft">{E(c['name'])} <span class="arr">&rarr;</span></h3>
+        <p>{E(c['tagline'])}</p>
+        {ladder(c['evidence'])}
+      </div>
     </a>"""
+    legend = "".join(f'<li>{ladder(k)}<span><b>{E(v["label"])}.</b> {E(v["desc"])}</span></li>'
+                     for k, v in reversed(list(data.EVIDENCE.items())))
     body = f"""
-<header class="lib-hero">
-  <div class="wrap">
-    <div class="eyebrow">Research library</div>
-    <h1>Compounds</h1>
-    <p class="lib-sub">Plain-English summaries of what each compound is, how it works and what published studies actually show, with every claim linked to its source.</p>
-    <div class="search-row">
-      <input id="q" type="search" placeholder="Search {len(data.COMPOUNDS)} compounds, e.g. GLP-1, tendon, mitochondria" aria-label="Search compounds">
-    </div>
-    <div class="chips" role="tablist">{chips}</div>
-  </div>
+<header class="lib-hero wrap">
+  <p class="kicker"><span class="pulse"></span>a peptide research library &middot; <b>{len(data.COMPOUNDS)}</b> compounds &middot; {nrefs} references</p>
+  <h1 class="wordmark glow">compounds<span class="dot">.</span></h1>
+  <svg class="flourish" viewBox="0 0 560 40" aria-hidden="true"><path d="M0 34 H200 Q240 34 262 18 L280 6 L298 18 Q320 34 360 34 H560"/><circle cx="280" cy="6" r="3.5"/><circle cx="120" cy="34" r="3"/><circle cx="452" cy="34" r="2.5"/></svg>
+  <p class="lib-sub">what each compound is, how it works, and what the published studies actually show. every claim is cited.</p>
+  <label class="search">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input id="q" type="search" placeholder="search compounds, effects, pathways" aria-label="Search compounds" autocomplete="off">
+    <kbd>/</kbd>
+  </label>
+  <div class="chips">{chips}</div>
 </header>
 <main class="wrap">
   <div class="grid" id="grid">{cards}
   </div>
-  <p class="empty" id="empty" hidden>No compounds match that search.</p>
-
-  <section class="levels">
-    <h2>How to read the evidence labels</h2>
-    <ul>{levels}</ul>
+  <p class="empty" id="empty" hidden>nothing matches that search.</p>
+  <section class="panel legend">
+    <div class="mini-h">// how to read it</div>
+    <h2 class="glow-soft">the evidence ladder</h2>
+    <ul>{legend}</ul>
   </section>
 </main>
 <script>
-(function () {{
-  var q = document.getElementById('q'), cards = [].slice.call(document.querySelectorAll('.card'));
-  var chips = [].slice.call(document.querySelectorAll('.chip')), empty = document.getElementById('empty');
-  var cat = new URLSearchParams(location.search).get('cat') || 'all';
-  function apply() {{
-    var term = q.value.trim().toLowerCase(), shown = 0;
-    cards.forEach(function (c) {{
-      var ok = (cat === 'all' || c.dataset.cat === cat) && (!term || c.dataset.search.indexOf(term) !== -1);
+{{
+  const q = document.getElementById('q'), cards = [...document.querySelectorAll('.card')];
+  const chips = [...document.querySelectorAll('.chip')], empty = document.getElementById('empty');
+  let cat = new URLSearchParams(location.search).get('cat') || 'all';
+  const apply = () => {{
+    const term = q.value.trim().toLowerCase(); let shown = 0;
+    cards.forEach(c => {{
+      const ok = (cat === 'all' || c.dataset.cat === cat) && (!term || c.dataset.search.includes(term));
       c.hidden = !ok; if (ok) shown++;
     }});
-    chips.forEach(function (b) {{ b.classList.toggle('active', b.dataset.cat === cat); }});
+    chips.forEach(b => b.classList.toggle('active', b.dataset.cat === cat));
     empty.hidden = shown !== 0;
-  }}
-  chips.forEach(function (b) {{ b.addEventListener('click', function () {{ cat = b.dataset.cat; apply(); }}); }});
+  }};
+  chips.forEach(b => b.addEventListener('click', () => {{ cat = b.dataset.cat; apply(); }}));
   q.addEventListener('input', apply);
+  addEventListener('keydown', e => {{ if (e.key === '/' && document.activeElement !== q) {{ e.preventDefault(); q.focus(); }} }});
   apply();
-}})();
+}}
 </script>
 """
-    return page("Compounds Library — PYRE",
+    return page("compounds | pyre research library",
                 "Research summaries of peptides and related compounds: mechanism, evidence level and citations.",
                 "https://pyreresearch.com/compounds/", body)
 

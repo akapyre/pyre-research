@@ -14,13 +14,13 @@ SKOOL_JOIN = "https://www.skool.com/peptides-101-9175/about?ref=94d158cb9b9c4572
 # "url" is a placeholder (the Classroom home) until the exact course or
 # lesson link is filled in.
 CATEGORIES = {
-    "healing": {"label": "Healing & recovery", "course": "Peptide Breakdowns", "url": SKOOL_CLASSROOM},
-    "glp": {"label": "GLP-1 & metabolic", "course": "The Ultimate GLP Course", "url": SKOOL_CLASSROOM},
-    "gh": {"label": "Growth hormone axis", "course": "Peptide Breakdowns", "url": SKOOL_CLASSROOM},
-    "energy": {"label": "Mitochondria & energy", "course": "The Full Energy Course", "url": SKOOL_CLASSROOM},
-    "nootropic": {"label": "Nootropics & mood", "course": "Nootropics 101", "url": SKOOL_CLASSROOM},
-    "bioregulator": {"label": "Bioregulators & longevity", "course": "Bioregulators 101", "url": SKOOL_CLASSROOM},
-    "gut": {"label": "Gut & inflammation", "course": "Gut Health", "url": SKOOL_CLASSROOM},
+    "healing": {"icon": "bandage", "glow": "#fb7185", "label": "Healing & recovery", "course": "Peptide Breakdowns", "url": SKOOL_CLASSROOM},
+    "glp": {"icon": "scale", "glow": "#2dd4bf", "label": "GLP-1 & metabolic", "course": "The Ultimate GLP Course", "url": SKOOL_CLASSROOM},
+    "gh": {"icon": "trending-up", "glow": "#fbbf24", "label": "Growth hormone axis", "course": "Peptide Breakdowns", "url": SKOOL_CLASSROOM},
+    "energy": {"icon": "zap", "glow": "#facc15", "label": "Mitochondria & energy", "course": "The Full Energy Course", "url": SKOOL_CLASSROOM},
+    "nootropic": {"icon": "brain", "glow": "#a78bfa", "label": "Nootropics & mood", "course": "Nootropics 101", "url": SKOOL_CLASSROOM},
+    "bioregulator": {"icon": "dna", "glow": "#60a5fa", "label": "Bioregulators & longevity", "course": "Bioregulators 101", "url": SKOOL_CLASSROOM},
+    "gut": {"icon": "sprout", "glow": "#4ade80", "label": "Gut & inflammation", "course": "Gut Health", "url": SKOOL_CLASSROOM},
 }
 
 # Evidence levels, strongest first.
@@ -51,7 +51,7 @@ WEB_REFS = {
 COMPOUNDS = [
     # ---------------------------------------------------------------- healing
     {
-        "slug": "bpc-157", "name": "BPC-157", "aka": ["Body Protection Compound 157", "PL 14736"],
+        "slug": "bpc-157", "sequence": "G E P P P G K P A D D A G L V", "name": "BPC-157", "aka": ["Body Protection Compound 157", "PL 14736"],
         "category": "healing", "evidence": "limited",
         "kind": "Synthetic peptide, 15 amino acids",
         "status": "Not approved for any human use",
@@ -77,7 +77,7 @@ COMPOUNDS = [
         "related": ["tb-500", "kpv", "ghk-cu"],
     },
     {
-        "slug": "tb-500", "name": "TB-500", "aka": ["Thymosin beta-4 fragment", "LKKTETQ"],
+        "slug": "tb-500", "sequence": "L K K T E T Q", "name": "TB-500", "aka": ["Thymosin beta-4 fragment", "LKKTETQ"],
         "category": "healing", "evidence": "preclinical",
         "kind": "Synthetic fragment of thymosin beta-4",
         "status": "Not approved for any human use",
@@ -102,7 +102,7 @@ COMPOUNDS = [
         "related": ["bpc-157", "ghk-cu"],
     },
     {
-        "slug": "ghk-cu", "name": "GHK-Cu", "aka": ["Copper peptide", "Glycyl-L-histidyl-L-lysine copper"],
+        "slug": "ghk-cu", "sequence": "G H K Cu", "name": "GHK-Cu", "aka": ["Copper peptide", "Glycyl-L-histidyl-L-lysine copper"],
         "category": "healing", "evidence": "limited",
         "kind": "Naturally occurring tripeptide bound to copper",
         "status": "Used in cosmetics; not approved as a drug",
@@ -127,7 +127,7 @@ COMPOUNDS = [
         "related": ["bpc-157", "tb-500", "epitalon"],
     },
     {
-        "slug": "kpv", "name": "KPV", "aka": ["Lys-Pro-Val", "alpha-MSH (11-13)"],
+        "slug": "kpv", "sequence": "K P V", "name": "KPV", "aka": ["Lys-Pro-Val", "alpha-MSH (11-13)"],
         "category": "gut", "evidence": "preclinical",
         "kind": "Tripeptide from the tail of alpha-MSH",
         "status": "Not approved for any human use",
@@ -312,7 +312,7 @@ COMPOUNDS = [
         "related": ["ipamorelin", "tesamorelin"],
     },
     {
-        "slug": "ipamorelin", "name": "Ipamorelin", "aka": ["NNC 26-0161"],
+        "slug": "ipamorelin", "sequence": "Aib H Nal dF K", "name": "Ipamorelin", "aka": ["NNC 26-0161"],
         "category": "gh", "evidence": "limited",
         "kind": "Growth hormone secretagogue (ghrelin receptor agonist)",
         "status": "Not approved for any human use",
@@ -335,7 +335,7 @@ COMPOUNDS = [
     },
     # ----------------------------------------------------------------- energy
     {
-        "slug": "ss-31", "name": "SS-31", "aka": ["Elamipretide", "Forzinity", "Bendavia"],
+        "slug": "ss-31", "sequence": "dR Dmt K F", "name": "SS-31", "aka": ["Elamipretide", "Forzinity", "Bendavia"],
         "category": "energy", "evidence": "approved",
         "kind": "Mitochondria-targeted tetrapeptide",
         "status": "FDA accelerated approval (Barth syndrome, 2025)",
@@ -359,7 +359,7 @@ COMPOUNDS = [
         "related": ["mots-c", "slu-pp-332"],
     },
     {
-        "slug": "mots-c", "name": "MOTS-c", "aka": ["Mitochondrial ORF of the 12S rRNA type-c"],
+        "slug": "mots-c", "sequence": "M R W Q E M G Y I F Y P R K L R", "name": "MOTS-c", "aka": ["Mitochondrial ORF of the 12S rRNA type-c"],
         "category": "energy", "evidence": "preclinical",
         "kind": "Mitochondrial-derived peptide, 16 amino acids",
         "status": "Not approved for any human use",
@@ -403,7 +403,7 @@ COMPOUNDS = [
     },
     # -------------------------------------------------------------- nootropic
     {
-        "slug": "semax", "name": "Semax", "aka": ["ACTH(4-7)-Pro-Gly-Pro", "Met-Glu-His-Phe-Pro-Gly-Pro"],
+        "slug": "semax", "sequence": "M E H F P G P", "name": "Semax", "aka": ["ACTH(4-7)-Pro-Gly-Pro", "Met-Glu-His-Phe-Pro-Gly-Pro"],
         "category": "nootropic", "evidence": "limited",
         "kind": "Synthetic ACTH fragment analogue, 7 amino acids",
         "status": "Registered medicine in Russia; not approved in the US",
@@ -425,7 +425,7 @@ COMPOUNDS = [
         "related": ["selank", "ce-123", "pinealon"],
     },
     {
-        "slug": "selank", "name": "Selank", "aka": ["TP-7", "Thr-Lys-Pro-Arg-Pro-Gly-Pro"],
+        "slug": "selank", "sequence": "T K P R P G P", "name": "Selank", "aka": ["TP-7", "Thr-Lys-Pro-Arg-Pro-Gly-Pro"],
         "category": "nootropic", "evidence": "limited",
         "kind": "Synthetic tuftsin analogue, 7 amino acids",
         "status": "Registered medicine in Russia; not approved in the US",
@@ -469,7 +469,7 @@ COMPOUNDS = [
     },
     # ----------------------------------------------------------- bioregulator
     {
-        "slug": "epitalon", "name": "Epitalon", "aka": ["Epithalon", "AEDG", "Ala-Glu-Asp-Gly"],
+        "slug": "epitalon", "sequence": "A E D G", "name": "Epitalon", "aka": ["Epithalon", "AEDG", "Ala-Glu-Asp-Gly"],
         "category": "bioregulator", "evidence": "preclinical",
         "kind": "Synthetic tetrapeptide",
         "status": "Not approved for any human use",
@@ -490,7 +490,7 @@ COMPOUNDS = [
         "related": ["pinealon", "ghk-cu"],
     },
     {
-        "slug": "pinealon", "name": "Pinealon", "aka": ["EDR peptide", "Glu-Asp-Arg"],
+        "slug": "pinealon", "sequence": "E D R", "name": "Pinealon", "aka": ["EDR peptide", "Glu-Asp-Arg"],
         "category": "bioregulator", "evidence": "preclinical",
         "kind": "Synthetic tripeptide",
         "status": "Not approved for any human use",
