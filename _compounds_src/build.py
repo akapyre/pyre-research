@@ -176,6 +176,7 @@ def page(title, desc, canonical, body, cls=""):
       <a href="../index.html">home</a>
       <a href="../compounds/index.html" class="here">compounds</a>
       <a href="../stacks.html">stacks</a>
+      <a href="../interactions.html">interactions</a>
       <a href="../calculators.html">tools</a>
     </div>
     <a class="nav-cta" href="{data.SKOOL_JOIN}" target="_blank" rel="noopener noreferrer">join the skool <span>&rarr;</span></a>

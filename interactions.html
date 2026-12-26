@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Interaction Checker — PYRE</title>
+<meta name="description" content="Check two or more research compounds against published labels, studies and shared mechanisms. Every line carries its source, and no data is reported as no data.">
+
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://pyreresearch.com/interactions.html">
+<meta property="og:title" content="Interaction Checker — PYRE">
+<meta property="og:description" content="Vetted peptide sourcing, dosing guides, and the Skool community where I break it all down — run by @pyrelifts.">
+<meta property="og:image" content="https://pyreresearch.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Interaction Checker — PYRE">
+<meta name="twitter:description" content="Vetted peptide sourcing, dosing guides, and the Skool community where I break it all down — run by @pyrelifts.">
+<meta name="twitter:image" content="https://pyreresearch.com/og-image.png">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23060509'/%3E%3Ctext x='50' y='68' font-family='Georgia, serif' font-weight='700' font-size='56' fill='%23c4b5fd' text-anchor='middle'%3EP%3C/text%3E%3C/svg%3E">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,500&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+
+  :root {
+    --bg: #060509;
+    --bg-raised: #0d0b16;
+    --surface: #120f1e;
+    --surface-2: #171328;
+    --border: #231e3a;
+    --border-bright: #453a72;
+    --text: #f1eefa;
+    --text-dim: #a79fc9;
+    --text-faint: #675f8c;
+    --accent: #a78bfa;
+    --accent-bright: #c4b5fd;
+    --accent-dim: #7c5cd6;
+    --accent-glow: rgba(167, 139, 250, 0.38);
+    --gold: #facc7d;
+    --alert: #ff9966;
+    --serif: 'Fraunces', serif;
+    --sans: 'Inter', sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    margin: 0;
+    line-height: 1.5;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+  }
+
+  a { color: var(--accent-bright); text-decoration: none; }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+
+  /* ---- announcement bar ---- */
+  .announce {
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    flex-wrap: wrap; text-align: center;
+    padding: 11px 20px;
+    background: linear-gradient(90deg, rgba(255,153,102,0.1), rgba(167,139,250,0.12));
+    border-bottom: 1px solid var(--border);
+    font-size: 13.5px; color: var(--text);
+    transition: background 0.15s;
+  }
+  .announce:hover { background: linear-gradient(90deg, rgba(255,153,102,0.16), rgba(167,139,250,0.18)); text-decoration: none; }
+  .announce-tag {
+    display: inline-flex; align-items: center; gap: 5px;
+    font-family: var(--sans); font-size: 11.5px; font-weight: 700;
+    color: #1a1326; background: var(--alert);
+    padding: 3px 9px; border-radius: 999px; white-space: nowrap;
+  }
+  .announce-title { font-weight: 600; }
+  .announce-cta { font-family: var(--sans); font-weight: 600; font-size: 13px; color: var(--accent-bright); white-space: nowrap; }
+
+  /* ---- nav ---- */
+  .nav {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(6,5,9,0.82); backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-inner {
+    max-width: 1100px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; row-gap: 10px; gap: 16px;
+    padding: 14px 20px;
+  }
+  .nav-brand { display: flex; align-items: center; gap: 10px; }
+  .nav-mark {
+    width: 32px; height: 32px; border-radius: 9px; flex-shrink: 0;
+    background: linear-gradient(135deg, var(--accent-bright), var(--accent-dim));
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--serif); font-weight: 700; font-size: 16px; color: #100c1f;
+  }
+  .nav-brand-text { font-family: var(--serif); font-weight: 700; font-size: 18px; }
+  .nav-brand-text span { color: var(--accent-bright); }
+  .nav-links {
+    display: flex; align-items: center; flex-wrap: wrap; gap: 10px 22px;
+    font-family: var(--sans); font-size: 12.5px; font-weight: 600;
+    letter-spacing: 0.07em; text-transform: uppercase;
+  }
+  .nav-links a { color: var(--text-dim); transition: color 0.15s; white-space: nowrap; }
+  .nav-links a:hover { color: var(--text); text-decoration: none; }
+  @media (max-width: 680px) {
+    .nav-links { order: 3; flex-basis: 100%; justify-content: center; gap: 10px 16px; }
+  }
+  .nav-cta {
+    font-family: var(--sans); font-weight: 600; font-size: 13px;
+    color: #100c1f;
+    background: linear-gradient(135deg, var(--accent-bright), var(--accent-dim));
+    padding: 9px 16px; border-radius: 999px; white-space: nowrap;
+    box-shadow: 0 4px 18px var(--accent-glow);
+  }
+  .nav-cta:hover { filter: brightness(1.08); }
+
+  /* ---- hero ---- */
+  .hero {
+    position: relative; text-align: center;
+    padding: 70px 20px 0; overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0; z-index: 0; pointer-events: none;
+    opacity: 0.55;
+  }
+  .hero-inner { position: relative; z-index: 1; }
+
+  .hero-eyebrow {
+    font-family: var(--sans); font-weight: 700; font-size: 12.5px;
+    letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent-bright);
+  }
+  .hero-sub {
+    font-size: 16.5px; color: var(--text-dim); max-width: 540px; margin: 22px auto 0;
+  }
+
+  .hero-ctas { display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
+  .btn-primary {
+    display: inline-block;
+    font-family: var(--sans); font-weight: 700; font-size: clamp(12.5px, 3.6vw, 15px); color: #100c1f;
+    background: linear-gradient(135deg, var(--accent-bright), var(--accent-dim));
+    padding: 14px clamp(14px, 4.5vw, 26px); border-radius: 999px; box-shadow: 0 8px 26px var(--accent-glow);
+    white-space: nowrap; max-width: 100%;
+    transition: transform 0.15s, filter 0.15s;
+  }
+  .btn-primary:hover { transform: translateY(-1px); filter: brightness(1.06); }
+  .btn-secondary {
+    font-family: var(--sans); font-weight: 600; font-size: 14.5px; color: var(--text);
+    border: 1px solid var(--border-bright); padding: 13px 22px; border-radius: 999px;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .btn-secondary:hover { border-color: var(--accent); background: rgba(167,139,250,0.06); }
+
+
+  .hero-disclaimer { margin-top: 18px; font-size: 12px; color: var(--text-faint); }
+
+  /* ---- profile bar ---- */
+  .profile-bar {
+    position: relative; z-index: 1;
+    max-width: 1000px; margin: 46px auto 0;
+    background: var(--surface); border: 1px solid var(--border-bright);
+    border-radius: 22px; padding: 26px 28px;
+    box-shadow: 0 20px 60px rgba(124,92,214,0.10);
+  }
+  .profile-top { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+  .profile-avatar {
+    width: 64px; height: 64px; border-radius: 999px; object-fit: cover;
+    border: 2px solid var(--border-bright); flex-shrink: 0;
+  }
+  .profile-id { text-align: left; margin-right: auto; }
+  .profile-name { font-family: var(--serif); font-weight: 600; font-size: 17px; color: var(--text); }
+  .profile-handle { font-size: 13px; color: var(--text-faint); }
+
+  .profile-pills {
+    display: flex; flex-wrap: wrap; gap: 10px;
+  }
+  .profile-pill {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: var(--sans); font-weight: 600; font-size: 13.5px; color: var(--text);
+    background: var(--bg-raised); border: 1px solid var(--border);
+    padding: 11px 18px; border-radius: 999px; white-space: nowrap;
+    transition: border-color 0.15s, transform 0.15s;
+  }
+  .profile-pill:hover { border-color: var(--accent-dim); transform: translateY(-1px); }
+  .profile-pill.primary {
+    color: #100c1f;
+    background: linear-gradient(135deg, var(--accent-bright), var(--accent-dim));
+    border-color: transparent;
+    box-shadow: 0 6px 20px var(--accent-glow);
+  }
+  .profile-full {
+    display: block; margin-top: 14px; text-align: center;
+    font-family: var(--sans); font-weight: 600; font-size: 14px; color: var(--text);
+    border: 1px solid var(--border-bright); padding: 14px; border-radius: 14px;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .profile-full:hover { border-color: var(--accent); background: rgba(167,139,250,0.06); text-decoration: none; }
+
+  /* ---- generic section ---- */
+  .section { max-width: 1000px; margin: 80px auto 0; padding: 0 20px; }
+  .section-head {
+    display: flex; align-items: baseline; justify-content: space-between; gap: 16px;
+    margin-bottom: 22px; flex-wrap: wrap;
+  }
+  .section-head .label {
+    font-family: var(--sans); font-weight: 700; font-size: 12px;
+    letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent-bright);
+  }
+  .section-head h2 { font-family: var(--serif); font-weight: 600; font-size: 24px; margin: 6px 0 0; }
+  .section-head .view-all {
+    font-family: var(--sans); font-weight: 600; font-size: 13px; color: var(--accent-bright);
+    white-space: nowrap;
+  }
+  .section-sub { color: var(--text-dim); font-size: 14.5px; margin: 8px 0 0; }
+
+  /* ---- account cards ---- */
+  .accounts-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px;
+  }
+  @media (max-width: 680px) { .accounts-grid { grid-template-columns: 1fr; } }
+  .account-card {
+    display: flex; align-items: center; gap: 14px;
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 16px; padding: 18px 20px;
+    transition: border-color 0.15s, transform 0.15s;
+  }
+  .account-card:hover { border-color: var(--accent-dim); transform: translateY(-1px); }
+  .account-avatar { width: 48px; height: 48px; border-radius: 999px; object-fit: cover; flex-shrink: 0; }
+  .account-label {
+    font-family: var(--sans); font-weight: 700; font-size: 10.5px;
+    letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent-bright);
+  }
+  .account-title { font-family: var(--serif); font-weight: 600; font-size: 15.5px; color: var(--text); margin-top: 2px; }
+  .account-handle { font-size: 12.5px; color: var(--text-faint); margin-top: 2px; }
+  .account-arrow { margin-left: auto; color: var(--text-faint); font-size: 16px; flex-shrink: 0; }
+
+  .more-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px;
+    margin-top: 14px;
+  }
+  .more-card {
+    display: flex; align-items: center; gap: 10px;
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 14px; padding: 14px 16px;
+    transition: border-color 0.15s;
+  }
+  .more-card:hover { border-color: var(--accent-dim); }
+  .more-card svg { width: 20px; height: 20px; flex-shrink: 0; }
+  .more-card .handle { font-family: var(--sans); font-weight: 600; font-size: 13.5px; color: var(--text); }
+
+  /* ---- discount code cards ---- */
+  .codes-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px;
+  }
+  @media (max-width: 680px) { .codes-grid { grid-template-columns: 1fr; } }
+  .code-card {
+    display: flex; align-items: center; gap: 14px;
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 16px; padding: 16px 18px;
+    transition: border-color 0.15s, transform 0.15s;
+  }
+  .code-card:hover { border-color: var(--accent-dim); transform: translateY(-1px); }
+  .code-badge {
+    flex-shrink: 0; width: 44px; height: 44px; border-radius: 11px;
+    background: #f4f1fb; padding: 6px;
+  }
+  .code-badge img { width: 100%; height: 100%; object-fit: contain; }
+  .code-name { font-family: var(--serif); font-weight: 600; font-size: 15px; color: var(--text); }
+  .code-tag { font-size: 12px; color: var(--text-faint); margin-top: 1px; }
+  .code-chip {
+    display: inline-flex; align-items: center; gap: 6px; margin-top: 7px;
+    font-family: var(--sans); font-weight: 700; font-size: 11.5px; color: var(--accent-bright);
+    background: rgba(167,139,250,0.08); border: 1px solid var(--border-bright);
+    padding: 4px 9px 4px 10px; border-radius: 999px;
+  }
+  .code-chip button {
+    all: unset; cursor: pointer; display: flex; align-items: center; color: var(--text-dim);
+  }
+  .code-chip button:hover { color: var(--text); }
+  .code-chip button svg { width: 12px; height: 12px; }
+  .code-arrow { margin-left: auto; color: var(--text-faint); font-size: 15px; flex-shrink: 0; align-self: center; }
+
+  /* ---- promotions ---- */
+  .promos-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 340px)); gap: 16px;
+  }
+  .promo-card {
+    display: block; background: var(--surface); border: 1px solid var(--border);
+    border-radius: 16px; overflow: hidden;
+    transition: border-color 0.15s, transform 0.15s;
+  }
+  .promo-card:hover { border-color: var(--accent-dim); transform: translateY(-2px); }
+  .promo-card img { display: block; width: 100%; height: auto; }
+  .promo-card-body { padding: 14px 16px 16px; }
+  .promo-card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+  .promo-desc { font-size: 13px; color: var(--text-dim); margin: 0 0 10px; line-height: 1.45; }
+  .promo-cta { font-family: var(--sans); font-size: 12px; font-weight: 600; color: var(--accent-bright); }
+
+  /* ---- skool callout ---- */
+  .skool-callout {
+    max-width: 1000px; margin: 0 auto; padding: 38px 32px;
+    background: linear-gradient(145deg, rgba(167,139,250,0.14), rgba(124,92,214,0.05));
+    border: 1px solid var(--border-bright);
+    border-radius: 22px;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(124,92,214,0.12);
+  }
+  .skool-callout .kicker {
+    font-family: var(--sans); font-weight: 700; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--accent-bright);
+  }
+  .skool-callout h2 { font-family: var(--serif); font-weight: 600; font-size: clamp(22px, 3.6vw, 30px); margin: 12px 0 12px; }
+  .skool-callout p { color: var(--text-dim); max-width: 520px; margin: 0 auto 24px; font-size: 15.5px; }
+  .skool-perks {
+    display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 26px;
+  }
+  .skool-perk {
+    font-family: var(--sans); font-size: 12.5px; color: var(--text);
+    background: rgba(255,255,255,0.04); border: 1px solid var(--border);
+    padding: 7px 12px; border-radius: 999px;
+  }
+
+  /* ---- youtube ---- */
+  .yt-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 16px; align-items: start; }
+  @media (max-width: 760px) { .yt-grid { grid-template-columns: 1fr; } }
+  .yt-side { display: flex; flex-direction: column; gap: 14px; }
+  .yt-card {
+    display: block; background: var(--surface); border: 1px solid var(--border);
+    border-radius: 16px; overflow: hidden;
+    transition: border-color 0.15s, transform 0.15s;
+  }
+  .yt-card:hover { border-color: var(--accent-dim); transform: translateY(-2px); }
+  .yt-thumb-wrap { position: relative; background: var(--bg-raised); }
+  .yt-thumb-wrap img { display: block; width: 100%; aspect-ratio: 16/9; object-fit: cover; }
+  .yt-play {
+    position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  }
+  .yt-play svg {
+    width: 50px; height: 50px; filter: drop-shadow(0 4px 14px rgba(0,0,0,0.5));
+  }
+  .yt-card.small .yt-play svg { width: 36px; height: 36px; }
+  .yt-info { padding: 14px 16px; }
+  .yt-title { font-family: var(--serif); font-weight: 600; font-size: 16px; color: var(--text); line-height: 1.3; }
+  .yt-card.small .yt-title { font-size: 13.5px; }
+  .yt-date { font-size: 12px; color: var(--text-faint); margin-top: 4px; }
+
+  /* ---- tools grid ---- */
+  .tools-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px;
+  }
+  .tool-card {
+    display: block; background: var(--surface); border: 1px solid var(--border);
+    border-radius: 16px; padding: 20px;
+    transition: border-color 0.15s, transform 0.15s;
+  }
+  .tool-card:hover { border-color: var(--accent-dim); transform: translateY(-1px); }
+  .tool-icon {
+    width: 42px; height: 42px; border-radius: 11px;
+    background: rgba(167,139,250,0.08); border: 1px solid var(--border-bright);
+    display: flex; align-items: center; justify-content: center; font-size: 19px;
+    margin-bottom: 14px;
+  }
+  .tool-name { font-family: var(--serif); font-weight: 600; font-size: 15.5px; color: var(--text); }
+
+  /* ---- follow strip ---- */
+  .follow-panel {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 22px; padding: 26px 22px 24px; text-align: center;
+  }
+  .follow-title { font-family: var(--serif); font-weight: 600; font-size: 20px; margin: 0; }
+  .follow-sub { font-size: 13px; color: var(--text-faint); margin: 4px 0 0; }
+  .follow-row {
+    --gap: 10px; position: relative;
+    display: grid; grid-template-columns: repeat(7, 1fr); gap: var(--gap);
+    margin-top: 46px;
+  }
+  .follow-row::before {
+    content: ''; position: absolute; left: 50%; top: -30px; height: 12px;
+    border-left: 1px solid var(--border-bright);
+  }
+  .follow-tile {
+    position: relative; display: flex; flex-direction: column; align-items: center; gap: 8px;
+    background: var(--surface-2); border: 1px solid var(--border);
+    border-radius: 14px; padding: 16px 6px 13px;
+    transition: border-color 0.15s, transform 0.15s;
+  }
+  .follow-tile:hover { border-color: var(--accent-dim); transform: translateY(-2px); text-decoration: none; }
+  .follow-tile::before {
+    content: ''; position: absolute; left: 50%; top: -18px; height: 18px;
+    border-left: 1px solid var(--border-bright);
+  }
+  .follow-tile::after {
+    content: ''; position: absolute; top: -18px;
+    left: calc(var(--gap) / -2 - 1px); right: calc(var(--gap) / -2 - 1px);
+    border-top: 1px solid var(--border-bright);
+  }
+  .follow-tile:first-child::after { left: 50%; }
+  .follow-tile:last-child::after { right: 50%; }
+  .follow-icon {
+    width: 38px; height: 38px; border-radius: 999px;
+    background: rgba(167,139,250,0.10); border: 1px solid var(--border-bright);
+    display: flex; align-items: center; justify-content: center; color: var(--accent-bright);
+  }
+  .follow-icon svg { width: 18px; height: 18px; }
+  .follow-name { font-family: var(--sans); font-weight: 600; font-size: 13px; color: var(--text); line-height: 1.2; }
+  .follow-handle { font-size: 11.5px; color: var(--text-faint); line-height: 1.2; word-break: break-word; }
+  @media (max-width: 760px) {
+    .follow-row { grid-template-columns: repeat(2, 1fr); margin-top: 22px; }
+    .follow-row::before, .follow-tile::before, .follow-tile::after { display: none; }
+  }
+
+  footer {
+    margin: 90px auto 0; max-width: 1000px; padding: 26px 20px 40px;
+    border-top: 1px solid var(--border);
+    font-family: var(--sans); font-size: 12.5px; color: var(--text-faint); line-height: 1.6;
+  }
+  footer p { margin: 0 0 8px; }
+  footer b { color: var(--text-dim); }
+  footer .copyright { margin-top: 18px; font-size: 11.5px; }
+
+  /* ---- multi-page ---- */
+  a.nav-brand { color: inherit; }
+  a.nav-brand:hover { text-decoration: none; }
+  .nav-links a.here { color: var(--text); }
+  .page-head { max-width: 1000px; margin: 56px auto 0; padding: 0 20px; }
+  .page-head .label { font-family: var(--sans); font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); }
+  .page-head h1 { font-family: var(--serif); font-weight: 600; font-size: clamp(30px, 5vw, 42px); margin: 8px 0 8px; }
+  .page-head p { color: var(--text-dim); max-width: 600px; margin: 0; font-size: 15.5px; }
+  .page-head + .section { margin-top: 34px; }
+  .explore-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  @media (max-width: 760px) { .explore-grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 460px) { .explore-grid { grid-template-columns: 1fr; } }
+  .explore-card {
+    display: flex; flex-direction: column; gap: 6px;
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 16px; padding: 20px;
+    transition: border-color 0.15s, transform 0.15s;
+  }
+  .explore-card:hover { border-color: var(--accent-dim); transform: translateY(-2px); text-decoration: none; }
+  .explore-name { font-family: var(--serif); font-weight: 600; font-size: 17px; color: var(--text); display: flex; justify-content: space-between; align-items: baseline; }
+  .explore-name span { color: var(--text-faint); font-family: var(--sans); font-size: 15px; }
+  .explore-desc { font-size: 13.5px; color: var(--text-dim); line-height: 1.45; }
+
+  /* ---- stacks ---- */
+  .stacks-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  @media (max-width: 760px) { .stacks-grid { grid-template-columns: 1fr; } }
+  .stack-card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 22px; display: flex; flex-direction: column; gap: 12px; }
+  .stack-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+  .stack-cat { font-family: var(--sans); font-size: 11.5px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
+  .stack-name { font-family: var(--serif); font-weight: 600; font-size: 20px; margin: 0; }
+  .stack-why { font-size: 14px; color: var(--text-dim); margin: 0; line-height: 1.55; }
+  .stack-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+  .stack-list a { display: block; background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; transition: border-color 0.15s; }
+  .stack-list a:hover { border-color: var(--accent-dim); text-decoration: none; }
+  .stack-cmp { font-weight: 600; font-size: 14px; color: var(--text); display: flex; justify-content: space-between; gap: 8px; }
+  .stack-cmp span { color: var(--text-faint); font-weight: 400; }
+  .stack-tag { display: block; font-size: 12.5px; color: var(--text-faint); margin-top: 2px; line-height: 1.4; }
+  .stack-note { max-width: 1000px; margin: 22px auto 0; padding: 0 20px; font-size: 12.5px; color: var(--text-faint); }
+  /* ==== compound-library look (shared) ==== */
+  :root {
+    --bg: #030305; --line: rgba(255,255,255,0.09); --line-2: rgba(255,255,255,0.16);
+    --text: #f4f2fa; --text-dim: #a9a4bd; --text-faint: #6d6884;
+    --accent: #a78bfa; --accent-bright: #c4b5fd; --mono: 'JetBrains Mono', ui-monospace, monospace;
+    --border: var(--line); --border-bright: var(--line-2);
+  }
+  body { background: var(--bg); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+  .bg-grid {
+    position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    background:
+      radial-gradient(900px 420px at 50% -120px, rgba(167,139,250,0.16), transparent 70%),
+      linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px) 0 0 / 64px 64px,
+      linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px) 0 0 / 64px 64px,
+      var(--bg);
+    mask-image: linear-gradient(#000 0%, rgba(0,0,0,0.55) 60%, rgba(0,0,0,0.25) 100%);
+  }
+  .glow { text-shadow: 0 0 1px rgba(255,255,255,0.65), 0 0 18px rgba(196,181,253,0.45), 0 0 46px rgba(167,139,250,0.28); }
+
+  /* nav */
+  .nav { background: rgba(3,3,5,0.78); backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
+  .nav-mark { display: none; }
+  .nav-brand-text { font-family: var(--serif); font-style: italic; font-weight: 700; font-size: 20px; text-transform: lowercase; }
+  .nav-brand-text span { color: var(--accent); text-shadow: 0 0 10px var(--accent); }
+  .nav-links { gap: 4px; }
+  .nav-links a { font-family: var(--sans); font-size: 14px; font-weight: 400; letter-spacing: 0; text-transform: lowercase; padding: 6px 12px; border-radius: 8px; color: var(--text-dim); }
+  .nav-links a:hover { color: var(--text); background: rgba(255,255,255,0.05); }
+  .nav-cta { text-transform: lowercase; font-size: 13.5px; font-weight: 600; color: var(--text); background: rgba(167,139,250,0.08); border: 1px solid var(--line-2); box-shadow: 0 0 22px rgba(167,139,250,0.18) inset; padding: 7px 14px; border-radius: 999px; }
+  .nav-cta:hover { border-color: var(--accent); }
+
+  /* hero */
+  .hero { background: none; padding-top: 52px; }
+  .hero::before, .hero::after { display: none; }
+  .hero-kicker { font-size: 13.5px; color: var(--text-dim); margin: 0; }
+  .hero-kicker b { color: var(--text); font-weight: 600; }
+  .pulse { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px var(--accent); margin-right: 8px; vertical-align: 1px; animation: pulse 2.4s ease-in-out infinite; }
+  @keyframes pulse { 50% { opacity: 0.35; } }
+  .home-title { font-family: var(--sans); font-weight: 800; font-size: clamp(44px, 8.4vw, 92px); line-height: 1; letter-spacing: -0.045em; margin: 16px 0 0; color: var(--text); }
+  .home-title .outline { color: var(--accent-bright); text-shadow: 0 0 2px rgba(255,255,255,0.5), 0 0 22px rgba(167,139,250,0.7), 0 0 60px rgba(124,92,214,0.55); }
+  .beads { display: block; width: min(420px, 80%); margin: 18px auto 0; overflow: visible; }
+  .beads path { fill: none; stroke: rgba(255,255,255,0.55); stroke-width: 1.3; }
+  .beads circle { fill: #0b0a10; stroke: #fff; stroke-width: 1.4; filter: drop-shadow(0 0 4px rgba(255,255,255,0.7)) drop-shadow(0 0 10px var(--accent)); }
+  .hero-sub { font-size: 17px; color: var(--text-dim); margin-top: 18px; }
+  .btn-primary { font-family: var(--sans); font-weight: 700; color: #0c0a14; background: var(--accent-bright); border: 0; box-shadow: 0 0 0 1px rgba(255,255,255,0.4) inset, 0 0 30px rgba(196,181,253,0.45); }
+  .btn-primary:hover { box-shadow: 0 0 0 1px rgba(255,255,255,0.5) inset, 0 0 44px rgba(196,181,253,0.6); }
+  .btn-secondary { background: rgba(255,255,255,0.03); border: 1px solid var(--line-2); color: var(--text); }
+  .btn-secondary:hover { border-color: var(--accent); background: rgba(167,139,250,0.08); }
+  .hero-disclaimer { font-family: var(--mono); font-size: 11.5px; }
+
+  /* panels and cards */
+  .profile-bar, .follow-panel, .skool-callout {
+    background: linear-gradient(180deg, rgba(28,25,38,0.8), rgba(20,18,28,0.72));
+    border: 1px solid var(--line-2); border-radius: 22px;
+    box-shadow: 0 1px 0 rgba(255,255,255,0.08) inset, 0 30px 80px -40px rgba(0,0,0,0.9);
+    position: relative; overflow: hidden;
+  }
+  .profile-bar::after, .follow-panel::after, .skool-callout::after {
+    content: ""; position: absolute; inset: auto 10% -1px; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent); opacity: 0.7;
+  }
+  .profile-name, .follow-title, .skool-callout h2, .section-head h2 { font-family: var(--sans); font-weight: 800; letter-spacing: -0.01em; }
+  .follow-title, .section-head h2 { font-size: 24px; }
+  .profile-handle, .follow-sub, .follow-handle { font-family: var(--mono); font-size: 12px; }
+  .profile-pill { background: rgba(255,255,255,0.03); border: 1px solid var(--line-2); }
+  .profile-pill:hover { border-color: var(--accent); }
+  .profile-pill.primary { background: var(--accent-bright); color: #0c0a14; box-shadow: 0 0 24px rgba(196,181,253,0.4); }
+  .profile-full { border: 1px solid var(--line-2); background: rgba(255,255,255,0.02); }
+  .follow-tile { background: linear-gradient(180deg, rgba(26,24,34,0.9), rgba(12,11,17,0.92)); border: 1px solid var(--line-2); }
+  .follow-tile:hover { border-color: rgba(255,255,255,0.28); box-shadow: 0 20px 60px -30px var(--accent); }
+  .follow-icon { background: #0b0a10; border-color: rgba(255,255,255,0.5); color: #fff; box-shadow: 0 0 12px rgba(167,139,250,0.45); }
+  .follow-row::before, .follow-tile::before, .follow-tile::after { border-color: rgba(255,255,255,0.35) !important; }
+  .section-head .label, .skool-callout .kicker { font-family: var(--mono); font-size: 12px; font-weight: 500; letter-spacing: 0.02em; text-transform: lowercase; color: var(--text-faint); }
+  .skool-perk { font-family: var(--mono); font-size: 12px; background: rgba(255,255,255,0.03); border-color: var(--line); }
+
+  /* explore cards */
+  .explore-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 16px; }
+  .explore-card {
+    position: relative; overflow: hidden; padding: 0; gap: 0; border-radius: 22px; border: 1px solid var(--line-2);
+    background: linear-gradient(180deg, rgba(26,24,34,0.9), rgba(12,11,17,0.92));
+    box-shadow: 0 1px 0 rgba(255,255,255,0.08) inset; transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+  }
+  .explore-card::before { content: ""; position: absolute; inset: auto -20% -60% -20%; height: 80%; background: radial-gradient(closest-side, var(--glow, #a78bfa), transparent); opacity: 0.16; pointer-events: none; transition: opacity 0.2s; }
+  .explore-card:hover { transform: translateY(-3px); border-color: rgba(255,255,255,0.28); box-shadow: 0 1px 0 rgba(255,255,255,0.12) inset, 0 20px 60px -30px var(--glow, #a78bfa); }
+  .explore-card:hover::before { opacity: 0.3; }
+  .explore-art { height: 110px; display: grid; place-items: center; color: #fff; }
+  .explore-art svg { width: 52px; height: 52px; filter: drop-shadow(0 0 4px rgba(255,255,255,0.75)) drop-shadow(0 0 16px var(--glow, #a78bfa)); }
+  .explore-body { position: relative; padding: 4px 22px 22px; display: flex; flex-direction: column; gap: 6px; }
+  .explore-cat { font: 500 12px var(--mono); color: var(--text-faint); }
+  .explore-name { font-family: var(--sans); font-weight: 800; font-size: 22px; letter-spacing: -0.01em; justify-content: flex-start; gap: 8px; }
+  .explore-name span { color: var(--text-dim); font-weight: 500; font-size: 20px; transition: transform 0.2s; display: inline-block; }
+  .explore-card:hover .explore-name span { transform: translateX(3px); color: var(--text); }
+  .explore-desc { font-size: 14.5px; }
+
+  footer { border-top: 1px solid var(--line); }
+  footer .copyright { font-family: var(--mono); font-size: 11.5px; }
+
+  /* page header + page cards */
+  .page-head { text-align: center; margin-top: 52px; }
+  .page-head .label { font-family: var(--mono); font-size: 13px; font-weight: 500; letter-spacing: 0.02em; text-transform: lowercase; color: var(--text-dim); }
+  .page-head .label::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px var(--accent); margin-right: 8px; vertical-align: 1px; animation: pulse 2.4s ease-in-out infinite; }
+  .page-head h1 { font-family: var(--sans); font-weight: 800; font-size: clamp(40px, 7vw, 76px); line-height: 1; letter-spacing: -0.04em; margin: 14px 0 0; color: var(--text);
+    text-shadow: 0 0 1px rgba(255,255,255,0.65), 0 0 18px rgba(196,181,253,0.45), 0 0 46px rgba(167,139,250,0.28); }
+  .page-head .beads { margin-top: 16px; }
+  .page-head p { margin: 16px auto 0; font-size: 16.5px; color: var(--text-dim); }
+  .code-card, .promo-card, .stack-card {
+    background: linear-gradient(180deg, rgba(26,24,34,0.9), rgba(12,11,17,0.92));
+    border: 1px solid var(--line-2); border-radius: 22px;
+    box-shadow: 0 1px 0 rgba(255,255,255,0.08) inset; position: relative; overflow: hidden;
+    transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+  }
+  .code-card::before, .promo-card::before, .stack-card::before { content: ""; position: absolute; inset: auto -20% -60% -20%; height: 80%; background: radial-gradient(closest-side, var(--glow, #a78bfa), transparent); opacity: 0.14; pointer-events: none; }
+  .code-card:hover, .promo-card:hover { transform: translateY(-3px); border-color: rgba(255,255,255,0.28); box-shadow: 0 1px 0 rgba(255,255,255,0.12) inset, 0 20px 60px -30px var(--glow, #a78bfa); }
+  .code-name, .stack-name { font-family: var(--sans); font-weight: 800; letter-spacing: -0.01em; }
+  .code-name { font-size: 17px; }
+  .code-tag, .stack-cat { font-family: var(--mono); font-size: 12px; font-weight: 500; letter-spacing: 0.02em; text-transform: lowercase; }
+  .code-tag { color: var(--text-faint); }
+  .stack-cat { color: var(--text-faint); }
+  .code-chip { font-family: var(--mono); background: rgba(167,139,250,0.08); border: 1px solid var(--line-2); }
+  .code-badge { box-shadow: 0 0 18px rgba(167,139,250,0.18); }
+  .stack-name { font-size: 24px; }
+  .stack-list a { background: rgba(255,255,255,0.02); border: 1px solid var(--line); }
+  .stack-list a:hover { border-color: rgba(255,255,255,0.28); }
+  .stack-cmp { font-family: var(--sans); font-weight: 700; }
+  .stack-note { text-align: center; font-family: var(--mono); font-size: 11.5px; }
+  .affil, .codes-note { font-family: var(--sans); }
+
+  /* ==== interaction checker ==== */
+  .notice {
+    max-width: 1000px; margin: 26px auto 0; padding: 16px 20px;
+    border: 1px solid var(--line-2); border-radius: 16px;
+    background: linear-gradient(180deg, rgba(255,153,102,0.08), rgba(26,24,34,0.6));
+    font-size: 14px; color: var(--text-dim); line-height: 1.55;
+  }
+  .notice b { color: var(--text); }
+  .wrap-tool { max-width: 1000px; margin: 0 auto; padding: 0 20px; }
+  .picker {
+    margin-top: 26px; padding: 22px;
+    background: linear-gradient(180deg, rgba(26,24,34,0.9), rgba(12,11,17,0.92));
+    border: 1px solid var(--line-2); border-radius: 22px;
+    box-shadow: 0 1px 0 rgba(255,255,255,0.08) inset;
+  }
+  .picker-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+  .picker-head h2 { font-family: var(--sans); font-weight: 800; font-size: 20px; margin: 0; letter-spacing: -0.01em; }
+  .picker-count { font: 500 12px var(--mono); color: var(--text-faint); }
+  .chosen { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; min-height: 2px; }
+  .chip {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(167,139,250,0.1); border: 1px solid var(--line-2);
+    color: var(--text); border-radius: 999px; padding: 6px 8px 6px 13px;
+    font-size: 13.5px; font-weight: 600;
+  }
+  .chip button {
+    all: unset; cursor: pointer; width: 18px; height: 18px; border-radius: 50%;
+    display: grid; place-items: center; color: var(--text-dim);
+    background: rgba(255,255,255,0.06); font-size: 12px; line-height: 1;
+  }
+  .chip button:hover { color: var(--text); background: rgba(255,255,255,0.14); }
+  .search-row { display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
+  .search-row input {
+    flex: 1 1 220px; min-width: 0;
+    background: rgba(255,255,255,0.03); border: 1px solid var(--line-2);
+    border-radius: 12px; padding: 11px 14px; color: var(--text);
+    font-family: var(--sans); font-size: 14.5px;
+  }
+  .search-row input::placeholder { color: var(--text-faint); }
+  .search-row input:focus { outline: none; border-color: var(--accent); }
+  .search-row select {
+    background: rgba(255,255,255,0.03); border: 1px solid var(--line-2);
+    border-radius: 12px; padding: 11px 14px; color: var(--text);
+    font-family: var(--sans); font-size: 14px;
+  }
+  .search-row select:focus { outline: none; border-color: var(--accent); }
+  .pick-list {
+    margin-top: 14px; max-height: 320px; overflow-y: auto;
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: 8px;
+    padding-right: 4px;
+  }
+  .pick-list::-webkit-scrollbar { width: 8px; }
+  .pick-list::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.12); border-radius: 8px; }
+  .pick {
+    all: unset; cursor: pointer; box-sizing: border-box;
+    border: 1px solid var(--line); border-radius: 12px; padding: 9px 12px;
+    background: rgba(255,255,255,0.02); color: var(--text-dim);
+    font-size: 13.5px; line-height: 1.3; display: block;
+  }
+  .pick b { display: block; color: var(--text); font-weight: 600; font-size: 14px; }
+  .pick span { font: 500 11.5px var(--mono); color: var(--text-faint); }
+  .pick:hover { border-color: rgba(255,255,255,0.28); }
+  .pick[aria-pressed="true"] { border-color: var(--accent); background: rgba(167,139,250,0.12); }
+  .pick[aria-pressed="true"] b::after { content: " ✓"; color: var(--accent-bright); }
+  .pick:disabled { opacity: 0.38; cursor: not-allowed; }
+  .pick-empty { grid-column: 1 / -1; font: 500 12.5px var(--mono); color: var(--text-faint); padding: 8px 2px; }
+
+  .results { margin-top: 30px; }
+  .headline {
+    padding: 20px 22px; border-radius: 20px; border: 1px solid var(--line-2);
+    background: linear-gradient(180deg, rgba(26,24,34,0.9), rgba(12,11,17,0.92));
+    display: flex; gap: 16px; align-items: flex-start; flex-wrap: wrap;
+  }
+  .headline h2 { font-family: var(--sans); font-weight: 800; font-size: 19px; margin: 0 0 6px; letter-spacing: -0.01em; }
+  .headline p { margin: 0; font-size: 14.5px; color: var(--text-dim); line-height: 1.55; }
+  .headline .dot { width: 12px; height: 12px; border-radius: 50%; margin-top: 6px; flex: 0 0 auto; }
+
+  .pair {
+    margin-top: 14px; padding: 20px 22px; border-radius: 18px;
+    border: 1px solid var(--line-2); background: rgba(255,255,255,0.02);
+    position: relative; overflow: hidden;
+  }
+  .pair::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--vc, #6d6884); }
+  .pair-top { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .pair-names { font-family: var(--sans); font-weight: 700; font-size: 16px; }
+  .pair-names a { color: var(--text); border-bottom: 1px solid rgba(255,255,255,0.18); }
+  .pair-names a:hover { color: var(--accent-bright); border-bottom-color: var(--accent); text-decoration: none; }
+  .pair-names i { font-style: normal; color: var(--text-faint); font-weight: 500; margin: 0 4px; }
+  .pill {
+    font: 600 11.5px var(--sans); letter-spacing: 0.02em; text-transform: lowercase;
+    padding: 4px 10px; border-radius: 999px; border: 1px solid var(--vc, #6d6884);
+    color: var(--vc, #6d6884); white-space: nowrap;
+  }
+  .pair h3 { font-family: var(--sans); font-weight: 700; font-size: 15px; margin: 12px 0 6px; color: var(--text); }
+  .pair p { margin: 0; font-size: 14.5px; color: var(--text-dim); line-height: 1.6; }
+  .srcs { margin-top: 12px; display: flex; flex-direction: column; gap: 5px; }
+  .srcs a { font: 500 12px var(--mono); color: var(--text-dim); }
+  .srcs a:hover { color: var(--accent-bright); }
+  .srcs a::before { content: "→ "; color: var(--text-faint); }
+  .pair-foot { margin-top: 12px; font: 500 11.5px var(--mono); color: var(--text-faint); }
+
+  .flags { margin-top: 34px; }
+  .flag {
+    margin-top: 12px; padding: 18px 20px; border-radius: 16px;
+    border: 1px solid var(--line); background: rgba(255,255,255,0.02);
+  }
+  .flag-top { font-family: var(--sans); font-weight: 700; font-size: 15px; color: var(--text); }
+  .flag-top span { font: 500 12px var(--mono); color: var(--text-faint); display: block; margin-bottom: 4px; text-transform: lowercase; }
+  .flag p { margin: 6px 0 0; font-size: 14.5px; color: var(--text-dim); line-height: 1.6; }
+
+  .sec-h { font-family: var(--sans); font-weight: 800; font-size: 24px; letter-spacing: -0.01em; margin: 0 0 6px; }
+  .sec-k { font: 500 12px var(--mono); color: var(--text-faint); text-transform: lowercase; }
+  .block { margin-top: 52px; }
+  .block p { font-size: 15px; color: var(--text-dim); line-height: 1.65; max-width: 70ch; }
+  .legend { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 12px; margin-top: 18px; }
+  .legend-item { padding: 16px 18px; border-radius: 16px; border: 1px solid var(--line); background: rgba(255,255,255,0.02); }
+  .legend-item .pill { display: inline-block; margin-bottom: 8px; }
+  .legend-item p { margin: 0; font-size: 13.5px; }
+  .plain li { font-size: 15px; color: var(--text-dim); line-height: 1.6; margin-bottom: 8px; max-width: 70ch; }
+  .plain li b { color: var(--text); }
+  .cta-row { margin-top: 18px; display: flex; gap: 12px; flex-wrap: wrap; }
+  .cta-row a {
+    font-family: var(--sans); font-weight: 600; font-size: 14px; padding: 11px 18px; border-radius: 999px;
+    border: 1px solid var(--line-2); background: rgba(255,255,255,0.03); color: var(--text);
+  }
+  .cta-row a:hover { border-color: var(--accent); text-decoration: none; }
+  .cta-row a.primary { background: var(--accent-bright); color: #0c0a14; border-color: transparent; box-shadow: 0 0 30px rgba(196,181,253,0.4); }
+  @media (max-width: 560px) {
+    .picker { padding: 18px 16px; }
+    .pair { padding: 16px 18px; }
+    .headline { padding: 16px 18px; }
+  }
+</style>
+</head>
+<body>
+<div class="bg-grid" aria-hidden="true"></div>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="nav-brand" href="index.html" aria-label="PYRE home">
+      <span class="nav-mark">P</span>
+      <span class="nav-brand-text">PYRE<span>.</span></span>
+    </a>
+    <div class="nav-links">
+      <a href="vendors.html">Vendors</a>
+      <a href="deals.html">Deals</a>
+      <a href="compounds/index.html">Compounds</a>
+      <a href="stacks.html">Stacks</a>
+      <a href="interactions.html" class="here" aria-current="page">Interactions</a>
+      <a href="calculators.html">Tools</a>
+      <a href="protocol.html">Protocol</a>
+    </div>
+    <a class="nav-cta" href="https://www.skool.com/peptides-101-9175/about?ref=94d158cb9b9c4572948aa9f240f013f4" target="_blank" rel="noopener noreferrer">Join the Skool →</a>
+  </div>
+</nav>
+
+<header class="page-head">
+  <span class="label">research tool</span>
+  <h1>Interaction Checker</h1>
+  <svg class="beads" viewBox="0 0 420 34" aria-hidden="true"><path d="M10 17 L70 9 L130 25 L190 9 L250 25 L310 9 L370 25 L410 17"/><circle cx="10" cy="17" r="3"/><circle cx="70" cy="9" r="5"/><circle cx="130" cy="25" r="5"/><circle cx="190" cy="9" r="5"/><circle cx="250" cy="25" r="5"/><circle cx="310" cy="9" r="5"/><circle cx="370" cy="25" r="5"/><circle cx="410" cy="17" r="3"/></svg>
+  <p>Pick two or more compounds from the library and see what the published record actually says about putting them together, with the source for every line.</p>
+</header>
+
+<div class="wrap-tool">
+  <div class="notice">
+    <b>Read this first.</b> Almost none of these compounds has ever been given to people in combination, so most pairs
+    come back as no data. No data is not the same as no interaction, and it is not the same as safe. This tool reasons
+    from drug labels, published studies and shared mechanisms; it says nothing about dose, timing, your own health or
+    anything you are prescribed. It is educational, it is not medical advice, and it is not written by a doctor.
+  </div>
+
+  <section class="picker" aria-labelledby="pick-h">
+    <div class="picker-head">
+      <h2 id="pick-h">Pick your compounds</h2>
+      <span class="picker-count" id="count">0 of 6 picked</span>
+    </div>
+    <div class="chosen" id="chosen"></div>
+    <div class="search-row">
+      <input id="q" type="search" placeholder="Search 137 compounds" aria-label="Search compounds" autocomplete="off">
+      <select id="cat" aria-label="Filter by category"><option value="">Every category</option></select>
+    </div>
+    <div class="pick-list" id="list" role="group" aria-label="Compounds"></div>
+  </section>
+
+  <div class="results" id="results" aria-live="polite"></div>
+
+  <section class="block" aria-labelledby="legend-h">
+    <span class="sec-k">how to read results</span>
+    <h2 class="sec-h" id="legend-h">The six verdicts</h2>
+    <p>Every pair gets one of these. The headline at the top of your results uses the worst pair in the selection, not
+      an average, because an average would hide the one that matters.</p>
+    <div class="legend" id="legend"></div>
+  </section>
+
+  <section class="block" aria-labelledby="how-h">
+    <span class="sec-k">how it works</span>
+    <h2 class="sec-h" id="how-h">Why this is not a big table</h2>
+    <p>The library holds 137 compounds, which is over nine thousand possible pairs. Nobody has data on nine thousand
+      pairs, and a table that size would be mostly invention. So instead every compound carries mechanism tags: what it
+      acts on, how it is cleared, what it does to blood sugar or the immune system. A pair is checked against a short
+      list of rules written from FDA labels, FDA safety communications and published papers, each one carrying its own
+      source. If no rule fires, you get no data found, which is the honest answer.</p>
+    <p>That means a clean result tells you only that nothing in this tool's rule set applies. It does not tell you the
+      combination has been tested, because almost none of them has.</p>
+  </section>
+
+  <section class="block" aria-labelledby="not-h">
+    <span class="sec-k">limits</span>
+    <h2 class="sec-h" id="not-h">What this does not cover</h2>
+    <ul class="plain">
+      <li><b>Dose and timing.</b> Nothing here changes with amount or schedule, and there are no doses on this page.</li>
+      <li><b>Your prescriptions.</b> The biggest interaction risk for most people is with a medicine they already take.
+        That belongs with a pharmacist, who can check your actual list.</li>
+      <li><b>Your own health.</b> Kidney and liver function, G6PD deficiency, a history of cancer, pregnancy, thyroid
+        history — all of these change the picture and none of them is in here.</li>
+      <li><b>Product quality.</b> Most of these are sold for research use only and are not made to pharmaceutical
+        standard. What is actually in a vial is a separate question from pharmacology.</li>
+      <li><b>Whether it works.</b> This tool is about interaction, not benefit. A green verdict means studied, not good.</li>
+      <li><b>Three or more at once.</b> Results are pair by pair. Real stacks interact in ways pairs cannot show, and
+        nobody has studied that either.</li>
+    </ul>
+  </section>
+
+  <section class="block" aria-labelledby="go-h">
+    <span class="sec-k">go deeper</span>
+    <h2 class="sec-h" id="go-h">Where to read more</h2>
+    <p>Each compound has a research page in the library with its mechanism, what the studies found and its safety
+      unknowns. The deeper breakdowns, and the conversations where members compare notes, are in the Skool community.</p>
+    <div class="cta-row">
+      <a href="compounds/index.html">The Compound Index</a>
+      <a href="stacks.html">Stacks</a>
+      <a class="primary" href="https://www.skool.com/peptides-101-9175/about?ref=94d158cb9b9c4572948aa9f240f013f4" target="_blank" rel="noopener noreferrer">Join Peptides 101 →</a>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <p><b>Educational use only.</b> This page is for educational and research purposes only. It is not medical advice, and nothing here recommends using research products in people. Talk to a qualified healthcare professional about any health decisions.</p>
+  <p><b>Affiliate disclosure.</b> Some links on this page are affiliate or referral links. If you buy through them, I may earn a commission or credit at no extra cost to you.</p>
+  <p><b>About the sources.</b> Every claim on this page links to the FDA label, FDA safety communication or published paper it came from. Article records come from PubMed. Where a label is quoted, it describes the approved product named in it, not the research compound people buy under a similar name.</p>
+  <div class="copyright">© 2026 PYRE — pyreresearch.com</div>
+</footer>
+
+<script>
+const DATA = {"compounds":[{"slug":"5-amino-1mq","name":"5-Amino-1MQ","cat":"fatloss","catLabel":"Fat loss","tags":["oral"],"aka":["5-Amino-1-methylquinolinium","5A1MQ","NNMT inhibitor"]},{"slug":"9-me-bc","name":"9-Me-BC","cat":"nootropic","catLabel":"Nootropics & mood","tags":["oral"],"aka":["9-Methyl-beta-carboline","9-Methylnorharmane","9-Methyl-9H-pyrido[3,4-b]indole"]},{"slug":"ace-031","name":"ACE-031 (Ramatercept)","cat":"gh","catLabel":"Growth hormone axis","tags":[],"aka":["Ramatercept","ActRIIB-Fc","Soluble activin receptor type IIB"]},{"slug":"adamax","name":"Adamax","cat":"nootropic","catLabel":"Nootropics & mood","tags":[],"aka":[]},{"slug":"afamelanotide","name":"Afamelanotide","cat":"skin","catLabel":"Skin & pigment","tags":["melanocortin","msh-analogue"],"aka":["Scenesse","Melanotan I","[Nle4, D-Phe7]-alpha-MSH"]},{"slug":"ahk-cu","name":"AHK-Cu","cat":"skin","catLabel":"Skin & pigment","tags":["copper","healing"],"aka":["Alanyl-histidyl-lysine copper","L-alanyl-L-histidyl-L-lysine-Cu2+","Copper tripeptide AHK"]},{"slug":"aicar","name":"AICAR (acadesine)","cat":"energy","catLabel":"Mitochondria & energy","tags":["ampk"],"aka":["Acadesine","AICA riboside","5-aminoimidazole-4-carboxamide-1-beta-D-ribofuranoside"]},{"slug":"alpha-gpc","name":"Alpha-GPC","cat":"nootropic","catLabel":"Nootropics & mood","tags":["cholinergic","oral"],"aka":["L-alpha-glycerylphosphorylcholine","Choline alfoscerate","Glycerophosphocholine"]},{"slug":"amycretin","name":"Amycretin","cat":"glp","catLabel":"GLP-1 & metabolic","tags":["glp1","amylin","gastric-delay"],"aka":["NNC0487-0111"]},{"slug":"aniracetam","name":"Aniracetam","cat":"nootropic","catLabel":"Nootropics & mood","tags":["cholinergic","oral"],"aka":["1-p-anisoyl-2-pyrrolidinone","Ro 13-5057","Draganon"]},{"slug":"aod-9604","name":"AOD-9604","cat":"fatloss","catLabel":"Fat loss","tags":[],"aka":["Anti-Obesity Drug 9604","Tyr-hGH(177-191)"]},{"slug":"ara-290","name":"ARA-290","cat":"healing","catLabel":"Healing & recovery","tags":["healing"],"aka":["Cibinetide","ARA 290"]},{"slug":"armodafinil","name":"Armodafinil","cat":"nootropic","catLabel":"Nootropics & mood","tags":["cyp3a4-inducer","stimulant","oral"],"aka":["Nuvigil","R-modafinil","CEP-10953"]},{"slug":"atx-304","name":"ATX-304 (O304)","cat":"energy","catLabel":"Mitochondria & energy","tags":["ampk","oral"],"aka":["O304","Pan-AMPK activator"]},{"slug":"bam15","name":"BAM15","cat":"fatloss","catLabel":"Fat loss","tags":["oral"],"aka":[]},{"slug":"bemethyl","name":"Bemethyl","cat":"nootropic","catLabel":"Nootropics & mood","tags":["oral"],"aka":["Bemitil","Metaprot","2-Ethylthiobenzimidazole"]},{"slug":"bpc-157","name":"BPC-157","cat":"healing","catLabel":"Healing & recovery","tags":["angiogenic","healing"],"aka":["Body Protection Compound 157","PL 14736"]},{"slug":"bromantane","name":"Bromantane","cat":"nootropic","catLabel":"Nootropics & mood","tags":["stimulant","oral"],"aka":["Ladasten","Bromantan","N-(2-adamantyl)-N-(4-bromophenyl)amine"]},{"slug":"cagrilintide","name":"Cagrilintide","cat":"glp","catLabel":"GLP-1 & metabolic","tags":["amylin","gastric-delay"],"aka":["CagriSema (with semaglutide)"]},{"slug":"cardiogen","name":"Cardiogen","cat":"bioregulator","catLabel":"Bioregulators & longevity","tags":[],"aka":[]},{"slug":"cartalax","name":"Cartalax","cat":"bioregulator","catLabel":"Bioregulators & longevity","tags":[],"aka":["AED","Ala-Glu-Asp","T-31"]},{"slug":"ce-123","name":"CE-123","cat":"nootropic","catLabel":"Nootropics & mood","tags":["stimulant","oral"],"aka":["(S)-CE-123"]},{"slug":"cerebrolysin","name":"Cerebrolysin","cat":"nootropic","catLabel":"Nootropics & mood","tags":[],"aka":[]},{"slug":"citicoline","name":"Citicoline","cat":"nootropic","catLabel":"Nootropics & mood","tags":["cholinergic","oral"],"aka":["CDP-choline","Cytidine 5'-diphosphocholine","Cognizin"]},{"slug":"cjc-1295","name":"CJC-1295","cat":"gh","catLabel":"Growth hormone axis","tags":["ghrh"],"aka":["DAC:GRF","CJC-1295 with DAC"]},{"slug":"cjc-1295-no-dac","name":"CJC-1295 without DAC (Modified GRF 1-29)","cat":"gh","catLabel":"Growth hormone axis","tags":["ghrh"],"aka":["Mod GRF(1-29)","CJC-1295 no DAC","Tetrasubstituted GRF(1-29)"]},{"slug":"cortagen","name":"Cortagen","cat":"bioregulator","catLabel":"Bioregulators & longevity","tags":[],"aka":["AEDP","Ala-Glu-Asp-Pro"]},{"slug":"cortexin","name":"Cortexin","cat":"nootropic","catLabel":"Nootropics & mood","tags":[],"aka":[]},{"slug":"cotadutide","name":"Cotadutide (MEDI0382)","cat":"glp","catLabel":"GLP-1 & metabolic","tags":["glp1","glucagon","gastric-delay"],"aka":["MEDI0382","MEDI-0382"]},{"slug":"dihexa","name":"Dihexa","cat":"nootropic","catLabel":"Nootropics & mood","tags":["angiogenic","oral"],"aka":["N-hexanoic-Tyr-Ile-(6) aminohexanoic amide"]},{"slug":"donepezil","name":"Donepezil","cat":"nootropic","catLabel":"Nootropics & mood","tags":["anticholinesterase","cholinergic","oral"],"aka":["Aricept","E2020"]},{"slug":"dsip","name":"DSIP","cat":"nootropic","catLabel":"Nootropics & mood","tags":[],"aka":["Delta sleep-inducing peptide","Emideltide"]},{"slug":"dulaglutide","name":"Dulaglutide","cat":"glp","catLabel":"GLP-1 & metabolic","tags":["glp1","gastric-delay"],"aka":["Trulicity"]},{"slug":"ecnoglutide","name":"Ecnoglutide (XW003)","cat":"glp","catLabel":"GLP-1 & metabolic","tags":["glp1","gastric-delay"],"aka":["XW003","XW-003"]},{"slug":"efinopegdutide","name":"Efinopegdutide (MK-6024)","cat":"glp","catLabel":"GLP-1 & metabolic","tags":["glp1","glucagon","gastric-delay"],"aka":["MK-6024","HM12525A","JNJ-64565111"]},{"slug":"eloralintide","name":"Eloralintide","cat":"glp","catLabel":"GLP-1 & metabolic","tags":["amylin","gastric-delay"],"aka":["LY3841136"]},{"slug":"emoxypine","name":"Emoxypine (Mexidol)","cat":"nootropic","catLabel":"Nootropics & mood","tags":["oral"],"aka":["Mexidol","Emoxypine succinate","Ethylmethylhydroxypyridine succinate"]},{"slug":"enclomiphene","name":"Enclomiphene","cat":"hormone","catLabel":"Sexual health & hormones","tags":["hpg-axis","oral"],"aka":["Enclomifene","trans-Clomiphene","Androxal"]},{"slug":"epitalon","name":"Epitalon","cat":"bioregulator","catLabel":"Bioregulators & longevity","tags":[],"aka":["Epithalon","AEDG","Ala-Glu-Asp-Gly"]},{"slug":"exenatide","name":"Exenatide (Byetta, Bydureon)","cat":"glp","catLabel":"GLP-1 & metabolic","tags":["glp1","gastric-delay"],"aka":["Exendin-4 (synthetic)","Byetta","Bydureon BCise"]},{"slug":"fisetin","name":"Fisetin","cat":"energy","catLabel":"Mitochondria & energy","tags":["oral"],"aka":["3,3',4',7-tetrahydroxyflavone"]},{"slug":"follistatin-344","name":"Follistatin 344","cat":"gh","catLabel":"Growth hormone axis","tags":[],"aka":["FS344","Follistatin","FS315 (secreted form)"]},{"slug":"foxo4-dri","name":"FOXO4-DRI","cat":"bioregulator","catLabel":"Bioregulators & longevity","tags":[],"aka":["FOXO4 D-retro-inverso peptide"]},{"slug":"gb-115","name":"GB-115","cat":"nootropic","catLabel":"Nootropics & mood","tags":[],"aka":["N-(6-phenylhexanoyl)glycyl-L-tryptophan amide","Talanax"]},{"slug":"ghk-cu","name":"GHK-Cu","cat":"healing","catLabel":"Healing & recovery","tags":["angiogenic","healing","copper"],"aka":["Copper peptide","Glycyl-L-histidyl-L-lysine copper"]},{"slug":"ghrp-2","name":"GHRP-2","cat":"gh","catLabel":"Growth hormone axis","tags":["ghrp","cortisol-raising"],"aka":["Pralmorelin","KP-102","GPA-748"]},{"slug":"ghrp-6","name":"GHRP-6","cat":"gh","catLabel":"Growth hormone axis","tags":["ghrp","cortisol-raising"],"aka":["Growth hormone-releasing hexapeptide","Growth hormone-releasing peptide 6"]},{"slug":"glutathione","name":"Glutathione","cat":"energy","catLabel":"Mitochondria & energy","tags":["oral"],"aka":["GSH","L-glutathione","gamma-glutamyl-cysteinyl-glycine"]},{"slug":"gonadorelin","name":"Gonadorelin","cat":"hormone","catLabel":"Sexual health & hormones","tags":["hpg-axis"],"aka":["GnRH","LHRH","Factrel"]},{"slug":"gw501516","name":"GW501516 (cardarine)","cat":"energy","catLabel":"Mitochondria & energy","tags":["oral","rodent-cancer"],"aka":["Cardarine","GW1516","GSK-516"]},{"slug":"hcg","name":"hCG (human chorionic gonadotropin)","cat":"hormone","catLabel":"Sexual health & hormones","tags":["hpg-axis"],"aka":["Chorionic gonadotropin","Novarel","Pregnyl"]},{"slug":"hexarelin","name":"Hexarelin","cat":"gh","catLabel":"Growth hormone axis","tags":["ghrp","cortisol-raising"],"aka":["Examorelin"]},{"slug":"hgh-frag-176-191","name":"HGH Fragment 176-191","cat":"fatloss","catLabel":"Fat loss","tags":[],"aka":["hGH 176-191","Growth hormone C-terminal fragment"]},{"slug":"humanin","name":"Humanin","cat":"energy","catLabel":"Mitochondria & energy","tags":[],"aka":["HN"]},{"slug":"idebenone","name":"Idebenone","cat":"nootropic","catLabel":"Nootropics & mood","tags":["oral"],"aka":["Raxone","Hydroxydecyl ubiquinone"]},{"slug":"igf-1-des","name":"IGF-1 DES","cat":"gh","catLabel":"Growth hormone axis","tags":["igf-direct"],"aka":["des(1-3)IGF-1","Des(1-3)-IGF-I","Truncated IGF-1"]},{"slug":"igf-1-lr3","name":"IGF-1 LR3","cat":"gh","catLabel":"Growth hormone axis","tags":["igf-direct"],"aka":["Long R3 IGF-I","LR3IGF-I"]},{"slug":"ipamorelin","name":"Ipamorelin","cat":"gh","catLabel":"Growth hormone axis","tags":["ghrp"],"aka":["NNC 26-0161"]},{"slug":"j-147","name":"J-147","cat":"nootropic","catLabel":"Nootropics & mood","tags":["oral"],"aka":["J147"]},{"slug":"kisspeptin","name":"Kisspeptin","cat":"hormone","catLabel":"Sexual health & hormones","tags":["hpg-axis"],"aka":["Kisspeptin-54","Kisspeptin-10","Metastin"]},{"slug":"kpv","name":"KPV","cat":"gut","catLabel":"Gut & inflammation","tags":[],"aka":["Lys-Pro-Val","alpha-MSH (11-13)"]},{"slug":"l-carnitine","name":"L-Carnitine","cat":"energy","catLabel":"Mitochondria & energy","tags":["oral"],"aka":["Levocarnitine","Carnitor"]},{"slug":"l-theanine","name":"L-Theanine","cat":"nootropic","catLabel":"Nootropics & mood","tags":["oral"],"aka":["Theanine","N-ethyl-L-glutamine","gamma-glutamylethylamide"]},{"slug":"larazotide","name":"Larazotide","cat":"gut","catLabel":"Gut & inflammation","tags":["oral"],"aka":["Larazotide acetate","AT-1001"]},{"slug":"liraglutide","name":"Liraglutide","cat":"glp","catLabel":"GLP-1 & metabolic","tags":["glp1","gastric-delay"],"aka":["Victoza","Saxenda"]},{"slug":"livagen","name":"Livagen","cat":"bioregulator","catLabel":"Bioregulators & longevity","tags":[],"aka":["KEDA","Lys-Glu-Asp-Ala"]},{"slug":"ll-37","name":"LL-37","cat":"immune","catLabel":"Immune & antimicrobial","tags":["immune-stim"],"aka":["Cathelicidin","CAMP"]},{"slug":"magnesium-l-threonate","name":"Magnesium L-threonate","cat":"nootropic","catLabel":"Nootropics & mood","tags":["oral"],"aka":["MgT","L-TAMS","L-threonic acid magnesium salt"]},{"slug":"maridebart-cafraglutide","name":"Maridebart cafraglutide","cat":"glp","catLabel":"GLP-1 & metabolic","tags":["glp1","gastric-delay"],"aka":["MariTide","AMG 133"]},{"slug":"mazdutide","name":"Mazdutide","cat":"glp","catLabel":"GLP-1 & metabolic","tags":["glp1","glucagon","gastric-delay"],"aka":["IBI362","LY3305677","Xinermei"]},{"slug":"mecasermin","name":"Mecasermin","cat":"gh","catLabel":"Growth hormone axis","tags":["igf-direct"],"aka":["Increlex","rhIGF-1","Recombinant human IGF-1"]},{"slug":"melanotan-ii","name":"Melanotan II","cat":"skin","catLabel":"Skin & pigment","tags":["melanocortin","msh-analogue"],"aka":["MT-II"]},{"slug":"meldonium","name":"Meldonium","cat":"energy","catLabel":"Mitochondria & energy","tags":["oral"],"aka":["Mildronate","MET-88","THP"]},{"slug":"metformin","name":"Metformin","cat":"energy","catLabel":"Mitochondria & energy","tags":["ampk","oral","glucose-lowering"],"aka":["Glucophage","Fortamet","Glumetza"]},{"slug":"methylene-blue","name":"Methylene blue","cat":"nootropic","catLabel":"Nootropics & mood","tags":["maoi","oral"],"aka":["Methylthioninium chloride","ProvayBlue","Basic blue 9"]},{"slug":"mgf","name":"MGF (Mechano Growth Factor)","cat":"gh","catLabel":"Growth hormone axis","tags":["igf-direct","angiogenic"],"aka":["IGF-1Ec E-peptide","IGF-1Eb (rodent)","MGF-Ct24E"]},{"slug":"mk-677","name":"MK-677","cat":"gh","catLabel":"Growth hormone axis","tags":["ghrp","oral","glucose-raising","cortisol-raising"],"aka":["Ibutamoren","Ibutamoren mesylate","MK-0677"]},{"slug":"modafinil","name":"Modafinil","cat":"nootropic","catLabel":"Nootropics & mood","tags":["cyp3a4-inducer","stimulant","oral"],"aka":["Provigil","Modiodal","CRL-40476"]},{"slug":"mots-c","name":"MOTS-c","cat":"energy","catLabel":"Mitochondria & energy","tags":[],"aka":["Mitochondrial ORF of the 12S rRNA type-c"]},{"slug":"n-acetyl-selank","name":"N-Acetyl Selank Amidate","cat":"nootropic","catLabel":"Nootropics & mood","tags":[],"aka":["NA-Selank-Amidate"]},{"slug":"n-acetyl-semax","name":"N-Acetyl Semax Amidate","cat":"nootropic","catLabel":"Nootropics & mood","tags":[],"aka":["NA-Semax-Amidate","Ac-Semax"]},{"slug":"nac","name":"N-Acetylcysteine (NAC)","cat":"nootropic","catLabel":"Nootropics & mood","tags":["oral"],"aka":["NAC","Acetylcysteine","Acetadote"]},{"slug":"nad","name":"NAD+","cat":"energy","catLabel":"Mitochondria & energy","tags":["nad-precursor","oral"],"aka":["Nicotinamide adenine dinucleotide","NAD"]},{"slug":"nefiracetam","name":"Nefiracetam","cat":"nootropic","catLabel":"Nootropics & mood","tags":["cholinergic","oral"],"aka":["DM-9384","DZL-221","Translon"]},{"slug":"nicotinamide-riboside","name":"Nicotinamide riboside","cat":"energy","catLabel":"Mitochondria & energy","tags":["nad-precursor","oral"],"aka":["NR","Nicotinamide riboside chloride"]},{"slug":"nmn","name":"NMN","cat":"energy","catLabel":"Mitochondria & energy","tags":["nad-precursor","oral"],"aka":["Nicotinamide mononucleotide","\u03b2-NMN"]},{"slug":"noopept","name":"Noopept","cat":"nootropic","catLabel":"Nootropics & mood","tags":["oral"],"aka":["GVS-111","Omberacetam","N-phenylacetyl-L-prolylglycine ethyl ester"]},{"slug":"nsi-189","name":"NSI-189","cat":"nootropic","catLabel":"Nootropics & mood","tags":["oral"],"aka":["NSI-189 phosphate"]},{"slug":"orforglipron","name":"Orforglipron","cat":"glp","catLabel":"GLP-1 & metabolic","tags":["glp1","gastric-delay","oral"],"aka":["Foundayo","LY3502970"]},{"slug":"ovagen","name":"Ovagen","cat":"bioregulator","catLabel":"Bioregulators & longevity","tags":[],"aka":["EDL","Glu-Asp-Leu","T-35"]},{"slug":"oxiracetam","name":"Oxiracetam","cat":"nootropic","catLabel":"Nootropics & mood","tags":["cholinergic","oral"],"aka":["CGP 21690E","S-oxiracetam","L-oxiracetam"]},{"slug":"oxytocin","name":"Oxytocin","cat":"hormone","catLabel":"Sexual health & hormones","tags":[],"aka":["Pitocin"]},{"slug":"pe-22-28","name":"PE-22-28","cat":"nootropic","catLabel":"Nootropics & mood","tags":[],"aka":["PE 22-28","Spadin analog"]},{"slug":"peg-mgf","name":"PEG-MGF","cat":"gh","catLabel":"Growth hormone axis","tags":["igf-direct","angiogenic"],"aka":["Pegylated mechano growth factor","Mechano growth factor pegylated"]},{"slug":"pemvidutide","name":"Pemvidutide (ALT-801)","cat":"glp","catLabel":"GLP-1 & metabolic","tags":["glp1","glucagon","gastric-delay"],"aka":["ALT-801","SP-1373"]},{"slug":"petrelintide","name":"Petrelintide (amylin analog)","cat":"glp","catLabel":"GLP-1 & metabolic","tags":["amylin","gastric-delay"],"aka":["ZP8396"]},{"slug":"phenylpiracetam","name":"Phenylpiracetam","cat":"nootropic","catLabel":"Nootropics & mood","tags":["stimulant","oral","cholinergic"],"aka":["Fonturacetam","Phenotropil","Carphedon"]},{"slug":"picamilon","name":"Picamilon","cat":"nootropic","catLabel":"Nootropics & mood","tags":["oral"],"aka":["Pikamilon","Nicotinoyl-GABA","N-nicotinoyl-gamma-aminobutyric acid"]},{"slug":"pinealon","name":"Pinealon","cat":"bioregulator","catLabel":"Bioregulators & longevity","tags":[],"aka":["EDR peptide","Glu-Asp-Arg"]},{"slug":"pnc-27","name":"PNC-27","cat":"immune","catLabel":"Immune & antimicrobial","tags":[],"aka":["p53-penetratin chimeric peptide"]},{"slug":"pramiracetam","name":"Pramiracetam","cat":"nootropic","catLabel":"Nootropics & mood","tags":["cholinergic","oral"],"aka":["CI-879","Amacetam"]},{"slug":"pramlintide","name":"Pramlintide","cat":"glp","catLabel":"GLP-1 & metabolic","tags":["amylin","gastric-delay"],"aka":["Symlin"]},{"slug":"prl-8-53","name":"PRL-8-53","cat":"nootropic","catLabel":"Nootropics & mood","tags":["oral"],"aka":["3-(2-benzylmethylaminoethyl)benzoic acid methyl ester"]},{"slug":"prostamax","name":"Prostamax","cat":"bioregulator","catLabel":"Bioregulators & longevity","tags":[],"aka":["KEDP","Lys-Glu-Asp-Pro"]},{"slug":"pt-141","name":"PT-141 (bremelanotide)","cat":"hormone","catLabel":"Sexual health & hormones","tags":["melanocortin","gastric-delay"],"aka":["Bremelanotide","Vyleesi"]},{"slug":"pyrilutamide","name":"Pyrilutamide (KX-826)","cat":"skin","catLabel":"Skin & pigment","tags":["ar-antagonist"],"aka":["KX-826"]},{"slug":"rapamycin","name":"Rapamycin (sirolimus)","cat":"energy","catLabel":"Mitochondria & energy","tags":["mtor-inhibitor","immunosuppress","cyp3a4-substrate","oral","wound-healing-risk"],"aka":["Sirolimus","Rapamune","AY-22989"]},{"slug":"retatrutide","name":"Retatrutide","cat":"glp","catLabel":"GLP-1 & metabolic","tags":["glp1","gip","glucagon","gastric-delay"],"aka":["LY3437943"]},{"slug":"rhodiola","name":"Rhodiola rosea","cat":"nootropic","catLabel":"Nootropics & mood","tags":["maoi-invitro","oral"],"aka":["Golden root","Roseroot","Arctic root"]},{"slug":"ru58841","name":"RU58841","cat":"skin","catLabel":"Skin & pigment","tags":["ar-antagonist"],"aka":["RU-58841","RU 58841"]},{"slug":"selank","name":"Selank","cat":"nootropic","catLabel":"Nootropics & mood","tags":[],"aka":["TP-7","Thr-Lys-Pro-Arg-Pro-Gly-Pro"]},{"slug":"semaglutide","name":"Semaglutide","cat":"glp","catLabel":"GLP-1 & metabolic","tags":["glp1","gastric-delay","tc-cell"],"aka":["Wegovy","Ozempic","Rybelsus"]},{"slug":"semax","name":"Semax","cat":"nootropic","catLabel":"Nootropics & mood","tags":[],"aka":["ACTH(4-7)-Pro-Gly-Pro","Met-Glu-His-Phe-Pro-Gly-Pro"]},{"slug":"sermorelin","name":"Sermorelin","cat":"gh","catLabel":"Growth hormone axis","tags":["ghrh"],"aka":["Geref","GHRH (1-29)-NH2","GRF 1-29"]},{"slug":"setmelanotide","name":"Setmelanotide (Imcivree)","cat":"fatloss","catLabel":"Fat loss","tags":["melanocortin"],"aka":["Imcivree","RM-493","BIM-22493"]},{"slug":"slu-pp-332","name":"SLU-PP-332","cat":"energy","catLabel":"Mitochondria & energy","tags":["oral"],"aka":["ERR agonist"]},{"slug":"slu-pp-915","name":"SLU-PP-915","cat":"energy","catLabel":"Mitochondria & energy","tags":["oral"],"aka":["Pan-ERR agonist"]},{"slug":"snap-8","name":"SNAP-8","cat":"skin","catLabel":"Skin & pigment","tags":[],"aka":["Acetyl octapeptide-3","Acetyl octapeptide-1"]},{"slug":"somatropin","name":"Somatropin (HGH)","cat":"gh","catLabel":"Growth hormone axis","tags":["gh-axis","igf-raising"],"aka":["Recombinant human growth hormone","rhGH","HGH"]},{"slug":"spermidine","name":"Spermidine","cat":"energy","catLabel":"Mitochondria & energy","tags":["oral"],"aka":[]},{"slug":"sr9009","name":"SR9009 (stenabolic)","cat":"energy","catLabel":"Mitochondria & energy","tags":["oral"],"aka":["Stenabolic","SR-9009"]},{"slug":"ss-31","name":"SS-31","cat":"energy","catLabel":"Mitochondria & energy","tags":[],"aka":["Elamipretide","Forzinity","Bendavia"]},{"slug":"survodutide","name":"Survodutide","cat":"glp","catLabel":"GLP-1 & metabolic","tags":["glp1","glucagon","gastric-delay"],"aka":["BI 456906"]},{"slug":"tadalafil","name":"Tadalafil (Cialis)","cat":"hormone","catLabel":"Sexual health & hormones","tags":["cyp3a4-substrate","oral"],"aka":["Cialis","Adcirca","IC351"]},{"slug":"tak-653","name":"TAK-653 (osavampator)","cat":"nootropic","catLabel":"Nootropics & mood","tags":["oral"],"aka":["Osavampator","NBI-1065845"]},{"slug":"tb-500","name":"TB-500","cat":"healing","catLabel":"Healing & recovery","tags":["angiogenic","healing"],"aka":["Thymosin beta-4 fragment","LKKTETQ"]},{"slug":"tesamorelin","name":"Tesamorelin","cat":"gh","catLabel":"Growth hormone axis","tags":["ghrh"],"aka":["Egrifta"]},{"slug":"tesofensine","name":"Tesofensine","cat":"fatloss","catLabel":"Fat loss","tags":["stimulant","serotonergic","oral"],"aka":["Tesomet (combination with metoprolol)"]},{"slug":"testagen","name":"Testagen","cat":"bioregulator","catLabel":"Bioregulators & longevity","tags":[],"aka":["KEDG","Lys-Glu-Asp-Gly"]},{"slug":"thymalin","name":"Thymalin","cat":"bioregulator","catLabel":"Bioregulators & longevity","tags":["immune-stim"],"aka":[]},{"slug":"thymosin-alpha-1","name":"Thymosin alpha-1","cat":"immune","catLabel":"Immune & antimicrobial","tags":["immune-stim"],"aka":["Thymalfasin","Zadaxin","T\u03b11"]},{"slug":"thymulin","name":"Thymulin","cat":"immune","catLabel":"Immune & antimicrobial","tags":["immune-stim"],"aka":["Facteur thymique serique (FTS)","Serum thymic factor","Zinc-thymulin"]},{"slug":"tirzepatide","name":"Tirzepatide","cat":"glp","catLabel":"GLP-1 & metabolic","tags":["glp1","gip","gastric-delay","tc-cell"],"aka":["Zepbound","Mounjaro"]},{"slug":"tp-508","name":"TP-508 (Rusalatide)","cat":"healing","catLabel":"Healing & recovery","tags":["angiogenic","healing"],"aka":["Rusalatide acetate","Chrysalin","Thrombin peptide 508"]},{"slug":"urolithin-a","name":"Urolithin A","cat":"energy","catLabel":"Mitochondria & energy","tags":["oral"],"aka":["UA","Mitopure"]},{"slug":"vesugen","name":"Vesugen","cat":"bioregulator","catLabel":"Bioregulators & longevity","tags":[],"aka":["KED","Lys-Glu-Asp","Vezugen"]},{"slug":"vip","name":"VIP (vasoactive intestinal peptide)","cat":"immune","catLabel":"Immune & antimicrobial","tags":[],"aka":["Aviptadil","Vasoactive intestinal polypeptide","Zyesami"]}],"rules":[{"a":"glp1","b":"glp1","v":"documented","t":"Two GLP-1 receptor agonists at once","x":"The labels say not to. Zepbound states that coadministration with any GLP-1 receptor agonist is not recommended, and the Wegovy label says the same about any other GLP-1 receptor agonist. Neither label gives a reason, and no trial has tested the combination, so there is no published finding either way on added benefit or added side effects.","s":["zepbound","wegovy"]},{"a":"glp1","b":"amylin","v":"studied","t":"GLP-1 agonist plus an amylin analogue","x":"This pairing has real human data. Cagrilintide with semaglutide was tested in a 68-week phase 3 trial of 3,417 adults with overweight or obesity. Studied is not the same as gentle: in that trial gastrointestinal side effects hit 79.6% of people on the combination against 39.9% on placebo. The data belong to one sponsor's program with those two molecules, and do not carry over to any amylin with any GLP-1.","s":["redefine1"]},{"a":"amylin","b":"amylin","v":"overlap","t":"Two amylin analogues","x":"Both act at the same amylin receptors, so the second repeats the first rather than adding a new mechanism. No trial has given two amylin analogues together.","s":["redefine1"]},{"a":"gastric-delay","b":"oral","v":"timing","t":"Slowed stomach emptying meets something taken by mouth","x":"Semaglutide's label states that it delays gastric emptying and so has the potential to affect the absorption of oral medicines. In pharmacokinetic studies this usually shows up as a lower, later peak rather than less total drug, and a systematic review of these interactions concluded the change was generally not clinically significant, reserving caution for drugs with a narrow margin between a working level and a harmful one, and for reduced kidney function. The exception worth knowing: tirzepatide did significantly reduce oral contraceptive exposure.","s":["wegovy","calvarysky","skelley"]},{"a":"amylin","b":"oral","v":"timing","t":"Amylin analogue meets something taken by mouth","x":"Pramlintide slows stomach emptying enough that its label tells patients to take oral medicines that depend on fast absorption at least 1 hour before, or 2 hours after, the injection. The label scopes that to drugs where a rapid onset matters, naming painkillers, antibiotics and oral contraceptives, rather than to everything swallowed.","s":["symlin"]},{"a":"glp1","b":"glucose-lowering","v":"studied","t":"GLP-1 agonist plus metformin","x":"Semaglutide's label describes trials run on a background of metformin, and patient-level data cover semaglutide added to metformin in type 2 diabetes. This is the best-documented pairing on this page. Note the trials sit in the diabetes indication; the weight-management labels do not frame metformin as background therapy.","s":["ozempic","lingvay"]},{"a":"glp1","b":"glucose-raising","v":"caution","t":"Pulling blood sugar in opposite directions","x":"In a two-year randomised placebo-controlled trial in healthy older adults, MK-677 raised fasting blood glucose by about 5 mg/dL and insulin sensitivity fell. That is the opposite direction from what a GLP-1 agonist is taken for. Nobody has measured what happens when both are used, so the net result is unknown.","s":["mk677-trial","ghs-review"]},{"a":"glucagon","b":"glp1","v":"overlap","t":"Glucagon arm on top of more GLP-1","x":"Dual GLP-1/glucagon agonists are built so the GLP-1 side offsets glucagon's rise in liver glucose output; a review of 26 randomised trials found the increases in hepatic glucose production are largely avoided. The same review reports more side effects with co-agonists than with GLP-1 alone, and says the balance between the two arms still matters and is not settled.","s":["glucagon-rev"]},{"a":"ghrh","b":"ghrp","v":"studied","t":"GHRH analogue plus a ghrelin-receptor secretagogue","x":"These act on two different receptors and the growth hormone release is synergistic, not just additive, in human studies. The published work used GHRH(1-29) or sermorelin with hexarelin, GHRP-2 or GHRP-6, given intravenously in a clinical setting. No human combination study exists for CJC-1295, tesamorelin, ipamorelin or MK-677 specifically, so applying it to those is extrapolation.","s":["hex-ghrh","ghrp2-ghrh"]},{"a":"ghrp","b":"ghrp","v":"overlap","t":"Two compounds on the same ghrelin receptor","x":"Both bind GHSR-1a. That receptor desensitises quickly after stimulation and is pulled inside the cell within about 20 minutes, recycling back slowly, and the growth hormone response shows partial desensitisation, more with continuous dosing than intermittent. No human study has given two ghrelin-receptor agonists together, so whether the second adds anything is unmeasured.","s":["ghsr-desens","ghrp-desens2"]},{"a":"ghrp","b":"cortisol-raising","v":"caution","t":"Stacking the less selective secretagogues","x":"GHRP-2 and hexarelin are not growth-hormone selective in humans: both raise prolactin, ACTH and cortisol, with an ACTH and cortisol effect similar to CRH itself. MK-677 also raised cortisol over 12 months. Ipamorelin was the selective one, though that finding comes from swine and rats, not humans. Combining two of the non-selective ones piles that hormonal spillover on top of itself.","s":["ghrp-selectivity","ipamorelin","mk677-trial"]},{"a":"igf-direct","b":"ghrp","v":"documented","t":"Direct IGF-1 on top of something raising your own growth hormone","x":"Recombinant IGF-1 drops blood sugar. Its label reports severe hypoglycaemia leading to hypoglycaemic seizures, requires dosing around a meal, and warns against driving or exercise for two to three hours after a dose. Adding a compound that raises growth hormone and IGF-1 stacks the same signal from two directions.","s":["increlex"]},{"a":"igf-direct","b":"ghrh","v":"documented","t":"Direct IGF-1 on top of a GHRH analogue","x":"Recombinant IGF-1's label reports severe hypoglycaemia leading to hypoglycaemic seizures. A GHRH analogue raises your own growth hormone and therefore your own IGF-1, so the two push the same axis at once. No study has measured the pair.","s":["increlex"]},{"a":"igf-direct","b":"igf-direct","v":"overlap","t":"Two IGF-1 compounds","x":"Both signal through the IGF-1 receptor, so they repeat one mechanism. The hypoglycaemia warning on recombinant IGF-1's label applies to the signal, not to the number of compounds carrying it.","s":["increlex"]},{"a":"igf-direct","b":"mtor-inhibitor","v":"caution","t":"Feeding mTOR and blocking it","x":"Sirolimus works by inhibiting mTOR. IGF-1 signals through PI3K and Akt into mTORC1, so the two act on the same pathway in opposite directions at that node. It is not a clean cancel-out: blocking mTORC1 has been shown to push PI3K/Akt back up by favouring IGF-1 signalling. No human study has combined them.","s":["rapamune","igf-mtor","mtor-feedback"]},{"a":"igf-raising","b":"mtor-inhibitor","v":"caution","t":"Feeding mTOR and blocking it","x":"Growth hormone raises IGF-1, which signals through PI3K and Akt into mTORC1 \u2014 the node sirolimus is built to inhibit. Same pathway, opposite directions, and no study of the two together.","s":["rapamune","igf-mtor"]},{"a":"ghrp","b":"mtor-inhibitor","v":"caution","t":"Raising IGF-1 while inhibiting mTOR","x":"Growth hormone secretagogues work by raising growth hormone and, with repeated use, IGF-1, which signals into mTORC1. Sirolimus inhibits that node. The two aim at the same pathway from opposite ends; no study has measured the combination.","s":["rapamune","igf-mtor"]},{"a":"healing","b":"wound-healing-risk","v":"documented","t":"A healing goal against a drug that impairs healing","x":"Sirolimus's label reports impaired or delayed wound healing, a dose-related rise in lymphocele after kidney transplant, and higher risk of abnormal wound healing above a BMI of 30. The label notes mTOR inhibitors can block growth factors involved in new blood vessel growth and fibroblast proliferation \u2014 the same processes a repair peptide is taken to support. The label text is about transplant patients on immunosuppression.","s":["rapamune"]},{"a":"immune-stim","b":"immunosuppress","v":"caution","t":"Stimulating and suppressing the immune system together","x":"Sirolimus carries a boxed warning that immunosuppression may lead to greater susceptibility to infection and possible lymphoma. Thymosin alpha-1 is used for the opposite purpose, to restore immune function. No study or label addresses the two together, so this is mechanism reasoning: they point in opposite directions.","s":["rapamune","thymosin"]},{"a":"maoi","b":"serotonergic","v":"documented","t":"An MAO inhibitor with a serotonin reuptake inhibitor","x":"Methylene blue is a potent reversible inhibitor of monoamine oxidase A, the enzyme that clears serotonin. In 2011 the FDA warned that giving it to someone on serotonergic drugs can cause serotonin syndrome, and advised against it outside life-threatening situations. Tesofensine blocks serotonin, noradrenaline and dopamine reuptake, and approved drugs in that class are contraindicated with MAO inhibitors for exactly this reason.","s":["mb-fda","tesofensine","cymbalta"]},{"a":"maoi-invitro","b":"serotonergic","v":"caution","t":"Laboratory MAO inhibition with a serotonin reuptake inhibitor","x":"Rhodiola rosea root extracts inhibited monoamine oxidase A by over 90% in a laboratory assay at 100 micrograms per millilitre. That is a test-tube result: no human study shows Rhodiola inhibits MAO at blood levels people actually reach, and no case of Rhodiola-related serotonin syndrome turned up. It is a reason for theoretical caution, not a demonstrated interaction.","s":["rhodiola-mao","cymbalta"]},{"a":"maoi-invitro","b":"maoi","v":"caution","t":"Two things that inhibit MAO","x":"Methylene blue is a potent MAO-A inhibitor by the FDA's own description. Rhodiola extracts inhibit MAO-A and MAO-B in laboratory assays, though not demonstrably in people. Stacking them has not been studied.","s":["mb-fda","rhodiola-mao"]},{"a":"cyp3a4-inducer","b":"cyp3a4-substrate","v":"documented","t":"A CYP3A inducer with something cleared by CYP3A4","x":"Modafinil and armodafinil induce CYP3A, which speeds clearance of CYP3A4 drugs and lowers their blood levels. Their labels are explicit that this cuts ethinyl estradiol exposure about 18% and triazolam about 59%, and advise extra contraception during treatment and for a month after. Tadalafil and sirolimus are both predominantly cleared by CYP3A4, and both labels show large drops with a strong inducer. Note the labels call modafinil a weak inducer, not a potent one.","s":["nuvigil","modafinil-dm","cialis","rapamune"]},{"a":"anticholinesterase","b":"cholinergic","v":"caution","t":"A cholinesterase inhibitor with other cholinergic compounds","x":"Donepezil's label expects a synergistic effect when a cholinesterase inhibitor is given with succinylcholine, similar neuromuscular blockers, or cholinergic agonists such as bethanechol, and says it is likely to exaggerate succinylcholine-type muscle relaxation during anaesthesia. The label does not name combining two oral cholinergics, so applying its warning to a racetam or a choline source is reasoning from the class, not a labelled interaction.","s":["aricept"]},{"a":"cholinergic","b":"cholinergic","v":"overlap","t":"Two cholinergic compounds","x":"Both push the same neurotransmitter system, so they repeat each other more than they add. The cholinergic side effects people report \u2014 headache, nausea, irritability \u2014 come from that system being pushed, and nothing has been published on pairing these specific compounds.","s":["aricept"]},{"a":"stimulant","b":"stimulant","v":"caution","t":"Two stimulants at once","x":"Combining stimulants can raise blood pressure and heart rate more than either alone. In a placebo-controlled study, ephedrine and caffeine together raised systolic pressure 5 to 7 mmHg above placebo, five to sevenfold more than adding their separate effects would predict. That was six subjects on single doses of two different drugs, so it is an illustration rather than a rule for every pair. Phentermine's label separately says combining it with other weight-loss drugs is not recommended because the combination has not been established.","s":["eph-caf","phentermine"]},{"a":"melanocortin","b":"melanocortin","v":"overlap","t":"Two melanocortin receptor agonists","x":"Bremelanotide, afamelanotide and setmelanotide are all approved melanocortin agonists, and melanotan II is described in the literature as a potent, unselective agonist at human melanocortin receptors. Bremelanotide's own label says it activates several subtypes non-selectively, with MC1R and MC4R mattering most. So two of them hit the same receptors. No study has given two together.","s":["vyleesi","mt2-unselective"]},{"a":"msh-analogue","b":"msh-analogue","v":"caution","t":"Two alpha-MSH analogues and the skin","x":"Case reports describe crops of new atypical moles and darkening of existing ones after synthetic alpha-MSH analogues. In one report, in a man with a history of melanoma and multiple dysplastic naevi, the new moles were atypical under the microscope and faded after he stopped. These are case reports: they show an association and a plausible mechanism, not that these peptides cause melanoma.","s":["mt2-nevi"]},{"a":"copper","b":"copper","v":"caution","t":"Two copper peptides","x":"GHK binds copper with very high affinity and works as the copper chelate, so a copper peptide is a route of copper delivery. Copper is an essential nutrient that is toxic in excess, and reviewers note how little data exists to set a tolerable upper intake. Nothing published quantifies copper load from copper peptides specifically, so the combined load is unstudied rather than shown to be harmful.","s":["ghk-chelate","copper-upper"]},{"a":"nad-precursor","b":"nad-precursor","v":"overlap","t":"Two routes to the same NAD+ pool","x":"Nicotinamide riboside and nicotinamide mononucleotide are both NAD+ precursors feeding the same cellular NAD+ pool; reviews treat them as alternative routes to raising that one pool rather than as separate mechanisms. Taking two is redundancy, not a stack.","s":["nad-review"]},{"a":"ampk","b":"ampk","v":"overlap","t":"Two AMPK activators","x":"Metformin activates AMPK in the liver, and AICAR is an orally active AMPK agonist, so both converge on the same kinase. What has not been established is any measured effect of taking them together.","s":["metformin-ampk","narkar"]},{"a":"angiogenic","b":"angiogenic","v":"caution","t":"Several compounds that promote blood vessel growth","x":"These work partly by encouraging new blood vessel growth into poorly supplied tissue. Reviewers of BPC-157 raise a theoretical concern about use alongside an existing tumour for that reason, and note it has not been studied. Stacking several such compounds stacks that open question rather than answering it.","s":["bpc-angio"]},{"a":"hpg-axis","b":"hpg-axis","v":"caution","t":"Pushing the same hormonal axis from several points","x":"These act at different stations on one axis. Kisspeptin works in the hypothalamus on the GnRH pulse generator; gonadorelin is synthetic GnRH and drives the pituitary to make and release LH and FSH; hCG acts at the far end, where its action is virtually identical to pituitary LH, on the Leydig cells; enclomiphene is an oestrogen receptor antagonist that raises testosterone by raising LH and FSH. Pushing one feedback loop from several points at once is a different thing from pushing it from one, and no published trial of these combined turned up.","s":["hpg-axis","pregnyl","enclomiphene"]},{"a":"ar-antagonist","b":"hpg-axis","v":"caution","t":"Blocking the androgen receptor while raising testosterone","x":"Pyrilutamide (KX-826) is a topical androgen receptor antagonist developed for hair loss, meant to block the receptor in the scalp without suppressing hormones body-wide. Testosterone acts through that same receptor, so an antagonist works against a compound taken to raise it. Because these are designed to stay local, how much they actually oppose each other has not been established.","s":["kx826","enclomiphene"]}],"flags":{"semaglutide":[{"t":"Boxed warning: thyroid C-cell tumours in rodents","x":"Semaglutide caused thyroid C-cell tumours in rodents at clinically relevant exposures. The label states it is unknown whether it does so in humans, and contraindicates it in anyone with a personal or family history of medullary thyroid carcinoma or MEN 2. The label also warns about acute pancreatitis, including fatal cases. The rodent finding may be species-specific; the label says the human relevance is undetermined.","s":["wegovy"]}],"tirzepatide":[{"t":"Boxed warning: thyroid C-cell tumours in rodents","x":"Tirzepatide caused thyroid C-cell tumours in rats, with the same unknown-in-humans language and the same contraindication for medullary thyroid carcinoma or MEN 2, plus a pancreatitis warning. Tirzepatide also significantly reduced oral contraceptive exposure, unlike the GLP-1 agonists.","s":["zepbound","skelley"]}],"pramlintide":[{"t":"Boxed warning: severe hypoglycaemia with insulin","x":"Pramlintide's label carries a boxed warning about severe hypoglycaemia when it is used with insulin, and tells patients to time oral drugs that need fast absorption around the injection.","s":["symlin"]}],"mk-677":[{"t":"Raises blood glucose and cortisol","x":"Over two years in healthy older adults, fasting glucose rose about 5 mg/dL, insulin sensitivity fell, and cortisol rose. A class review notes long-term safety, including cancer incidence and mortality, has not been established.","s":["mk677-trial","ghs-review"]}],"mecasermin":[{"t":"Severe hypoglycaemia; contraindicated with malignancy","x":"The label reports severe hypoglycaemia leading to hypoglycaemic seizures, and contraindicates it in patients with malignant neoplasia or a history of malignancy.","s":["increlex"]}],"somatropin":[{"t":"Contraindicated in active malignancy","x":"Somatropin is contraindicated in the presence of active malignancy, and any pre-existing malignancy must be inactive with its treatment complete first. The label also notes an increased risk of a second neoplasm in childhood cancer survivors who had cranial irradiation.","s":["genotropin","igf-cancer"]}],"rapamycin":[{"t":"Boxed warning: immunosuppression","x":"Greater susceptibility to infection and possible lymphoma may result from immunosuppression. The label also reports impaired or delayed wound healing, and sirolimus is cleared by CYP3A4 and P-glycoprotein, so inducers of those drop its blood level \u2014 rifampin cut exposure about 82%.","s":["rapamune"]}],"methylene-blue":[{"t":"MAO inhibitor, and a hazard in G6PD deficiency","x":"The FDA describes methylene blue as a potent reversible MAO inhibitor and warns about serotonin syndrome with serotonergic medicines. Reviews of drug safety in G6PD deficiency list it among the few drugs to avoid, because it can trigger red blood cell breakdown.","s":["mb-fda","g6pd"]}],"modafinil":[{"t":"Weak CYP3A inducer; affects contraception","x":"The label describes modafinil as a weak inducer of CYP3A activity, cutting ethinyl estradiol exposure about 18% and triazolam about 59%, and advises additional or alternative contraception during treatment and for one month after.","s":["modafinil-dm"]}],"armodafinil":[{"t":"Weak CYP3A inducer; affects contraception","x":"The label describes armodafinil as a weak inducer of CYP3A activity, with midazolam exposure down about 32%, and advises additional or alternative contraception during treatment and for one month after.","s":["nuvigil"]}],"pt-141":[{"t":"Transient blood pressure rise, and oral naltrexone","x":"Each dose produced a temporary rise in blood pressure of up to about 6 mmHg systolic with a fall in heart rate of up to 5 beats per minute, peaking 2 to 4 hours in and usually back to baseline within 12 hours. The label contraindicates it in uncontrolled hypertension or known cardiovascular disease, and advises against use with oral naltrexone, whose exposure it may significantly decrease.","s":["vyleesi"]}],"melanotan-ii":[{"t":"Case reports of new and changing moles","x":"Case reports describe crops of new atypical moles and darkening of existing ones after synthetic alpha-MSH analogues, and dermoscopic changes that made telling a mole from a melanoma harder. These are case reports, not controlled studies.","s":["mt2-nevi"]}],"afamelanotide":[{"t":"Case reports of new and changing moles","x":"Case reports describe new atypical moles and darkening of existing ones after synthetic alpha-MSH analogues. Association and a plausible mechanism, not proof of cause.","s":["mt2-nevi"]}],"tesofensine":[{"t":"Triple monoamine reuptake inhibitor, no approved label","x":"Tesofensine blocks serotonin, noradrenaline and dopamine reuptake. It has no FDA label, so the MAO-inhibitor contraindication comes from approved drugs in the same class. Its Parkinson's trial reported more gastrointestinal and neuropsychiatric side effects than placebo, especially at higher doses.","s":["tesofensine","cymbalta"]}],"dihexa":[{"t":"Proposed mechanism rests on a retracted paper","x":"Dihexa is reported to work by binding hepatocyte growth factor and promoting c-Met signalling, but the primary paper establishing that was retracted in 2025. Because HGF and c-Met activation is a key pathway in many cancers, reviewers raise a theoretical tumour-growth concern and note no study has tested dihexa's long-term safety.","s":["dihexa-retraction","dihexa-addf"]}],"gw501516":[{"t":"Rodent cancer findings","x":"The developer reported cancers in rats and mice in 104-week studies. Those findings were presented as conference abstracts and were never published as full peer-reviewed papers. A clinical trial was stopped and warnings issued amid the cancer concerns, and Australia classified the compound as a poison in 2018. Animal work since has shown it accelerating tumour progression in some models, and the literature on this receptor and human cancer is genuinely mixed.","s":["gw-cancer"]}],"ace-031":[{"t":"Trial stopped over bleeding and vascular signals","x":"The trial in boys with Duchenne muscular dystrophy was stopped after the second dosing regimen over nosebleeds and dilated small blood vessels. The paper is explicit that these were not serious or severe adverse events, and that non-muscle effects drove the decision.","s":["ace031"]}],"nefiracetam":[{"t":"Testicular toxicity in dogs","x":"Four weeks of very high oral doses in dogs produced moderate to severe seminiferous tubule atrophy, reduced sperm motility and more malformed sperm, with testosterone falling after a single high dose. Dose per kilogram does not translate to people. Its Japanese application was withdrawn in 2002 for insufficient efficacy, not for safety.","s":["nefiracetam-dog"]}],"rhodiola":[{"t":"MAO inhibition in the laboratory","x":"Rhodiola root extracts inhibited MAO-A and MAO-B in a test-tube assay. No human study shows this happens at blood levels people reach.","s":["rhodiola-mao"]}],"cagrilintide":[{"t":"An amylin analogue, not a GLP-1 agonist","x":"Worth knowing when reading stack advice online: cagrilintide works at amylin receptors. The trial data people cite for it come from pairing it with semaglutide, which supplies the GLP-1 side.","s":["redefine1"]}]},"sources":{"wegovy":{"title":"WEGOVY (semaglutide) prescribing information","where":"FDA label, rev. 1/2026","url":"https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/215256s030lbl.pdf"},"zepbound":{"title":"ZEPBOUND (tirzepatide) prescribing information","where":"FDA label, rev. 2/2026","url":"https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/217806s042lbl.pdf"},"ozempic":{"title":"OZEMPIC (semaglutide) prescribing information","where":"FDA label, rev. 5/2026","url":"https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/209637s038lbl.pdf"},"symlin":{"title":"SYMLIN (pramlintide) prescribing information","where":"FDA label via DailyMed","url":"https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4aea30ff-eb0d-45c1-b114-3127966328ff"},"calvarysky":{"title":"Drug-drug interactions with GLP-1 receptor agonists: a systematic review","where":"Drug Safety, 2024 (PMID 38273155)","url":"https://doi.org/10.1007/s40264-023-01392-3"},"skelley":{"title":"Review of GLP-1 receptor agonist drug interactions","where":"J Am Pharm Assoc, 2024 (PMID 37940101)","url":"https://doi.org/10.1016/j.japh.2023.10.037"},"redefine1":{"title":"Coadministered cagrilintide and semaglutide in adults with overweight or obesity (REDEFINE 1)","where":"New England Journal of Medicine, 2025 (PMID 40544433)","url":"https://doi.org/10.1056/NEJMoa2502081"},"lingvay":{"title":"Semaglutide added to metformin monotherapy: patient-level data from SUSTAIN 2, 3 and 8","where":"J Clin Endocrinol Metab, 2020 (PMID 32827435)","url":"https://doi.org/10.1210/clinem/dgaa577"},"glucagon-rev":{"title":"Glucagon agonism in the treatment of metabolic diseases including type 2 diabetes and obesity","where":"Diabetes Obes Metab, 2024 (PMID 38853300)","url":"https://doi.org/10.1111/dom.15693"},"mk677-trial":{"title":"Effects of an oral ghrelin mimetic on body composition and clinical outcomes in healthy older adults","where":"Annals of Internal Medicine, 2008 (PMID 18981485)","url":"https://doi.org/10.7326/0003-4819-149-9-200811040-00003"},"ghs-review":{"title":"Growth hormone secretagogue therapy: a review","where":"Sexual Medicine Reviews, 2018 (PMID 28400207)","url":"https://doi.org/10.1016/j.sxmr.2017.02.004"},"hex-ghrh":{"title":"Interaction of the growth hormone releasing peptide hexarelin with somatostatin","where":"Clinical Endocrinology, 1997 (PMID 9425393)","url":"https://doi.org/10.1046/j.1365-2265.1997.3121128.x"},"ghrp2-ghrh":{"title":"Growth hormone response to GHRP-2 with GHRH in critically ill adults","where":"J Clin Endocrinol Metab, 1997 (PMID 9024260)","url":"https://doi.org/10.1210/jcem.82.2.3736"},"ghrp-selectivity":{"title":"Effects of GHRP-2 and hexarelin on GH, prolactin, ACTH and cortisol levels in man","where":"Peptides, 1997 (PMID 9285939)","url":"https://doi.org/10.1016/s0196-9781(97)00016-8"},"ipamorelin":{"title":"Ipamorelin, the first selective growth hormone secretagogue","where":"Eur J Endocrinol, 1998 (PMID 9849822)","url":"https://doi.org/10.1530/eje.0.1390552"},"ghsr-desens":{"title":"Desensitization and endocytosis mechanisms of ghrelin-activated growth hormone secretagogue receptor 1a","where":"Endocrinology, 2004 (PMID 14576181)","url":"https://doi.org/10.1210/en.2003-0974"},"ghrp-desens2":{"title":"Growth hormone-releasing peptides: clinical and basic aspects","where":"Eur J Endocrinol, 1997 (PMID 9186261)","url":"https://doi.org/10.1530/eje.0.1360445"},"increlex":{"title":"INCRELEX (mecasermin) prescribing information","where":"FDA label, 2025","url":"https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/021839s033lbl.pdf"},"genotropin":{"title":"GENOTROPIN (somatropin) prescribing information","where":"FDA label, 2025","url":"https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/020280s108lbl.pdf"},"rapamune":{"title":"RAPAMUNE (sirolimus) prescribing information","where":"FDA label","url":"https://www.accessdata.fda.gov/drugsatfda_docs/label/2019/021083s065%2C021110s084lbl.pdf"},"igf-mtor":{"title":"The role of IGF-1-induced PI3K/Akt/FoxO1/mTORC1 signalling","where":"Arch Dermatol Res, 2019 (PMID 30859308)","url":"https://doi.org/10.1007/s00403-019-01908-x"},"mtor-feedback":{"title":"mTORC1 inhibition overactivates PI3K/AKT by favouring IGF-1/IGF-1R autocrine signalling","where":"Haematologica, 2010 (PMID 19951971)","url":"https://doi.org/10.3324/haematol.2009.013797"},"igf-cancer":{"title":"Nutrition, GH/IGF-1 signaling, and cancer","where":"Endocr Relat Cancer, 2024 (PMID 39166749)","url":"https://doi.org/10.1530/ERC-23-0048"},"thymosin":{"title":"Thymosin alpha-1 and the restoration of immune system homeostasis","where":"Future Microbiology, 2017 (PMID 28106477)","url":"https://doi.org/10.2217/fmb-2016-0125"},"mb-fda":{"title":"FDA Drug Safety Communication: serious CNS reactions possible when methylene blue is given to patients taking certain psychiatric medications","where":"FDA, 2011","url":"https://www.fda.gov/drugs/drug-safety-and-availability/fda-drug-safety-communication-serious-cns-reactions-possible-when-methylene-blue-given-patients"},"g6pd":{"title":"Review and drug therapy implications of glucose-6-phosphate dehydrogenase deficiency","where":"Am J Health Syst Pharm, 2018 (PMID 29305344)","url":"https://doi.org/10.2146/ajhp160961"},"nuvigil":{"title":"NUVIGIL (armodafinil) prescribing information","where":"FDA label","url":"https://www.accessdata.fda.gov/drugsatfda_docs/label/2017/021875s023lbl.pdf"},"modafinil-dm":{"title":"Modafinil tablets prescribing information","where":"FDA label via DailyMed","url":"https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e88310cc-f356-4efa-9e61-9db583671904"},"cialis":{"title":"CIALIS (tadalafil) prescribing information","where":"FDA label","url":"https://www.accessdata.fda.gov/drugsatfda_docs/label/2016/021368s027lbl.pdf"},"aricept":{"title":"ARICEPT (donepezil) prescribing information","where":"FDA label","url":"https://www.accessdata.fda.gov/drugsatfda_docs/label/2012/020690s035,021720s008,022568s005lbl.pdf"},"eph-caf":{"title":"Thermogenic synergism between ephedrine and caffeine in healthy volunteers","where":"Metabolism, 1991 (PMID 2000046)","url":"https://doi.org/10.1016/0026-0495(91)90117-f"},"phentermine":{"title":"ADIPEX-P (phentermine) prescribing information","where":"FDA label via DailyMed","url":"https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0f0e5a0c-9ae1-45ad-8e9f-47170a037c68"},"rhodiola-mao":{"title":"Monoamine oxidase inhibition by Rhodiola rosea L. roots","where":"J Ethnopharmacol, 2009 (PMID 19168123)","url":"https://doi.org/10.1016/j.jep.2009.01.007"},"tesofensine":{"title":"Tesofensine, a monoamine reuptake inhibitor, in advanced Parkinson disease (ADVANS)","where":"Archives of Neurology, 2008 (PMID 18474731)","url":"https://doi.org/10.1001/archneur.65.5.577"},"cymbalta":{"title":"CYMBALTA (duloxetine) prescribing information","where":"FDA label","url":"https://www.accessdata.fda.gov/drugsatfda_docs/label/2015/021427s046lbl.pdf"},"vyleesi":{"title":"VYLEESI (bremelanotide) prescribing information","where":"FDA label via DailyMed","url":"https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f1d0c1b5-2f39-4bad-a6a4-0066e3ad5dcf"},"mt2-nevi":{"title":"Alpha-melanocyte-stimulating hormone-induced eruptive nevi","where":"Archives of Dermatology, 2009 (PMID 19380666)","url":"https://doi.org/10.1001/archdermatol.2008.623"},"mt2-unselective":{"title":"Melanotan II: a potent and unselective agonist of human melanocortin receptors","where":"J Med Chem, 2022 (PMID 35188390)","url":"https://doi.org/10.1021/acs.jmedchem.1c01848"},"copper-upper":{"title":"Regulatory frameworks for copper considering chronic exposures of the population","where":"Am J Clin Nutr, 2008 (PMID 18779310)","url":"https://doi.org/10.1093/ajcn/88.3.863S"},"ghk-chelate":{"title":"GHK peptide as a natural modulator of multiple cellular pathways","where":"Aging Pathobiol Ther, 2020 (PMID 35083444)","url":"https://doi.org/10.31491/apt.2020.03.014"},"nad-review":{"title":"Emerging strategies, applications and challenges of targeting NAD+ in the clinic","where":"Nature Aging, 2025 (PMID 40926126)","url":"https://doi.org/10.1038/s43587-025-00947-6"},"metformin-ampk":{"title":"Role of AMP-activated protein kinase in mechanism of metformin action","where":"J Clin Invest, 2001 (PMID 11602624)","url":"https://doi.org/10.1172/JCI13505"},"narkar":{"title":"AMPK and PPARdelta agonists are exercise mimetics","where":"Cell, 2008 (PMID 18674809)","url":"https://doi.org/10.1016/j.cell.2008.06.051"},"gw-cancer":{"title":"PPARbeta/delta, a potential target in pulmonary hypertension blighted by cancer risk","where":"Pulmonary Circulation, 2019 (PMID 30351241)","url":"https://doi.org/10.1177/2045894018812053"},"hpg-axis":{"title":"The hypothalamus-pituitary-gonad axis: tales of mice and men","where":"Metabolism, 2018 (PMID 29223677)","url":"https://doi.org/10.1016/j.metabol.2017.11.018"},"pregnyl":{"title":"PREGNYL (chorionic gonadotropin) prescribing information","where":"FDA label via DailyMed","url":"https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=dc604794-6dd6-43a7-85fa-2f04ed325c33"},"enclomiphene":{"title":"Enclomiphene citrate: a non-steroidal estrogen receptor antagonist for secondary hypogonadism","where":"Expert Opin Pharmacother, 2016 (PMID 27337642)","url":"https://doi.org/10.1080/14656566.2016.1204294"},"kx826":{"title":"What's new in therapy for male androgenetic alopecia?","where":"Am J Clin Dermatol, 2023 (PMID 36169916)","url":"https://doi.org/10.1007/s40257-022-00730-y"},"bpc-angio":{"title":"BPC-157 as a potential agent for tissue repair: a narrative review","where":"2025 review (PMID 40789979)","url":"https://pubmed.ncbi.nlm.nih.gov/40789979/"},"dihexa-addf":{"title":"Cognitive Vitality report: Dihexa","where":"Alzheimer's Drug Discovery Foundation, 2021","url":"https://www.alzdiscovery.org/uploads/cognitive_vitality_media/Dihexa_1.pdf"},"dihexa-retraction":{"title":"Retraction: the procognitive and synaptogenic effects of angiotensin IV-derived peptides","where":"J Pharmacol Exp Ther, 2025 (PMID 40312093)","url":"https://doi.org/10.1016/j.jpet.2025.103567"},"ace031":{"title":"Myostatin inhibitor ACE-031 treatment of ambulatory boys with Duchenne muscular dystrophy","where":"Muscle & Nerve, 2017 (PMID 27462804)","url":"https://doi.org/10.1002/mus.25268"},"nefiracetam-dog":{"title":"Testicular toxicity induced in dogs by nefiracetam","where":"Reproductive Toxicology, 2004 (PMID 15082078)","url":"https://doi.org/10.1016/j.reprotox.2004.01.008"}},"verdicts":{"documented":{"label":"Documented interaction","short":"documented","tone":"red","desc":"An FDA label, an FDA safety communication or a published clinical finding describes this interaction. It does not mean the pair is dangerous for everyone, and it does not mean the label was written about these exact research compounds. Read the source."},"caution":{"label":"Mechanism-based caution","short":"caution","tone":"amber","desc":"The two work on pathways that plausibly pull against each other or add up. Nobody has published a study of this pair, so the size of the effect is unknown. This is reasoning from mechanism, not evidence."},"timing":{"label":"Documented, but it is a timing question","short":"timing","tone":"teal","desc":"A drug label describes this one, and what it describes is absorption: one compound slows the stomach, so something swallowed arrives later. Usually that means a lower, later peak rather than less total drug. It matters most for anything where the exact level counts."},"overlap":{"label":"Overlapping mechanism","short":"overlap","tone":"blue","desc":"Both act through the same receptor or pathway, so they largely repeat each other rather than adding something new. Whether the combination adds any benefit has not been tested."},"studied":{"label":"Studied together in humans","short":"studied","tone":"green","desc":"This pairing, or its drug-class equivalent, has been given to people in published trials. That means there is real data to read, not that the result was good or that it is safe for you."},"nodata":{"label":"No data found","short":"no data","tone":"grey","desc":"No published study, label statement or shared mechanism turned up for this pair. No data is not the same as no interaction, and it is certainly not the same as safe. Most pairs land here because almost none of these compounds has been tested in combination."}}};
+const MAX = 6;
+const TONE = { red: '#ff8a7a', amber: '#f5b951', teal: '#5ec8c0', blue: '#7dd3fc', green: '#6ee7a8', grey: '#8b85a3' };
+const ORDER = ['documented', 'caution', 'timing', 'overlap', 'studied', 'nodata'];
+const picked = [];
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const bySlug = {};
+DATA.compounds.forEach(c => { bySlug[c.slug] = c; });
+
+function pillFor(v) {
+  const d = DATA.verdicts[v];
+  return '<span class="pill" style="--vc:' + TONE[d.tone] + '">' + esc(d.short) + '</span>';
+}
+
+function srcList(keys) {
+  return '<div class="srcs">' + keys.map(k => {
+    const s = DATA.sources[k];
+    if (!s) return '';
+    return '<a href="' + esc(s.url) + '" target="_blank" rel="noopener noreferrer">' +
+      esc(s.title) + ' — ' + esc(s.where) + '</a>';
+  }).join('') + '</div>';
+}
+
+function rulesFor(a, b) {
+  const ta = a.tags, tb = b.tags, out = [];
+  DATA.rules.forEach(r => {
+    let hit = false;
+    if (r.a === r.b) hit = ta.includes(r.a) && tb.includes(r.a);
+    else hit = (ta.includes(r.a) && tb.includes(r.b)) || (ta.includes(r.b) && tb.includes(r.a));
+    if (hit) out.push(r);
+  });
+  out.sort((x, y) => ORDER.indexOf(x.v) - ORDER.indexOf(y.v));
+  return out;
+}
+
+function link(c) {
+  return '<a href="compounds/' + esc(c.slug) + '.html">' + esc(c.name) + '</a>';
+}
+
+function render() {
+  // chips
+  $('chosen').innerHTML = picked.map(s =>
+    '<span class="chip">' + esc(bySlug[s].name) +
+    '<button type="button" data-drop="' + esc(s) + '" aria-label="Remove ' + esc(bySlug[s].name) + '">✕</button></span>'
+  ).join('');
+  $('count').textContent = picked.length + ' of ' + MAX + ' picked';
+  $('chosen').querySelectorAll('[data-drop]').forEach(b =>
+    b.addEventListener('click', () => toggle(b.getAttribute('data-drop'))));
+  renderList();
+  renderResults();
+}
+
+function renderList() {
+  const q = $('q').value.trim().toLowerCase();
+  const cat = $('cat').value;
+  const rows = DATA.compounds.filter(c => {
+    if (cat && c.cat !== cat) return false;
+    if (!q) return true;
+    if (c.name.toLowerCase().includes(q)) return true;
+    return c.aka.some(a => a.toLowerCase().includes(q));
+  });
+  if (!rows.length) {
+    $('list').innerHTML = '<p class="pick-empty">Nothing in the library matches that.</p>';
+    return;
+  }
+  const full = picked.length >= MAX;
+  $('list').innerHTML = rows.map(c => {
+    const on = picked.includes(c.slug);
+    return '<button type="button" class="pick" aria-pressed="' + (on ? 'true' : 'false') + '" data-slug="' +
+      esc(c.slug) + '"' + (!on && full ? ' disabled' : '') + '><b>' + esc(c.name) + '</b><span>' +
+      esc(c.catLabel.toLowerCase()) + '</span></button>';
+  }).join('');
+  $('list').querySelectorAll('.pick').forEach(b =>
+    b.addEventListener('click', () => toggle(b.getAttribute('data-slug'))));
+}
+
+function toggle(slug) {
+  const i = picked.indexOf(slug);
+  if (i > -1) picked.splice(i, 1);
+  else if (picked.length < MAX) picked.push(slug);
+  render();
+}
+
+function renderResults() {
+  const box = $('results');
+  if (picked.length < 2) {
+    box.innerHTML = '<div class="headline"><span class="dot" style="background:' + TONE.grey + '"></span><div>' +
+      '<h2>Pick at least two</h2><p>Choose two or more compounds above and every pair between them gets checked.</p>' +
+      '</div></div>';
+    return;
+  }
+  const pairs = [];
+  for (let i = 0; i < picked.length; i++) {
+    for (let j = i + 1; j < picked.length; j++) {
+      const a = bySlug[picked[i]], b = bySlug[picked[j]];
+      const hits = rulesFor(a, b);
+      pairs.push({ a, b, hits, worst: hits.length ? hits[0].v : 'nodata' });
+    }
+  }
+  pairs.sort((x, y) => ORDER.indexOf(x.worst) - ORDER.indexOf(y.worst));
+  const worst = pairs[0].worst;
+  const wd = DATA.verdicts[worst];
+  const nWorst = pairs.filter(p => p.worst === worst).length;
+
+  let head = '<div class="headline"><span class="dot" style="background:' + TONE[wd.tone] + '"></span><div><h2>';
+  if (worst === 'nodata') {
+    head += 'Nothing found on any of these ' + pairs.length + ' pairs</h2><p>No label statement, published study or ' +
+      'shared mechanism in this tool matched. That is an absence of information, not a clean bill of health.</p>';
+  } else {
+    head += esc(wd.label) + ' on ' + nWorst + ' of ' + pairs.length + ' pair' + (pairs.length > 1 ? 's' : '') +
+      '</h2><p>' + esc(wd.desc) + '</p>';
+  }
+  head += '</div></div>';
+
+  const body = pairs.map(p => {
+    const v = p.hits.length ? p.hits[0].v : 'nodata';
+    const tone = TONE[DATA.verdicts[v].tone];
+    let h = '<article class="pair" style="--vc:' + tone + '"><div class="pair-top"><span class="pair-names">' +
+      link(p.a) + '<i>+</i>' + link(p.b) + '</span>' + pillFor(v) + '</div>';
+    if (!p.hits.length) {
+      h += '<h3>' + esc(DATA.verdicts.nodata.label) + '</h3><p>' + esc(DATA.verdicts.nodata.desc) + '</p>';
+    } else {
+      p.hits.forEach((r, k) => {
+        h += (k ? '<div class="pair-foot">Also on this pair</div>' : '') +
+          '<h3>' + esc(r.t) + '</h3><p>' + esc(r.x) + '</p>' + srcList(r.s);
+      });
+    }
+    return h + '</article>';
+  }).join('');
+
+  const flagged = picked.filter(s => DATA.flags[s]);
+  let flags = '';
+  if (flagged.length) {
+    flags = '<section class="flags"><span class="sec-k">on its own</span>' +
+      '<h2 class="sec-h">Worth knowing about what you picked</h2>' +
+      '<p style="font-size:15px;color:var(--text-dim);line-height:1.65;max-width:70ch;margin:0">These are true of the ' +
+      'single compound, whether or not you stack anything with it.</p>' +
+      flagged.map(s => DATA.flags[s].map(f =>
+        '<div class="flag"><div class="flag-top"><span>' + esc(bySlug[s].name) + '</span>' + esc(f.t) + '</div><p>' +
+        esc(f.x) + '</p>' + srcList(f.s) + '</div>').join('')).join('') + '</section>';
+  }
+
+  box.innerHTML = head + body + flags;
+}
+
+// category filter options
+const cats = {};
+DATA.compounds.forEach(c => { cats[c.cat] = c.catLabel; });
+$('cat').insertAdjacentHTML('beforeend', Object.keys(cats).sort((a, b) => cats[a].localeCompare(cats[b]))
+  .map(k => '<option value="' + esc(k) + '">' + esc(cats[k]) + '</option>').join(''));
+
+// legend
+$('legend').innerHTML = ORDER.map(v => {
+  const d = DATA.verdicts[v];
+  return '<div class="legend-item">' + pillFor(v) + '<div class="flag-top">' + esc(d.label) + '</div><p>' +
+    esc(d.desc) + '</p></div>';
+}).join('');
+
+$('q').addEventListener('input', renderList);
+$('cat').addEventListener('change', renderList);
+render();
+</script>
+
+</body>
+</html>
