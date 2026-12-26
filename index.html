@@ -21,7 +21,7 @@
 
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23060509'/%3E%3Ctext x='50' y='68' font-family='Georgia, serif' font-weight='700' font-size='56' fill='%23c4b5fd' text-anchor='middle'%3EP%3C/text%3E%3C/svg%3E">
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,500&family=Inter:wght@400;500;600;700;800&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,500&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
 
   :root {
     --bg: #060509;
@@ -448,9 +448,106 @@
   .explore-name { font-family: var(--serif); font-weight: 600; font-size: 17px; color: var(--text); display: flex; justify-content: space-between; align-items: baseline; }
   .explore-name span { color: var(--text-faint); font-family: var(--sans); font-size: 15px; }
   .explore-desc { font-size: 13.5px; color: var(--text-dim); line-height: 1.45; }
+
+  /* ==== compound-library look (home) ==== */
+  :root {
+    --bg: #030305; --line: rgba(255,255,255,0.09); --line-2: rgba(255,255,255,0.16);
+    --text: #f4f2fa; --text-dim: #a9a4bd; --text-faint: #6d6884;
+    --accent: #a78bfa; --accent-bright: #c4b5fd; --mono: 'JetBrains Mono', ui-monospace, monospace;
+    --border: var(--line); --border-bright: var(--line-2);
+  }
+  body { background: var(--bg); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+  .bg-grid {
+    position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    background:
+      radial-gradient(900px 420px at 50% -120px, rgba(167,139,250,0.16), transparent 70%),
+      linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px) 0 0 / 64px 64px,
+      linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px) 0 0 / 64px 64px,
+      var(--bg);
+    mask-image: linear-gradient(#000 0%, rgba(0,0,0,0.55) 60%, rgba(0,0,0,0.25) 100%);
+  }
+  .glow { text-shadow: 0 0 1px rgba(255,255,255,0.65), 0 0 18px rgba(196,181,253,0.45), 0 0 46px rgba(167,139,250,0.28); }
+
+  /* nav */
+  .nav { background: rgba(3,3,5,0.78); backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
+  .nav-mark { display: none; }
+  .nav-brand-text { font-family: var(--serif); font-style: italic; font-weight: 700; font-size: 20px; text-transform: lowercase; }
+  .nav-brand-text span { color: var(--accent); text-shadow: 0 0 10px var(--accent); }
+  .nav-links { gap: 4px; }
+  .nav-links a { font-family: var(--sans); font-size: 14px; font-weight: 400; letter-spacing: 0; text-transform: lowercase; padding: 6px 12px; border-radius: 8px; color: var(--text-dim); }
+  .nav-links a:hover { color: var(--text); background: rgba(255,255,255,0.05); }
+  .nav-cta { text-transform: lowercase; font-size: 13.5px; font-weight: 600; color: var(--text); background: rgba(167,139,250,0.08); border: 1px solid var(--line-2); box-shadow: 0 0 22px rgba(167,139,250,0.18) inset; padding: 7px 14px; border-radius: 999px; }
+  .nav-cta:hover { border-color: var(--accent); }
+
+  /* hero */
+  .hero { background: none; padding-top: 52px; }
+  .hero::before, .hero::after { display: none; }
+  .hero-kicker { font-size: 13.5px; color: var(--text-dim); margin: 0; }
+  .hero-kicker b { color: var(--text); font-weight: 600; }
+  .pulse { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px var(--accent); margin-right: 8px; vertical-align: 1px; animation: pulse 2.4s ease-in-out infinite; }
+  @keyframes pulse { 50% { opacity: 0.35; } }
+  .home-title { font-family: var(--sans); font-weight: 800; font-size: clamp(44px, 8.4vw, 92px); line-height: 1; letter-spacing: -0.045em; margin: 16px 0 0; color: var(--text); }
+  .home-title .outline { color: var(--accent-bright); text-shadow: 0 0 2px rgba(255,255,255,0.5), 0 0 22px rgba(167,139,250,0.7), 0 0 60px rgba(124,92,214,0.55); }
+  .beads { display: block; width: min(420px, 80%); margin: 18px auto 0; overflow: visible; }
+  .beads path { fill: none; stroke: rgba(255,255,255,0.55); stroke-width: 1.3; }
+  .beads circle { fill: #0b0a10; stroke: #fff; stroke-width: 1.4; filter: drop-shadow(0 0 4px rgba(255,255,255,0.7)) drop-shadow(0 0 10px var(--accent)); }
+  .hero-sub { font-size: 17px; color: var(--text-dim); margin-top: 18px; }
+  .btn-primary { font-family: var(--sans); font-weight: 700; color: #0c0a14; background: var(--accent-bright); border: 0; box-shadow: 0 0 0 1px rgba(255,255,255,0.4) inset, 0 0 30px rgba(196,181,253,0.45); }
+  .btn-primary:hover { box-shadow: 0 0 0 1px rgba(255,255,255,0.5) inset, 0 0 44px rgba(196,181,253,0.6); }
+  .btn-secondary { background: rgba(255,255,255,0.03); border: 1px solid var(--line-2); color: var(--text); }
+  .btn-secondary:hover { border-color: var(--accent); background: rgba(167,139,250,0.08); }
+  .hero-disclaimer { font-family: var(--mono); font-size: 11.5px; }
+
+  /* panels and cards */
+  .profile-bar, .follow-panel, .skool-callout {
+    background: linear-gradient(180deg, rgba(28,25,38,0.8), rgba(20,18,28,0.72));
+    border: 1px solid var(--line-2); border-radius: 22px;
+    box-shadow: 0 1px 0 rgba(255,255,255,0.08) inset, 0 30px 80px -40px rgba(0,0,0,0.9);
+    position: relative; overflow: hidden;
+  }
+  .profile-bar::after, .follow-panel::after, .skool-callout::after {
+    content: ""; position: absolute; inset: auto 10% -1px; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent); opacity: 0.7;
+  }
+  .profile-name, .follow-title, .skool-callout h2, .section-head h2 { font-family: var(--sans); font-weight: 800; letter-spacing: -0.01em; }
+  .follow-title, .section-head h2 { font-size: 24px; }
+  .profile-handle, .follow-sub, .follow-handle { font-family: var(--mono); font-size: 12px; }
+  .profile-pill { background: rgba(255,255,255,0.03); border: 1px solid var(--line-2); }
+  .profile-pill:hover { border-color: var(--accent); }
+  .profile-pill.primary { background: var(--accent-bright); color: #0c0a14; box-shadow: 0 0 24px rgba(196,181,253,0.4); }
+  .profile-full { border: 1px solid var(--line-2); background: rgba(255,255,255,0.02); }
+  .follow-tile { background: linear-gradient(180deg, rgba(26,24,34,0.9), rgba(12,11,17,0.92)); border: 1px solid var(--line-2); }
+  .follow-tile:hover { border-color: rgba(255,255,255,0.28); box-shadow: 0 20px 60px -30px var(--accent); }
+  .follow-icon { background: #0b0a10; border-color: rgba(255,255,255,0.5); color: #fff; box-shadow: 0 0 12px rgba(167,139,250,0.45); }
+  .follow-row::before, .follow-tile::before, .follow-tile::after { border-color: rgba(255,255,255,0.35) !important; }
+  .section-head .label, .skool-callout .kicker { font-family: var(--mono); font-size: 12px; font-weight: 500; letter-spacing: 0.02em; text-transform: lowercase; color: var(--text-faint); }
+  .skool-perk { font-family: var(--mono); font-size: 12px; background: rgba(255,255,255,0.03); border-color: var(--line); }
+
+  /* explore cards */
+  .explore-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 16px; }
+  .explore-card {
+    position: relative; overflow: hidden; padding: 0; gap: 0; border-radius: 22px; border: 1px solid var(--line-2);
+    background: linear-gradient(180deg, rgba(26,24,34,0.9), rgba(12,11,17,0.92));
+    box-shadow: 0 1px 0 rgba(255,255,255,0.08) inset; transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+  }
+  .explore-card::before { content: ""; position: absolute; inset: auto -20% -60% -20%; height: 80%; background: radial-gradient(closest-side, var(--glow, #a78bfa), transparent); opacity: 0.16; pointer-events: none; transition: opacity 0.2s; }
+  .explore-card:hover { transform: translateY(-3px); border-color: rgba(255,255,255,0.28); box-shadow: 0 1px 0 rgba(255,255,255,0.12) inset, 0 20px 60px -30px var(--glow, #a78bfa); }
+  .explore-card:hover::before { opacity: 0.3; }
+  .explore-art { height: 110px; display: grid; place-items: center; color: #fff; }
+  .explore-art svg { width: 52px; height: 52px; filter: drop-shadow(0 0 4px rgba(255,255,255,0.75)) drop-shadow(0 0 16px var(--glow, #a78bfa)); }
+  .explore-body { position: relative; padding: 4px 22px 22px; display: flex; flex-direction: column; gap: 6px; }
+  .explore-cat { font: 500 12px var(--mono); color: var(--text-faint); }
+  .explore-name { font-family: var(--sans); font-weight: 800; font-size: 22px; letter-spacing: -0.01em; justify-content: flex-start; gap: 8px; }
+  .explore-name span { color: var(--text-dim); font-weight: 500; font-size: 20px; transition: transform 0.2s; display: inline-block; }
+  .explore-card:hover .explore-name span { transform: translateX(3px); color: var(--text); }
+  .explore-desc { font-size: 14.5px; }
+
+  footer { border-top: 1px solid var(--line); }
+  footer .copyright { font-family: var(--mono); font-size: 11.5px; }
 </style>
 </head>
 <body>
+<div class="bg-grid" aria-hidden="true"></div>
 
 <nav class="nav">
   <div class="nav-inner">
@@ -471,35 +568,10 @@
 </nav>
 
 <div class="hero">
-  <svg class="hero-bg" viewBox="0 0 1200 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-    <g stroke="#a78bfa" stroke-width="1" opacity="0.35">
-      <line x1="860" y1="90" x2="950" y2="150"/>
-      <line x1="950" y1="150" x2="1040" y2="110"/>
-      <line x1="950" y1="150" x2="980" y2="240"/>
-      <line x1="980" y1="240" x2="1080" y2="260"/>
-      <line x1="980" y1="240" x2="910" y2="310"/>
-      <line x1="1080" y1="260" x2="1150" y2="200"/>
-      <line x1="250" y1="80" x2="180" y2="140"/>
-      <line x1="180" y1="140" x2="100" y2="110"/>
-      <line x1="180" y1="140" x2="210" y2="220"/>
-    </g>
-    <g fill="#c4b5fd">
-      <circle cx="860" cy="90" r="4" opacity="0.7"/>
-      <circle cx="950" cy="150" r="5" opacity="0.8"/>
-      <circle cx="1040" cy="110" r="3.5" opacity="0.6"/>
-      <circle cx="980" cy="240" r="4.5" opacity="0.75"/>
-      <circle cx="1080" cy="260" r="3.5" opacity="0.6"/>
-      <circle cx="910" cy="310" r="3" opacity="0.5"/>
-      <circle cx="1150" cy="200" r="3" opacity="0.5"/>
-      <circle cx="250" cy="80" r="4" opacity="0.6"/>
-      <circle cx="180" cy="140" r="5" opacity="0.75"/>
-      <circle cx="100" cy="110" r="3" opacity="0.5"/>
-      <circle cx="210" cy="220" r="3.5" opacity="0.6"/>
-    </g>
-  </svg>
-
   <div class="hero-inner">
-    <span class="hero-eyebrow">Peptides, Training &amp; Sourcing</span>
+    <p class="hero-kicker"><span class="pulse"></span>pyre // <b>peptides, training &amp; sourcing</b></p>
+    <h1 class="home-title"><span class="glow">Pyre</span> <span class="outline">Research</span></h1>
+    <svg class="beads" viewBox="0 0 420 34" aria-hidden="true"><path d="M10 17 L70 9 L130 25 L190 9 L250 25 L310 9 L370 25 L410 17"/><circle cx="10" cy="17" r="3"/><circle cx="70" cy="9" r="5"/><circle cx="130" cy="25" r="5"/><circle cx="190" cy="9" r="5"/><circle cx="250" cy="25" r="5"/><circle cx="310" cy="9" r="5"/><circle cx="370" cy="25" r="5"/><circle cx="410" cy="17" r="3"/></svg>
     <p class="hero-sub">Vetted sourcing, dosing guides, free tools, and the Skool community where I break it all down step by step.</p>
 
     <div class="hero-ctas">
@@ -580,12 +652,12 @@
     </div>
   </div>
   <div class="explore-grid">
-    <a class="explore-card" href="vendors.html"><span class="explore-name">Vendors <span>→</span></span><span class="explore-desc">The vetted vendors I use and my discount codes.</span></a>
-    <a class="explore-card" href="deals.html"><span class="explore-name">Deals <span>→</span></span><span class="explore-desc">Current sales from my partner vendors.</span></a>
-    <a class="explore-card" href="compounds/index.html"><span class="explore-name">Compounds <span>→</span></span><span class="explore-desc">The compound library, with cited research on each one.</span></a>
-    <a class="explore-card" href="stacks.html"><span class="explore-name">Stacks <span>→</span></span><span class="explore-desc">My favorite stack for each type of compound.</span></a>
-    <a class="explore-card" href="calculators.html"><span class="explore-name">Tools <span>→</span></span><span class="explore-desc">Free peptide and macro calculators, no sign-up.</span></a>
-    <a class="explore-card" href="protocol.html"><span class="explore-name">Protocol <span>→</span></span><span class="explore-desc">My lifting split and protocol, for Premium members.</span></a>
+    <a class="explore-card" href="vendors.html" style="--glow:#a78bfa"><span class="explore-art"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l1.5-5h15L21 9"/><path d="M3 9h18v2a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0z"/><path d="M5 13v7h14v-7"/><path d="M10 20v-4h4v4"/></svg></span><span class="explore-body"><span class="explore-cat">sourcing</span><span class="explore-name">Vendors <span>&rarr;</span></span><span class="explore-desc">The vetted vendors I use and my discount codes.</span></span></a>
+    <a class="explore-card" href="deals.html" style="--glow:#fb923c"><span class="explore-art"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg></span><span class="explore-body"><span class="explore-cat">updated as they drop</span><span class="explore-name">Deals <span>&rarr;</span></span><span class="explore-desc">Current sales from my partner vendors.</span></span></a>
+    <a class="explore-card" href="compounds/index.html" style="--glow:#60a5fa"><span class="explore-art"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5 20 7v10l-8 4.5L4 17V7z"/><path d="M12 7.5 16 9.8v4.4l-4 2.3-4-2.3V9.8z"/></svg></span><span class="explore-body"><span class="explore-cat">research library</span><span class="explore-name">Compounds <span>&rarr;</span></span><span class="explore-desc">The compound library, with cited research on each one.</span></span></a>
+    <a class="explore-card" href="stacks.html" style="--glow:#34d399"><span class="explore-art"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2.5 8 12 13l9.5-5z"/><path d="m2.5 12 9.5 5 9.5-5"/><path d="m2.5 16 9.5 5 9.5-5"/></svg></span><span class="explore-body"><span class="explore-cat">my favorites</span><span class="explore-name">Stacks <span>&rarr;</span></span><span class="explore-desc">My favorite stack for each type of compound.</span></span></a>
+    <a class="explore-card" href="calculators.html" style="--glow:#facc15"><span class="explore-art"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 2 4 4"/><path d="m17 7 3-3"/><path d="M19 9 8.7 19.3a1 1 0 0 1-1.4 0l-2.6-2.6a1 1 0 0 1 0-1.4L15 5"/><path d="m9 11 4 4"/><path d="m5 19-3 3"/><path d="m14 4 6 6"/></svg></span><span class="explore-body"><span class="explore-cat">no sign-up</span><span class="explore-name">Tools <span>&rarr;</span></span><span class="explore-desc">Free peptide and macro calculators.</span></span></a>
+    <a class="explore-card" href="protocol.html" style="--glow:#f472b6"><span class="explore-art"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><span class="explore-body"><span class="explore-cat">premium members</span><span class="explore-name">Protocol <span>&rarr;</span></span><span class="explore-desc">My lifting split and protocol, for Premium members.</span></span></a>
   </div>
 </section>
 
