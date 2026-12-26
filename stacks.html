@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stacks — PYRE</title>
+<meta name="description" content="My favorite research stack for each type of compound, linked to the compound library.">
+
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://pyreresearch.com/stacks.html">
+<meta property="og:title" content="Stacks — PYRE">
+<meta property="og:description" content="Vetted peptide sourcing, dosing guides, and the Skool community where I break it all down — run by @pyrelifts.">
+<meta property="og:image" content="https://pyreresearch.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Stacks — PYRE">
+<meta name="twitter:description" content="Vetted peptide sourcing, dosing guides, and the Skool community where I break it all down — run by @pyrelifts.">
+<meta name="twitter:image" content="https://pyreresearch.com/og-image.png">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23060509'/%3E%3Ctext x='50' y='68' font-family='Georgia, serif' font-weight='700' font-size='56' fill='%23c4b5fd' text-anchor='middle'%3EP%3C/text%3E%3C/svg%3E">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,500&family=Inter:wght@400;500;600;700;800&display=swap');
+
+  :root {
+    --bg: #060509;
+    --bg-raised: #0d0b16;
+    --surface: #120f1e;
+    --surface-2: #171328;
+    --border: #231e3a;
+    --border-bright: #453a72;
+    --text: #f1eefa;
+    --text-dim: #a79fc9;
+    --text-faint: #675f8c;
+    --accent: #a78bfa;
+    --accent-bright: #c4b5fd;
+    --accent-dim: #7c5cd6;
+    --accent-glow: rgba(167, 139, 250, 0.38);
+    --gold: #facc7d;
+    --alert: #ff9966;
+    --serif: 'Fraunces', serif;
+    --sans: 'Inter', sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    margin: 0;
+    line-height: 1.5;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+  }
+
+  a { color: var(--accent-bright); text-decoration: none; }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+
+  /* ---- announcement bar ---- */
+  .announce {
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    flex-wrap: wrap; text-align: center;
+    padding: 11px 20px;
+    background: linear-gradient(90deg, rgba(255,153,102,0.1), rgba(167,139,250,0.12));
+    border-bottom: 1px solid var(--border);
+    font-size: 13.5px; color: var(--text);
+    transition: background 0.15s;
+  }
+  .announce:hover { background: linear-gradient(90deg, rgba(255,153,102,0.16), rgba(167,139,250,0.18)); text-decoration: none; }
+  .announce-tag {
+    display: inline-flex; align-items: center; gap: 5px;
+    font-family: var(--sans); font-size: 11.5px; font-weight: 700;
+    color: #1a1326; background: var(--alert);
+    padding: 3px 9px; border-radius: 999px; white-space: nowrap;
+  }
+  .announce-title { font-weight: 600; }
+  .announce-cta { font-family: var(--sans); font-weight: 600; font-size: 13px; color: var(--accent-bright); white-space: nowrap; }
+
+  /* ---- nav ---- */
+  .nav {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(6,5,9,0.82); backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-inner {
+    max-width: 1100px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; row-gap: 10px; gap: 16px;
+    padding: 14px 20px;
+  }
+  .nav-brand { display: flex; align-items: center; gap: 10px; }
+  .nav-mark {
+    width: 32px; height: 32px; border-radius: 9px; flex-shrink: 0;
+    background: linear-gradient(135deg, var(--accent-bright), var(--accent-dim));
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--serif); font-weight: 700; font-size: 16px; color: #100c1f;
+  }
+  .nav-brand-text { font-family: var(--serif); font-weight: 700; font-size: 18px; }
+  .nav-brand-text span { color: var(--accent-bright); }
+  .nav-links {
+    display: flex; align-items: center; flex-wrap: wrap; gap: 10px 22px;
+    font-family: var(--sans); font-size: 12.5px; font-weight: 600;
+    letter-spacing: 0.07em; text-transform: uppercase;
+  }
+  .nav-links a { color: var(--text-dim); transition: color 0.15s; white-space: nowrap; }
+  .nav-links a:hover { color: var(--text); text-decoration: none; }
+  @media (max-width: 680px) {
+    .nav-links { order: 3; flex-basis: 100%; justify-content: center; gap: 10px 16px; }
+  }
+  .nav-cta {
+    font-family: var(--sans); font-weight: 600; font-size: 13px;
+    color: #100c1f;
+    background: linear-gradient(135deg, var(--accent-bright), var(--accent-dim));
+    padding: 9px 16px; border-radius: 999px; white-space: nowrap;
+    box-shadow: 0 4px 18px var(--accent-glow);
+  }
+  .nav-cta:hover { filter: brightness(1.08); }
+
+  /* ---- hero ---- */
+  .hero {
+    position: relative; text-align: center;
+    padding: 70px 20px 0; overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0; z-index: 0; pointer-events: none;
+    opacity: 0.55;
+  }
+  .hero-inner { position: relative; z-index: 1; }
+
+  .hero-eyebrow {
+    font-family: var(--sans); font-weight: 700; font-size: 12.5px;
+    letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent-bright);
+  }
+  .hero-sub {
+    font-size: 16.5px; color: var(--text-dim); max-width: 540px; margin: 22px auto 0;
+  }
+
+  .hero-ctas { display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
+  .btn-primary {
+    display: inline-block;
+    font-family: var(--sans); font-weight: 700; font-size: clamp(12.5px, 3.6vw, 15px); color: #100c1f;
+    background: linear-gradient(135deg, var(--accent-bright), var(--accent-dim));
+    padding: 14px clamp(14px, 4.5vw, 26px); border-radius: 999px; box-shadow: 0 8px 26px var(--accent-glow);
+    white-space: nowrap; max-width: 100%;
+    transition: transform 0.15s, filter 0.15s;
+  }
+  .btn-primary:hover { transform: translateY(-1px); filter: brightness(1.06); }
+  .btn-secondary {
+    font-family: var(--sans); font-weight: 600; font-size: 14.5px; color: var(--text);
+    border: 1px solid var(--border-bright); padding: 13px 22px; border-radius: 999px;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .btn-secondary:hover { border-color: var(--accent); background: rgba(167,139,250,0.06); }
+
+
+  .hero-disclaimer { margin-top: 18px; font-size: 12px; color: var(--text-faint); }
+
+  /* ---- profile bar ---- */
+  .profile-bar {
+    position: relative; z-index: 1;
+    max-width: 1000px; margin: 46px auto 0;
+    background: var(--surface); border: 1px solid var(--border-bright);
+    border-radius: 22px; padding: 26px 28px;
+    box-shadow: 0 20px 60px rgba(124,92,214,0.10);
+  }
+  .profile-top { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+  .profile-avatar {
+    width: 64px; height: 64px; border-radius: 999px; object-fit: cover;
+    border: 2px solid var(--border-bright); flex-shrink: 0;
+  }
+  .profile-id { text-align: left; margin-right: auto; }
+  .profile-name { font-family: var(--serif); font-weight: 600; font-size: 17px; color: var(--text); }
+  .profile-handle { font-size: 13px; color: var(--text-faint); }
+
+  .profile-pills {
+    display: flex; flex-wrap: wrap; gap: 10px;
+  }
+  .profile-pill {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: var(--sans); font-weight: 600; font-size: 13.5px; color: var(--text);
+    background: var(--bg-raised); border: 1px solid var(--border);
+    padding: 11px 18px; border-radius: 999px; white-space: nowrap;
+    transition: border-color 0.15s, transform 0.15s;
+  }
+  .profile-pill:hover { border-color: var(--accent-dim); transform: translateY(-1px); }
+  .profile-pill.primary {
+    color: #100c1f;
+    background: linear-gradient(135deg, var(--accent-bright), var(--accent-dim));
+    border-color: transparent;
+    box-shadow: 0 6px 20px var(--accent-glow);
+  }
+  .profile-full {
+    display: block; margin-top: 14px; text-align: center;
+    font-family: var(--sans); font-weight: 600; font-size: 14px; color: var(--text);
+    border: 1px solid var(--border-bright); padding: 14px; border-radius: 14px;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .profile-full:hover { border-color: var(--accent); background: rgba(167,139,250,0.06); text-decoration: none; }
+
+  /* ---- generic section ---- */
+  .section { max-width: 1000px; margin: 80px auto 0; padding: 0 20px; }
+  .section-head {
+    display: flex; align-items: baseline; justify-content: space-between; gap: 16px;
+    margin-bottom: 22px; flex-wrap: wrap;
+  }
+  .section-head .label {
+    font-family: var(--sans); font-weight: 700; font-size: 12px;
+    letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent-bright);
+  }
+  .section-head h2 { font-family: var(--serif); font-weight: 600; font-size: 24px; margin: 6px 0 0; }
+  .section-head .view-all {
+    font-family: var(--sans); font-weight: 600; font-size: 13px; color: var(--accent-bright);
+    white-space: nowrap;
+  }
+  .section-sub { color: var(--text-dim); font-size: 14.5px; margin: 8px 0 0; }
+
+  /* ---- account cards ---- */
+  .accounts-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px;
+  }
+  @media (max-width: 680px) { .accounts-grid { grid-template-columns: 1fr; } }
+  .account-card {
+    display: flex; align-items: center; gap: 14px;
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 16px; padding: 18px 20px;
+    transition: border-color 0.15s, transform 0.15s;
+  }
+  .account-card:hover { border-color: var(--accent-dim); transform: translateY(-1px); }
+  .account-avatar { width: 48px; height: 48px; border-radius: 999px; object-fit: cover; flex-shrink: 0; }
+  .account-label {
+    font-family: var(--sans); font-weight: 700; font-size: 10.5px;
+    letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent-bright);
+  }
+  .account-title { font-family: var(--serif); font-weight: 600; font-size: 15.5px; color: var(--text); margin-top: 2px; }
+  .account-handle { font-size: 12.5px; color: var(--text-faint); margin-top: 2px; }
+  .account-arrow { margin-left: auto; color: var(--text-faint); font-size: 16px; flex-shrink: 0; }
+
+  .more-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px;
+    margin-top: 14px;
+  }
+  .more-card {
+    display: flex; align-items: center; gap: 10px;
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 14px; padding: 14px 16px;
+    transition: border-color 0.15s;
+  }
+  .more-card:hover { border-color: var(--accent-dim); }
+  .more-card svg { width: 20px; height: 20px; flex-shrink: 0; }
+  .more-card .handle { font-family: var(--sans); font-weight: 600; font-size: 13.5px; color: var(--text); }
+
+  /* ---- discount code cards ---- */
+  .codes-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px;
+  }
+  @media (max-width: 680px) { .codes-grid { grid-template-columns: 1fr; } }
+  .code-card {
+    display: flex; align-items: center; gap: 14px;
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 16px; padding: 16px 18px;
+    transition: border-color 0.15s, transform 0.15s;
+  }
+  .code-card:hover { border-color: var(--accent-dim); transform: translateY(-1px); }
+  .code-badge {
+    flex-shrink: 0; width: 44px; height: 44px; border-radius: 11px;
+    background: #f4f1fb; padding: 6px;
+  }
+  .code-badge img { width: 100%; height: 100%; object-fit: contain; }
+  .code-name { font-family: var(--serif); font-weight: 600; font-size: 15px; color: var(--text); }
+  .code-tag { font-size: 12px; color: var(--text-faint); margin-top: 1px; }
+  .code-chip {
+    display: inline-flex; align-items: center; gap: 6px; margin-top: 7px;
+    font-family: var(--sans); font-weight: 700; font-size: 11.5px; color: var(--accent-bright);
+    background: rgba(167,139,250,0.08); border: 1px solid var(--border-bright);
+    padding: 4px 9px 4px 10px; border-radius: 999px;
+  }
+  .code-chip button {
+    all: unset; cursor: pointer; display: flex; align-items: center; color: var(--text-dim);
+  }
+  .code-chip button:hover { color: var(--text); }
+  .code-chip button svg { width: 12px; height: 12px; }
+  .code-arrow { margin-left: auto; color: var(--text-faint); font-size: 15px; flex-shrink: 0; align-self: center; }
+
+  /* ---- promotions ---- */
+  .promos-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 340px)); gap: 16px;
+  }
+  .promo-card {
+    display: block; background: var(--surface); border: 1px solid var(--border);
+    border-radius: 16px; overflow: hidden;
+    transition: border-color 0.15s, transform 0.15s;
+  }
+  .promo-card:hover { border-color: var(--accent-dim); transform: translateY(-2px); }
+  .promo-card img { display: block; width: 100%; height: auto; }
+  .promo-card-body { padding: 14px 16px 16px; }
+  .promo-card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+  .promo-desc { font-size: 13px; color: var(--text-dim); margin: 0 0 10px; line-height: 1.45; }
+  .promo-cta { font-family: var(--sans); font-size: 12px; font-weight: 600; color: var(--accent-bright); }
+
+  /* ---- skool callout ---- */
+  .skool-callout {
+    max-width: 1000px; margin: 0 auto; padding: 38px 32px;
+    background: linear-gradient(145deg, rgba(167,139,250,0.14), rgba(124,92,214,0.05));
+    border: 1px solid var(--border-bright);
+    border-radius: 22px;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(124,92,214,0.12);
+  }
+  .skool-callout .kicker {
+    font-family: var(--sans); font-weight: 700; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--accent-bright);
+  }
+  .skool-callout h2 { font-family: var(--serif); font-weight: 600; font-size: clamp(22px, 3.6vw, 30px); margin: 12px 0 12px; }
+  .skool-callout p { color: var(--text-dim); max-width: 520px; margin: 0 auto 24px; font-size: 15.5px; }
+  .skool-perks {
+    display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 26px;
+  }
+  .skool-perk {
+    font-family: var(--sans); font-size: 12.5px; color: var(--text);
+    background: rgba(255,255,255,0.04); border: 1px solid var(--border);
+    padding: 7px 12px; border-radius: 999px;
+  }
+
+  /* ---- youtube ---- */
+  .yt-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 16px; align-items: start; }
+  @media (max-width: 760px) { .yt-grid { grid-template-columns: 1fr; } }
+  .yt-side { display: flex; flex-direction: column; gap: 14px; }
+  .yt-card {
+    display: block; background: var(--surface); border: 1px solid var(--border);
+    border-radius: 16px; overflow: hidden;
+    transition: border-color 0.15s, transform 0.15s;
+  }
+  .yt-card:hover { border-color: var(--accent-dim); transform: translateY(-2px); }
+  .yt-thumb-wrap { position: relative; background: var(--bg-raised); }
+  .yt-thumb-wrap img { display: block; width: 100%; aspect-ratio: 16/9; object-fit: cover; }
+  .yt-play {
+    position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  }
+  .yt-play svg {
+    width: 50px; height: 50px; filter: drop-shadow(0 4px 14px rgba(0,0,0,0.5));
+  }
+  .yt-card.small .yt-play svg { width: 36px; height: 36px; }
+  .yt-info { padding: 14px 16px; }
+  .yt-title { font-family: var(--serif); font-weight: 600; font-size: 16px; color: var(--text); line-height: 1.3; }
+  .yt-card.small .yt-title { font-size: 13.5px; }
+  .yt-date { font-size: 12px; color: var(--text-faint); margin-top: 4px; }
+
+  /* ---- tools grid ---- */
+  .tools-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px;
+  }
+  .tool-card {
+    display: block; background: var(--surface); border: 1px solid var(--border);
+    border-radius: 16px; padding: 20px;
+    transition: border-color 0.15s, transform 0.15s;
+  }
+  .tool-card:hover { border-color: var(--accent-dim); transform: translateY(-1px); }
+  .tool-icon {
+    width: 42px; height: 42px; border-radius: 11px;
+    background: rgba(167,139,250,0.08); border: 1px solid var(--border-bright);
+    display: flex; align-items: center; justify-content: center; font-size: 19px;
+    margin-bottom: 14px;
+  }
+  .tool-name { font-family: var(--serif); font-weight: 600; font-size: 15.5px; color: var(--text); }
+
+  /* ---- follow strip ---- */
+  .follow-panel {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 22px; padding: 26px 22px 24px; text-align: center;
+  }
+  .follow-title { font-family: var(--serif); font-weight: 600; font-size: 20px; margin: 0; }
+  .follow-sub { font-size: 13px; color: var(--text-faint); margin: 4px 0 0; }
+  .follow-row {
+    --gap: 10px; position: relative;
+    display: grid; grid-template-columns: repeat(7, 1fr); gap: var(--gap);
+    margin-top: 46px;
+  }
+  .follow-row::before {
+    content: ''; position: absolute; left: 50%; top: -30px; height: 12px;
+    border-left: 1px solid var(--border-bright);
+  }
+  .follow-tile {
+    position: relative; display: flex; flex-direction: column; align-items: center; gap: 8px;
+    background: var(--surface-2); border: 1px solid var(--border);
+    border-radius: 14px; padding: 16px 6px 13px;
+    transition: border-color 0.15s, transform 0.15s;
+  }
+  .follow-tile:hover { border-color: var(--accent-dim); transform: translateY(-2px); text-decoration: none; }
+  .follow-tile::before {
+    content: ''; position: absolute; left: 50%; top: -18px; height: 18px;
+    border-left: 1px solid var(--border-bright);
+  }
+  .follow-tile::after {
+    content: ''; position: absolute; top: -18px;
+    left: calc(var(--gap) / -2 - 1px); right: calc(var(--gap) / -2 - 1px);
+    border-top: 1px solid var(--border-bright);
+  }
+  .follow-tile:first-child::after { left: 50%; }
+  .follow-tile:last-child::after { right: 50%; }
+  .follow-icon {
+    width: 38px; height: 38px; border-radius: 999px;
+    background: rgba(167,139,250,0.10); border: 1px solid var(--border-bright);
+    display: flex; align-items: center; justify-content: center; color: var(--accent-bright);
+  }
+  .follow-icon svg { width: 18px; height: 18px; }
+  .follow-name { font-family: var(--sans); font-weight: 600; font-size: 13px; color: var(--text); line-height: 1.2; }
+  .follow-handle { font-size: 11.5px; color: var(--text-faint); line-height: 1.2; word-break: break-word; }
+  @media (max-width: 760px) {
+    .follow-row { grid-template-columns: repeat(2, 1fr); margin-top: 22px; }
+    .follow-row::before, .follow-tile::before, .follow-tile::after { display: none; }
+  }
+
+  footer {
+    margin: 90px auto 0; max-width: 1000px; padding: 26px 20px 40px;
+    border-top: 1px solid var(--border);
+    font-family: var(--sans); font-size: 12.5px; color: var(--text-faint); line-height: 1.6;
+  }
+  footer p { margin: 0 0 8px; }
+  footer b { color: var(--text-dim); }
+  footer .copyright { margin-top: 18px; font-size: 11.5px; }
+
+  /* ---- multi-page ---- */
+  a.nav-brand { color: inherit; }
+  a.nav-brand:hover { text-decoration: none; }
+  .nav-links a.here { color: var(--text); }
+  .page-head { max-width: 1000px; margin: 56px auto 0; padding: 0 20px; }
+  .page-head .label { font-family: var(--sans); font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); }
+  .page-head h1 { font-family: var(--serif); font-weight: 600; font-size: clamp(30px, 5vw, 42px); margin: 8px 0 8px; }
+  .page-head p { color: var(--text-dim); max-width: 600px; margin: 0; font-size: 15.5px; }
+  .page-head + .section { margin-top: 34px; }
+  .explore-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  @media (max-width: 760px) { .explore-grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 460px) { .explore-grid { grid-template-columns: 1fr; } }
+  .explore-card {
+    display: flex; flex-direction: column; gap: 6px;
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 16px; padding: 20px;
+    transition: border-color 0.15s, transform 0.15s;
+  }
+  .explore-card:hover { border-color: var(--accent-dim); transform: translateY(-2px); text-decoration: none; }
+  .explore-name { font-family: var(--serif); font-weight: 600; font-size: 17px; color: var(--text); display: flex; justify-content: space-between; align-items: baseline; }
+  .explore-name span { color: var(--text-faint); font-family: var(--sans); font-size: 15px; }
+  .explore-desc { font-size: 13.5px; color: var(--text-dim); line-height: 1.45; }
+
+  /* ---- stacks ---- */
+  .stacks-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  @media (max-width: 760px) { .stacks-grid { grid-template-columns: 1fr; } }
+  .stack-card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 22px; display: flex; flex-direction: column; gap: 12px; }
+  .stack-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+  .stack-cat { font-family: var(--sans); font-size: 11.5px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
+  .stack-name { font-family: var(--serif); font-weight: 600; font-size: 20px; margin: 0; }
+  .stack-why { font-size: 14px; color: var(--text-dim); margin: 0; line-height: 1.55; }
+  .stack-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+  .stack-list a { display: block; background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; transition: border-color 0.15s; }
+  .stack-list a:hover { border-color: var(--accent-dim); text-decoration: none; }
+  .stack-cmp { font-weight: 600; font-size: 14px; color: var(--text); display: flex; justify-content: space-between; gap: 8px; }
+  .stack-cmp span { color: var(--text-faint); font-weight: 400; }
+  .stack-tag { display: block; font-size: 12.5px; color: var(--text-faint); margin-top: 2px; line-height: 1.4; }
+  .stack-note { max-width: 1000px; margin: 22px auto 0; padding: 0 20px; font-size: 12.5px; color: var(--text-faint); }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="nav-brand" href="index.html" aria-label="PYRE home">
+      <span class="nav-mark">P</span>
+      <span class="nav-brand-text">PYRE<span>.</span></span>
+    </a>
+    <div class="nav-links">
+      <a href="vendors.html">Vendors</a>
+      <a href="deals.html">Deals</a>
+      <a href="videos.html">Videos</a>
+      <a href="compounds/index.html">Compounds</a>
+      <a href="stacks.html" class="here" aria-current="page">Stacks</a>
+      <a href="calculators.html">Tools</a>
+      <a href="protocol.html">Protocol</a>
+    </div>
+    <a class="nav-cta" href="https://www.skool.com/peptides-101-9175/about?ref=94d158cb9b9c4572948aa9f240f013f4" target="_blank" rel="noopener noreferrer">Join the Skool →</a>
+  </div>
+</nav>
+
+<header class="page-head">
+  <span class="label">My favorites</span>
+  <h1>Stacks</h1>
+  <p>My favorite stack for each type of compound, and why they pair. Tap any compound for its research page. Protocols and dosing stay in my Skool.</p>
+</header>
+
+<section class="section">
+  <div class="stacks-grid">
+  <article class="stack-card">
+    <div class="stack-top"><span class="stack-cat">Healing</span></div>
+    <h2 class="stack-name">Recovery stack</h2>
+    <p class="stack-why">BPC-157 and TB-500 are the two most studied tissue-repair peptides in animal work, and GHK-Cu adds the copper peptide from skin and wound-healing research.</p>
+    <ul class="stack-list">
+      <li><a href="compounds/bpc-157.html"><span class="stack-cmp">BPC-157 <span>&rarr;</span></span><span class="stack-tag">A gastric-derived peptide with a large animal literature on tendon, ligament and gut healing, and almost no controlled human data.</span></a></li>
+      <li><a href="compounds/tb-500.html"><span class="stack-cmp">TB-500 <span>&rarr;</span></span><span class="stack-tag">A short fragment of thymosin beta-4, a natural actin-binding protein studied for wound and eye healing.</span></a></li>
+      <li><a href="compounds/ghk-cu.html"><span class="stack-cmp">GHK-Cu <span>&rarr;</span></span><span class="stack-tag">A copper-binding tripeptide found in human blood, best known from skin care and wound-healing research.</span></a></li>
+    </ul>
+  </article>
+  <article class="stack-card">
+    <div class="stack-top"><span class="stack-cat">Gut</span></div>
+    <h2 class="stack-name">Gut stack</h2>
+    <p class="stack-why">Three angles on the gut: BPC-157 from healing models, KPV from colitis inflammation models, and larazotide from gut-barrier trials in celiac disease.</p>
+    <ul class="stack-list">
+      <li><a href="compounds/bpc-157.html"><span class="stack-cmp">BPC-157 <span>&rarr;</span></span><span class="stack-tag">A gastric-derived peptide with a large animal literature on tendon, ligament and gut healing, and almost no controlled human data.</span></a></li>
+      <li><a href="compounds/kpv.html"><span class="stack-cmp">KPV <span>&rarr;</span></span><span class="stack-tag">A three-amino-acid fragment of alpha-MSH studied for calming gut inflammation in colitis models.</span></a></li>
+      <li><a href="compounds/larazotide.html"><span class="stack-cmp">Larazotide <span>&rarr;</span></span><span class="stack-tag">An oral peptide designed to keep gut barrier junctions closed, tested in celiac disease with modest and mixed results.</span></a></li>
+    </ul>
+  </article>
+  <article class="stack-card">
+    <div class="stack-top"><span class="stack-cat">Mitochondria</span></div>
+    <h2 class="stack-name">Energy stack</h2>
+    <p class="stack-why">Repair before amplification. SS-31 targets the mitochondria directly, MOTS-c acts like an exercise signal in mouse studies, and NAD+ is the energy coenzyme that falls with age.</p>
+    <ul class="stack-list">
+      <li><a href="compounds/ss-31.html"><span class="stack-cmp">SS-31 <span>&rarr;</span></span><span class="stack-tag">A mitochondria-targeting peptide that became the first approved treatment for Barth syndrome.</span></a></li>
+      <li><a href="compounds/mots-c.html"><span class="stack-cmp">MOTS-c <span>&rarr;</span></span><span class="stack-tag">A peptide encoded in mitochondrial DNA that acts like an exercise signal in mouse studies.</span></a></li>
+      <li><a href="compounds/nad.html"><span class="stack-cmp">NAD+ <span>&rarr;</span></span><span class="stack-tag">A core energy coenzyme that falls with age. Its precursors have far more human data than NAD+ itself.</span></a></li>
+    </ul>
+  </article>
+  <article class="stack-card">
+    <div class="stack-top"><span class="stack-cat">Growth hormone</span></div>
+    <h2 class="stack-name">GH stack</h2>
+    <p class="stack-why">The classic two-signal pairing: a GHRH analogue alongside a ghrelin-receptor agonist known for releasing growth hormone without the cortisol and prolactin spikes of older secretagogues.</p>
+    <ul class="stack-list">
+      <li><a href="compounds/cjc-1295-no-dac.html"><span class="stack-cmp">CJC-1295 (no DAC) <span>&rarr;</span></span><span class="stack-tag">The short-acting backbone of CJC-1295 without its albumin &#x27;anchor&#x27;; almost no published research on it directly.</span></a></li>
+      <li><a href="compounds/ipamorelin.html"><span class="stack-cmp">Ipamorelin <span>&rarr;</span></span><span class="stack-tag">A ghrelin-receptor agonist known for releasing growth hormone without the cortisol and prolactin spikes of older secretagogues.</span></a></li>
+    </ul>
+  </article>
+  <article class="stack-card">
+    <div class="stack-top"><span class="stack-cat">Fat loss</span></div>
+    <h2 class="stack-name">Fat loss stack</h2>
+    <p class="stack-why">Retatrutide acts on three hormone receptors tied to appetite and metabolism, and tesamorelin is the GHRH analogue approved to reduce visceral belly fat.</p>
+    <ul class="stack-list">
+      <li><a href="compounds/retatrutide.html"><span class="stack-cmp">Retatrutide <span>&rarr;</span></span><span class="stack-tag">A triple-hormone agonist that produced about 24% average weight loss at 48 weeks in its phase 2 trial.</span></a></li>
+      <li><a href="compounds/tesamorelin.html"><span class="stack-cmp">Tesamorelin <span>&rarr;</span></span><span class="stack-tag">The only FDA-approved GHRH analogue, used to reduce visceral belly fat in people with HIV.</span></a></li>
+    </ul>
+  </article>
+  <article class="stack-card">
+    <div class="stack-top"><span class="stack-cat">Nootropic</span></div>
+    <h2 class="stack-name">Focus stack</h2>
+    <p class="stack-why">Two Russian-developed peptides often run together: Semax, studied mainly for brain protection, and Selank, studied for anxiety.</p>
+    <ul class="stack-list">
+      <li><a href="compounds/semax.html"><span class="stack-cmp">Semax <span>&rarr;</span></span><span class="stack-tag">A Russian-developed ACTH fragment used for stroke there, studied mainly for brain protection.</span></a></li>
+      <li><a href="compounds/selank.html"><span class="stack-cmp">Selank <span>&rarr;</span></span><span class="stack-tag">A Russian anxiolytic peptide studied as an add-on to reduce anxiety and benzodiazepine side effects.</span></a></li>
+    </ul>
+  </article>
+  <article class="stack-card">
+    <div class="stack-top"><span class="stack-cat">Skin</span></div>
+    <h2 class="stack-name">Skin stack</h2>
+    <p class="stack-why">GHK-Cu from skin and wound-healing research, paired with SNAP-8, a topical peptide aimed at expression lines.</p>
+    <ul class="stack-list">
+      <li><a href="compounds/ghk-cu.html"><span class="stack-cmp">GHK-Cu <span>&rarr;</span></span><span class="stack-tag">A copper-binding tripeptide found in human blood, best known from skin care and wound-healing research.</span></a></li>
+      <li><a href="compounds/snap-8.html"><span class="stack-cmp">SNAP-8 <span>&rarr;</span></span><span class="stack-tag">An eight-amino-acid relative of Argireline marketed as a topical &#x27;Botox-like&#x27; peptide; tested only in small multi-ingredient studies.</span></a></li>
+    </ul>
+  </article>
+  <article class="stack-card">
+    <div class="stack-top"><span class="stack-cat">Longevity</span></div>
+    <h2 class="stack-name">Bioregulator stack</h2>
+    <p class="stack-why">Three of Khavinson&#x27;s peptide bioregulators: Epitalon from telomerase cell studies, Thymalin for the thymus and Pinealon for neurons. Most of this data comes from the developers&#x27; own small studies.</p>
+    <ul class="stack-list">
+      <li><a href="compounds/epitalon.html"><span class="stack-cmp">Epitalon <span>&rarr;</span></span><span class="stack-tag">A four-amino-acid pineal peptide best known for activating telomerase in cell studies.</span></a></li>
+      <li><a href="compounds/thymalin.html"><span class="stack-cmp">Thymalin <span>&rarr;</span></span><span class="stack-tag">A thymus extract from Russia&#x27;s peptide bioregulator program, supported mostly by small studies from its developers.</span></a></li>
+      <li><a href="compounds/pinealon.html"><span class="stack-cmp">Pinealon <span>&rarr;</span></span><span class="stack-tag">A three-amino-acid &#x27;brain bioregulator&#x27; that protected neurons from oxidative stress in lab studies.</span></a></li>
+    </ul>
+  </article>
+  <article class="stack-card">
+    <div class="stack-top"><span class="stack-cat">Immune</span></div>
+    <h2 class="stack-name">Immune stack</h2>
+    <p class="stack-why">Thymosin alpha-1, studied for decades as an immune modulator, alongside KPV for its anti-inflammatory signal.</p>
+    <ul class="stack-list">
+      <li><a href="compounds/thymosin-alpha-1.html"><span class="stack-cmp">Thymosin Alpha-1 <span>&rarr;</span></span><span class="stack-tag">A thymus peptide studied for decades as an immune modulator, with mixed results in hepatitis, cancer and sepsis trials.</span></a></li>
+      <li><a href="compounds/kpv.html"><span class="stack-cmp">KPV <span>&rarr;</span></span><span class="stack-tag">A three-amino-acid fragment of alpha-MSH studied for calming gut inflammation in colitis models.</span></a></li>
+    </ul>
+  </article>
+  </div>
+</section>
+
+<p class="stack-note">No study has tested most of these combinations together. These are research pairings for education, not recommendations to use them.</p>
+
+<section class="section">
+  <div class="skool-callout">
+    <div class="kicker">Protocols live here</div>
+    <h2>Want the full breakdown?</h2>
+    <p>How I think about each stack, step by step, is in my Skool community.</p>
+    <a class="btn-primary" href="https://www.skool.com/peptides-101-9175/about?ref=94d158cb9b9c4572948aa9f240f013f4" target="_blank" rel="noopener noreferrer">Join My Skool →</a>
+  </div>
+</section>
+
+<footer>
+  <p><b>Educational use only.</b> This page is for educational and research purposes only. It is not medical advice, and nothing here recommends using research products in people. Talk to a qualified healthcare professional about any health decisions.</p>
+  <p><b>Affiliate disclosure.</b> Some links on this page are affiliate or referral links. If you buy through them, I may earn a commission or credit at no extra cost to you.</p>
+  <div class="copyright">© 2026 PYRE — pyreresearch.com</div>
+</footer>
+
+<script>
+  document.querySelectorAll('.copy-btn').forEach(function (btn) {
+    btn.addEventListener('click', function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      var code = btn.getAttribute('data-code');
+      navigator.clipboard.writeText(code).then(function () {
+        var original = btn.innerHTML;
+        btn.innerHTML = '✓';
+        setTimeout(function () { btn.innerHTML = original; }, 1200);
+      });
+    });
+  });
+</script>
+
+</body>
+</html>
