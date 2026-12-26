@@ -180,7 +180,7 @@
       var(--bg);
     mask-image: linear-gradient(#000 0%, rgba(0,0,0,0.55) 60%, rgba(0,0,0,0.25) 100%);
   }
-  .nav { position: sticky; top: 0; z-index: 60; background: rgba(3,3,5,0.78); backdrop-filter: blur(14px); border-bottom: 1px solid var(--border); }
+  .nav { position: sticky; top: 0; z-index: 60; max-width: none; margin: 0; padding: 12px max(20px, calc(50vw - 570px)); background: rgba(3,3,5,0.78); backdrop-filter: blur(14px); border-bottom: 1px solid var(--border); }
   .nav-brand { font-family: var(--serif); font-style: italic; font-weight: 700; font-size: 20px; text-transform: lowercase; }
   .nav-brand span { color: var(--accent); text-shadow: 0 0 10px var(--accent); }
   .nav-back { font-size: 13.5px; font-weight: 600; text-transform: lowercase; color: var(--text); border: 1px solid var(--border-bright); background: rgba(167,139,250,0.08); box-shadow: 0 0 22px rgba(167,139,250,0.18) inset; border-radius: 999px; }
