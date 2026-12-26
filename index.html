@@ -380,10 +380,10 @@
   .follow-row {
     --gap: 10px; position: relative;
     display: grid; grid-template-columns: repeat(7, 1fr); gap: var(--gap);
-    margin-top: 40px;
+    margin-top: 46px;
   }
   .follow-row::before {
-    content: ''; position: absolute; left: 50%; top: -40px; height: 22px;
+    content: ''; position: absolute; left: 50%; top: -30px; height: 12px;
     border-left: 1px solid var(--border-bright);
   }
   .follow-tile {
@@ -399,7 +399,7 @@
   }
   .follow-tile::after {
     content: ''; position: absolute; top: -18px;
-    left: calc(var(--gap) / -2); right: calc(var(--gap) / -2);
+    left: calc(var(--gap) / -2 - 1px); right: calc(var(--gap) / -2 - 1px);
     border-top: 1px solid var(--border-bright);
   }
   .follow-tile:first-child::after { left: 50%; }
