@@ -1,0 +1,318 @@
+NEW_COMPOUNDS = [
+    {
+        "slug": "chonluten", "name": "Chonluten", "aka": ["EDG", "Glu-Asp-Gly"],
+        "sequence": "E D G",
+        "category": "bioregulator", "evidence": "preclinical",
+        "kind": "Synthetic tripeptide (Khavinson bioregulator)",
+        "status": "Not approved for any human use",
+        "tagline": "A three-amino-acid 'bronchial bioregulator' from the St. Petersburg peptide program, studied so far only in cell cultures and computer models.",
+        "overview": [
+            "Chonluten is the synthetic tripeptide Glu-Asp-Gly (EDG). Its developers describe it as a bronchial bioregulator modeled on a peptide from lung tissue, with the respiratory system as its main target [[35408963]].",
+            "It belongs to the short peptides developed by Vladimir Khavinson's group, who propose that such peptides regulate gene expression [[34834147]]. Nearly all published work on these peptides comes from that group and its collaborators, and for Chonluten the findings are from cell cultures and modeling only [[35408963]] [[36979488]].",
+        ],
+        "mechanism": [
+            "In a human monocyte cell line, Chonluten increased activation of the growth-signaling kinase ERK1/2 and of STAT1, a signaling protein the authors linked to a receptor-independent route [[35408963]].",
+            "Computer docking work predicted that EDG could fit the binding sites of the cell-membrane transporters LAT1, LAT2 and PEPT1, which the authors suggested could explain how it enters cells. This is a modeling result and has not been tested experimentally [[36979488]].",
+        ],
+        "findings": [
+            "In differentiated macrophage cultures exposed to bacterial endotoxin (LPS), Chonluten and four other Khavinson peptides lowered release of the inflammatory signals TNF and IL-6, and reduced how strongly the immune cells stuck to activated blood-vessel cells [[35408963]].",
+            "In the same study, Chonluten was the only peptide that roughly doubled the share of monocytes undergoing programmed cell death compared with the other peptides [[35408963]].",
+            "In organ cultures of rat skin, a tripeptide with the same sequence (Glu-Asp-Gly, coded T-34) was the only one of five related tripeptides that did not stimulate cell growth in tissue from young animals [[22803085]].",
+        ],
+        "safety": [
+            "No animal or human studies of Chonluten were found, so nothing is known about its safety, purity or behavior in the body [[35408963]] [[34834147]].",
+        ],
+        "related": ["thymalin", "epitalon", "crystagen"],
+    },
+    {
+        "slug": "crystagen", "name": "Crystagen", "aka": [],
+        "category": "bioregulator", "evidence": "preclinical",
+        "kind": "Synthetic short peptide (Khavinson bioregulator)",
+        "status": "Not approved for any human use",
+        "tagline": "A short 'immune bioregulator' peptide with a single Russian-language study behind it.",
+        "overview": [
+            "Crystagen is one of the short peptides from the St. Petersburg Institute of Bioregulation and Gerontology, studied there alongside Vilon and Thymogen for effects on the aging immune system [[28976144]].",
+            "A PubMed search for Crystagen returned only one paper, a Russian-language study with an English abstract, so its structure and effects are barely described in peer-reviewed research [[b15-pubmed-crystagen]] [[28976144]]. We did not find a paper that states its amino acid sequence.",
+        ],
+        "mechanism": [
+            "Its developers propose that short peptides of this kind enter cells and the nucleus and change gene expression by binding DNA and histone proteins; this is a general claim for the peptide family, not a finding about Crystagen itself [[34834147]].",
+        ],
+        "findings": [
+            "In the one study found, which looked at the spleen during aging, Crystagen activated B cells of the immune system but, unlike some of the other peptides tested, did not promote renewal of spleen cells [[28976144]]. The abstract does not say whether the work was in animals or tissue cultures.",
+        ],
+        "safety": [
+            "With essentially one published study, nothing is known about Crystagen's safety, purity or behavior in the body [[b15-pubmed-crystagen]] [[28976144]].",
+        ],
+        "related": ["thymalin", "chonluten", "cortagen"],
+    },
+    {
+        "slug": "epobis", "name": "Epobis", "aka": ["EPO-derived peptide"],
+        "category": "healing", "evidence": "preclinical",
+        "kind": "Synthetic dendrimeric peptide derived from the sequence of human erythropoietin (EPO)",
+        "status": "Not approved for any human use",
+        "tagline": "A lab-designed EPO fragment that protected nerve cells in dishes and rats without raising red blood cells; never tested in people.",
+        "overview": [
+            "Epobis is a synthetic peptide built on part of human erythropoietin (EPO), the hormone that drives red blood cell production. It was designed from the crystal structure of EPO bound to its receptor, using amino acids from EPO's high-affinity binding site [[22469063]].",
+            "The idea was to keep EPO's nerve-protective and anti-inflammatory effects without its blood-boosting effect, which limits EPO's use as a brain-protective drug [[27990061]]. Most of the research comes from one University of Copenhagen group [[22469063]] [[27990061]].",
+        ],
+        "mechanism": [
+            "In lab tests Epobis bound specifically to the EPO receptor and caused nerve fibers to grow from cultured neurons, an effect that depended on the neurons having that receptor [[22469063]].",
+            "It lowered release of the inflammatory signal TNF from activated macrophages and rat microglia (brain immune cells) [[27990061]].",
+        ],
+        "findings": [
+            "In cultured hippocampal and cerebellar neurons, Epobis improved survival after toxic or nutrient-deprivation injury [[22469063]].",
+            "In rats it reached both blood and spinal fluid, did not stimulate red blood cell production, delayed signs of a multiple sclerosis-like disease (EAE), and improved a social memory test 3 days after treatment but not sooner [[27990061]].",
+            "A 2026 study by a separate group found that Epobis activated EPO receptor signaling in prolactinoma (pituitary tumor) cells and mice and made the tumors more sensitive to dopamine agonist drugs [[42822553]].",
+        ],
+        "safety": [
+            "No human studies of Epobis were found, so its safety in people is unknown [[27990061]].",
+            "The fact that it did not raise red blood cells in rats is encouraging but does not show safety in humans [[27990061]].",
+        ],
+        "related": ["ara-290", "fgl", "dnsp-11"],
+    },
+    {
+        "slug": "fgl", "name": "FGL", "aka": ["FG loop peptide", "FGL(L)", "NCAM mimetic peptide"],
+        "category": "nootropic", "evidence": "limited",
+        "kind": "Synthetic 15-amino-acid peptide from the neural cell adhesion molecule (NCAM)",
+        "status": "Investigational; not approved for any use",
+        "tagline": "A nerve-adhesion-molecule fragment that protected neurons and memory in rodents; one small safety study in healthy men, then no further trials published.",
+        "overview": [
+            "FGL is a 15-amino-acid peptide taken from the second fibronectin type III module of NCAM, a protein that helps nerve cells stick together and form connections [[23076631]] [[15525346]].",
+            "It was put into clinical development for neurodegenerative disorders such as Alzheimer's disease [[17375985]]. Much of the research comes from the University of Copenhagen group that designed it and from Enkam Pharmaceuticals, which developed it [[15525346]] [[27352075]].",
+        ],
+        "mechanism": [
+            "FGL binds to and activates the fibroblast growth factor receptor (FGFR) directly, without needing NCAM-to-NCAM binding first. Its effects on nerve growth and survival in rat neurons depended on FGFR and on the MAPK and PI3K signaling pathways [[15525346]].",
+            "In mice lacking NCAM, FGL restored reduced activation of FGFR1 and of the memory-related enzymes CaMKII and CaMKIV in the hippocampus [[19909731]]. In aged rats it reduced microglial activation and the inflammatory signal IL-1beta, partly by raising the anti-inflammatory protein CD200 on neurons [[18468731]].",
+        ],
+        "findings": [
+            "In aged rats, FGL reversed an age-related impairment in long-term potentiation, a cell-level model of memory [[18468731]]. In rats given phencyclidine as newborns, a schizophrenia-related model, long-term FGL treatment protected working memory but not reversal learning [[19133297]].",
+            "It protected hippocampal neurons from oxygen and glucose deprivation in culture and in a gerbil model of global brain ischemia [[16197499]]. After stroke in rats it mobilized neural stem cells, supported remyelination and modulated microglia [[27352075]] [[24817672]].",
+            "In rats injected with amyloid-beta, FGL prevented a social memory deficit and partly reduced loss of CA1 neurons, but FGL alone in healthy rats also caused a similar loss of CA1 neurons [[23951173]]. In healthy young rats it reduced hippocampal volume and pyramidal neuron numbers while increasing markers of new neurons [[23076631]].",
+            "A 2018 review lists FGL among NCAM-mimetic peptides tested in preclinical models of stroke, brain injury and Alzheimer's disease [[30003388]].",
+        ],
+        "safety": [
+            "In an open-label phase 1 study of 24 healthy men, single nasal doses were well tolerated; brief nasal burning and watery eyes were the main side effects [[17375985]]. We found no published trials in patients.",
+            "The rat findings of neuron loss in healthy animals suggest effects that differ with age and brain health, which has not been studied in people [[23951173]] [[23076631]].",
+        ],
+        "related": ["dnsp-11", "epobis", "dihexa"],
+    },
+    {
+        "slug": "dnsp-11", "name": "DNSP-11", "aka": ["Dopamine neuron stimulating peptide-11", "GDNF propeptide"],
+        "category": "nootropic", "evidence": "preclinical",
+        "kind": "Synthetic 11-amino-acid amidated peptide from the GDNF pro-region",
+        "status": "Not approved for any human use",
+        "tagline": "A small peptide from the pro-region of the nerve growth factor GDNF that boosted dopamine neurons in rats and monkeys; no human studies.",
+        "overview": [
+            "DNSP-11 (dopamine neuron stimulating peptide-11) is an 11-amino-acid peptide from the pro-domain of glial cell line-derived neurotrophic factor (GDNF), a protein that supports dopamine neurons [[20305789]] [[24406899]].",
+            "It was developed as a smaller, easier-to-deliver alternative to GDNF for Parkinson's disease research [[20305789]]. Almost all published work comes from one University of Kentucky group [[20305789]] [[25999268]] [[29614295]].",
+        ],
+        "mechanism": [
+            "Unlike GDNF, it does not appear to work mainly through GDNF's usual receptor GFRalpha1; in cells it blocked staurosporine toxicity and prevented release of cytochrome c from mitochondria, a step in cell death [[20305789]].",
+            "In a dopamine cell line it caused phosphorylation of ERK1/2, a growth-signaling kinase [[24406899]]. It protected human kidney cells from mitochondrial toxins, and unlike GDNF it does not bind heparin [[21507484]].",
+        ],
+        "findings": [
+            "In cultures it improved survival and nerve-fiber growth of fetal midbrain neurons, and protected dopamine cells from the toxin 6-OHDA [[20305789]].",
+            "In rats, one injection into the substantia nigra raised dopamine and its breakdown products for up to 28 days and improved rotational behavior in a Parkinson's model [[20305789]]. A later study found more potassium-evoked dopamine release in some striatal areas at 2 weeks, without changes in movement [[24406899]].",
+            "Given repeatedly into the nose, it reached the striatum in rats and partly protected dopamine neurons in a 6-OHDA model [[25999268]]. In rhesus macaques, repeated nasal delivery changed striatal dopamine metabolites without visible behavioral side effects or weight loss [[29614295]].",
+            "Separate lab work found it does not form amyloid itself and slowed aggregation of amyloid-beta and IAPP in test tubes [[36671553]]. An antibody study found DNSP-11-like signal in rat brain areas where GDNF is not expressed [[31394198]].",
+        ],
+        "safety": [
+            "No human studies were found. The monkey study reported no observable adverse behavior or weight loss, but it was a small proof-of-concept study [[29614295]].",
+        ],
+        "related": ["fgl", "epobis", "cerebrolysin"],
+    },
+    {
+        "slug": "capromorelin", "name": "Capromorelin", "aka": ["Entyce", "Elura", "CP-424,391"],
+        "category": "gh", "evidence": "trials",
+        "kind": "Oral small-molecule ghrelin receptor agonist (growth hormone secretagogue)",
+        "status": "FDA-approved for animals only (Entyce for dogs, Elura for cats); not approved for human use; prohibited in sport by WADA",
+        "tagline": "A ghrelin-mimicking appetite drug approved for dogs and cats; a human trial in older adults found small gains in lean mass along with blood-sugar side effects.",
+        "overview": [
+            "Capromorelin mimics ghrelin, the stomach hormone that drives hunger and triggers growth hormone release, by activating the growth hormone secretagogue receptor (GHS-R1a) [[29468076]].",
+            "Drugs of this class were first developed by Pfizer and others to raise growth hormone in frail older people [[29468076]]. The FDA has approved capromorelin as Entyce to stimulate appetite in dogs and as Elura to manage weight loss in cats with chronic kidney disease [[b15-fda-elura]]. It has no human approval.",
+            "The World Anti-Doping Agency names capromorelin among prohibited growth hormone secretagogues, banned at all times [[b15-wada-2026]].",
+        ],
+        "mechanism": [
+            "In dogs it increased food intake and body weight, raised growth hormone after each dose and kept IGF-1 elevated across a week; the growth hormone and cortisol responses became smaller with repeated dosing [[27597271]].",
+        ],
+        "findings": [
+            "In a randomized trial of 395 adults aged 65 to 84 with mild functional limitation, capromorelin raised IGF-1. At 6 months, lean body mass rose 1.4 kg versus 0.3 kg on placebo, and tandem walking improved; stair climbing improved by 12 months [[19174493]]. The trial was stopped early under preset criteria [[19174493]].",
+            "In a randomized, masked, placebo-controlled study in healthy Beagle dogs, food intake and body weight rose with capromorelin compared with placebo [[28056951]]. A review by the developing company summarizes the dog and cat data [[29468076]].",
+        ],
+        "safety": [
+            "In the human trial, side effects included fatigue, insomnia and small rises in fasting glucose, HbA1c and insulin resistance [[19174493]].",
+            "In cats, vomiting, drooling, lethargy, head shaking and lip smacking were more common than on placebo [[29057482]]. The FDA notes vomiting and drooling as the most common effects in cats, plus short-lived drops in heart rate and blood pressure and rises in blood sugar in a lab study [[b15-fda-elura]].",
+        ],
+        "related": ["mk-677", "ipamorelin", "ghrp-6"],
+    },
+    {
+        "slug": "ace-083", "name": "ACE-083", "aka": ["Follistatin-based fusion protein"],
+        "category": "gh", "evidence": "trials",
+        "kind": "Locally acting follistatin-based fusion protein (large protein, not a peptide)",
+        "status": "Investigational; development discontinued in 2020; not approved; myostatin-binding proteins are prohibited by WADA",
+        "tagline": "A follistatin-based protein that grew the injected muscle in trials but did not improve function, so development stopped.",
+        "overview": [
+            "ACE-083 is a follistatin-based fusion protein from Acceleron Pharma, designed to act only in the muscle it is injected into [[31388039]] [[29486514]].",
+            "In 2020 Acceleron stopped developing it after a phase 2 trial in Charcot-Marie-Tooth disease increased muscle volume but not function or quality of life [[b15-biopharmadive-ace083]].",
+            "WADA's prohibited list bans myostatin-binding proteins, naming follistatin as an example [[b15-wada-2026]].",
+        ],
+        "mechanism": [
+            "In lab tests ACE-083 bound and neutralized myostatin, activin A, activin B and GDF11, proteins that hold back muscle growth. It also bound heparin and the tissue matrix strongly, which helps keep it at the injection site [[31388039]].",
+            "In mice it caused growth of the injected muscle only, without systemic muscle or hormone effects, and increased force in models of Charcot-Marie-Tooth disease and Duchenne muscular dystrophy [[31388039]].",
+        ],
+        "findings": [
+            "In a phase 1 randomized trial in 58 healthy postmenopausal women, injected thigh and shin muscles grew by about 15% and 9% at most, without significant change in strength [[29486514]].",
+            "In a phase 2 trial in Charcot-Marie-Tooth disease (63 adults), total muscle volume rose 13.5% more than placebo, but walking tests, function and quality of life did not improve [[35545446]].",
+            "In a phase 2 trial in facioscapulohumeral muscular dystrophy (95 participants across two parts), muscle volume rose significantly, but function and patient-reported outcomes did not consistently improve [[35428982]].",
+        ],
+        "safety": [
+            "Across the trials, mild to moderate injection-site reactions were the most common side effects, and no serious adverse events were seen in the phase 1 study [[29486514]] [[35545446]] [[35428982]].",
+            "Because development stopped, long-term safety data do not exist [[b15-biopharmadive-ace083]].",
+        ],
+        "related": ["follistatin-344", "ace-031"],
+    },
+    {
+        "slug": "amlexanox", "name": "Amlexanox", "aka": ["Aphthasol", "AA-673"],
+        "category": "fatloss", "evidence": "approved",
+        "kind": "Small molecule (not a peptide), TBK1 and IKK-epsilon inhibitor",
+        "status": "FDA-approved in 1996 as a mouth paste for canker sores (Aphthasol, now discontinued in the US); not approved for weight loss or diabetes",
+        "tagline": "An old canker-sore drug that turned out to block two inflammatory kinases; it caused weight loss in obese mice and modest blood-sugar benefits in a small trial.",
+        "overview": [
+            "Amlexanox was approved by the FDA in 1996 as Aphthasol, an oral paste for canker sores (aphthous ulcers); that product is listed as discontinued [[b15-fda-aphthasol]] [[b15-fda-aphthasol-label]].",
+            "In 2013 researchers found it inhibits TBK1 and IKK-epsilon, two kinases switched on in fat and liver by a high-fat diet, which led to its study for obesity and diabetes [[23396211]]. Most of this metabolic work comes from one academic group [[23396211]] [[28683283]].",
+        ],
+        "mechanism": [
+            "The FDA label says how amlexanox heals canker sores is unknown; in the lab it inhibits release of inflammatory mediators such as histamine and leukotrienes [[b15-fda-aphthasol-label]].",
+            "In obese mice, blocking TBK1 and IKK-epsilon with amlexanox raised energy expenditure through increased heat production [[23396211]]. Chemists have since made analogues based on the crystal structure of TBK1 bound to amlexanox [[30270002]].",
+        ],
+        "findings": [
+            "In obese mice, amlexanox caused weight loss, improved insulin sensitivity and reduced fatty liver [[23396211]].",
+            "In a randomized, double-blind, placebo-controlled study of 42 obese patients with type 2 diabetes and fatty liver, amlexanox modestly lowered HbA1c and fructosamine. Only a subset of 'responders' also improved insulin sensitivity and liver fat, and they had a distinct inflammatory gene signature in fat at baseline [[28683283]].",
+            "For canker sores, randomized trials found topical amlexanox reduced ulcer size and pain compared with placebo [[19419555]], and it performed similarly to a steroid paste [[27703603]].",
+        ],
+        "safety": [
+            "In the FDA label for the mouth paste, side effects were uncommon: brief stinging or burning in 1-2% of patients, and contact mucositis, nausea and diarrhea in under 1% [[b15-fda-aphthasol-label]].",
+            "Safety of amlexanox taken by mouth for metabolic disease has only been tested in the small diabetes trial [[28683283]].",
+        ],
+        "related": ["cl-316243", "sobetirome", "metformin"],
+    },
+    {
+        "slug": "cl-316243", "name": "CL-316243", "aka": ["CL 316,243"],
+        "category": "fatloss", "evidence": "limited",
+        "kind": "Small molecule (not a peptide), selective beta-3 adrenergic receptor agonist",
+        "status": "Research compound; not approved for any use",
+        "tagline": "A highly selective beta-3 agonist that melts fat in rodents and is a standard lab tool; one small human study showed metabolic effects but no weight loss.",
+        "overview": [
+            "CL-316243 is a highly selective agonist of the beta-3 adrenergic receptor, found mainly on fat cells [[9753292]]. It is widely used in mouse research to switch on brown and 'beige' fat [[24090673]] [[39120264]].",
+            "Beta-3 agonists work strongly against obesity and insulin resistance in rodents, but humans have fewer beta-3 receptors and less brown fat [[12007528]], and drugs of this class have not succeeded as obesity treatments [[39120264]].",
+        ],
+        "mechanism": [
+            "In mice it greatly increased glucose uptake into brown fat, and also into white fat and muscle, on PET scans [[24090673]].",
+            "In diabetic Zucker rats, long-term treatment normalized blood sugar and lowered free fatty acids. The authors proposed that its effect on muscle is indirect, through stimulating brown fat and lowering circulating fatty acids [[11474483]].",
+        ],
+        "findings": [
+            "In an 8-week randomized trial in 14 lean young men, it increased insulin action at 4 weeks and fat burning (fat oxidation) by 23% at 8 weeks, but did not change 24-hour energy expenditure, body weight or body composition [[9753292]].",
+            "Its insulin effects faded by 8 weeks along with an unexpected fall in blood levels of the drug, and the authors noted its poor absorption [[9753292]] [[10335419]].",
+        ],
+        "safety": [
+            "In the human trial it caused no change in heart rate or blood pressure and no tremor, side effects linked to beta-1 and beta-2 receptors [[9753292]].",
+            "Human data are limited to that one small, short study [[9753292]]. A review noted that near-absolute selectivity is needed to avoid heart-related side effects from other beta receptors [[12007528]].",
+        ],
+        "related": ["amlexanox", "sobetirome", "slu-pp-332"],
+    },
+    {
+        "slug": "sobetirome", "name": "Sobetirome", "aka": ["GC-1", "QRX-431"],
+        "category": "fatloss", "evidence": "limited",
+        "kind": "Small molecule (not a peptide), selective thyroid hormone receptor beta agonist (thyromimetic)",
+        "status": "Investigational; not approved for any use",
+        "tagline": "A liver-targeted thyroid hormone mimic developed to lower cholesterol; early human trials went well, but development stalled.",
+        "overview": [
+            "Sobetirome (GC-1, QRX-431) is a synthetic thyroid hormone analogue that prefers thyroid hormone receptor beta (TRbeta) over TRalpha [[19002578]]. The aim was to lower cholesterol through liver TRbeta without stimulating the heart through TRalpha [[19002578]].",
+            "It completed phase 1 human trials with favorable results, but further trials were considered unlikely because of newer cholesterol drugs and concerns raised by a related compound, eprotirome [[26565124]].",
+        ],
+        "mechanism": [
+            "It lowers cholesterol and triglycerides by raising liver LDL receptors, promoting reverse cholesterol transport and increasing bile acid production [[21208155]].",
+            "Sobetirome binds the main liver thyroid receptor TRbeta1 more than TRalpha1, the form mainly responsible for thyroid effects on heart, muscle and bone, and it builds up preferentially in the liver [[26565124]].",
+        ],
+        "findings": [
+            "In adult female rats over 6 weeks, it raised oxygen use as much as thyroid hormone (T3) did and reduced fat mass, though less than T3, while sparing muscle mass and without raising food intake [[17400799]].",
+            "Because it crosses into the brain, it has been studied for myelin repair; prodrug versions were made to deliver more of it to the brain [[27707627]]. It improved myelination in a cell model of multiple system atrophy [[38086536]].",
+            "In mice lacking the thyroid hormone transporter MCT8, it acted on thyroid-responsive genes in the brain but lowered circulating T4 and T3 [[29845892]]. In mouse lung injury it reduced fibrosis through TRbeta [[39375377]].",
+        ],
+        "safety": [
+            "Reviewers described its phase 1 results as free of obvious harmful effects, but those data are limited and long-term human safety is unknown [[26565124]].",
+            "In mice it suppressed circulating thyroid hormones [[29845892]]. Long-term use of eprotirome, a similar compound, caused cartilage problems in dogs, which reduced interest in this drug class [[26565124]].",
+        ],
+        "related": ["cl-316243", "amlexanox", "l-carnitine"],
+    },
+]
+
+def _r(pmid, doi, title, authors, journal, year, types):
+    return {"pmid": pmid, "doi": doi, "title": title, "authors": authors, "journal": journal, "year": year, "types": types}
+
+NEW_REFS = {r["pmid"]: r for r in [
+    _r("35408963", "10.3390/ijms23073607", "Peptides Regulating Proliferative Activity and Inflammatory Pathways in the Monocyte/Macrophage THP-1 Cell Line", "Avolio F et al.", "Int J Mol Sci", "2022", ["Journal Article"]),
+    _r("34834147", "10.3390/molecules26227053", "Peptide Regulation of Gene Expression: A Systematic Review", "Khavinson VK et al.", "Molecules", "2021", ["Journal Article", "Systematic Review"]),
+    _r("36979488", "10.3390/biom13030552", "Feasibility of Transport of 26 Biologically Active Ultrashort Peptides via LAT and PEPT Family Transporters", "Khavinson VK et al.", "Biomolecules", "2023", ["Journal Article"]),
+    _r("22803085", "10.1007/s10517-012-1527-9", "Effect of bioregulatory tripeptides on the culture of skin cells from young and old rats", "Voicekhovskaya MA et al.", "Bull Exp Biol Med", "2012", ["Journal Article"]),
+    _r("28976144", None, "[Molecular aspects of immunoprotective activity of peptides in spleen during the ageing process]", "Chervyakova NA et al.", "Adv Gerontol", "2014", ["English Abstract", "Journal Article"]),
+    _r("22469063", "10.1111/j.1471-4159.2012.07751.x", "A new agonist of the erythropoietin receptor, Epobis, induces neurite outgrowth and promotes neuronal survival", "Pankratova S et al.", "J Neurochem", "2012", ["Journal Article", "Research Support, Non-U.S. Gov't"]),
+    _r("27990061", "10.1155/2016/1346390", "Epobis is a Nonerythropoietic and Neuroprotective Agonist of the Erythropoietin Receptor with Anti-Inflammatory and Memory Enhancing Effects", "Dmytriyeva O et al.", "Mediators Inflamm", "2016", ["Journal Article"]),
+    _r("42822553", "10.1016/j.phrs.2026.109654", "Activation of the EPO-EPOR axis enhances dopamine agonist sensitivity through mitochondrial STAT5A-mediated suppression of mtDNA transcription in prolactinomas", "Guo X et al.", "Pharmacol Res", "2026", ["Journal Article"]),
+    _r("15525346", "10.1111/j.1471-4159.2004.02779.x", "An NCAM-derived FGF-receptor agonist, the FGL-peptide, induces neurite outgrowth and neuronal survival in primary rat neurons", "Neiiendam JL et al.", "J Neurochem", "2004", ["Journal Article", "Research Support, Non-U.S. Gov't"]),
+    _r("16197499", "10.1111/j.1460-9568.2005.04345.x", "A synthetic NCAM-derived peptide, FGL, protects hippocampal neurons from ischemic insult both in vitro and in vivo", "Skibo GG et al.", "Eur J Neurosci", "2005", ["Comparative Study", "Journal Article", "Research Support, Non-U.S. Gov't"]),
+    _r("18468731", "10.1016/j.neurobiolaging.2008.03.017", "A novel anti-inflammatory role of NCAM-derived mimetic peptide, FGL", "Downer EJ et al.", "Neurobiol Aging", "2010", ["Journal Article", "Research Support, Non-U.S. Gov't"]),
+    _r("19133297", "10.1016/j.bbr.2008.12.012", "Effect of an NCAM mimetic peptide FGL on impairment in spatial learning and memory after neonatal phencyclidine treatment in rats", "Secher T et al.", "Behav Brain Res", "2009", ["Journal Article", "Research Support, Non-U.S. Gov't"]),
+    _r("24817672", "10.1007/s12015-014-9512-5", "The synthetic NCAM mimetic peptide FGL mobilizes neural stem cells in vitro and in vivo", "Klein R et al.", "Stem Cell Rev Rep", "2014", ["Journal Article", "Research Support, Non-U.S. Gov't"]),
+    _r("27352075", "10.1007/s11481-016-9694-5", "The Neural Cell Adhesion Molecule-Derived (NCAM)-Peptide FG Loop (FGL) Mobilizes Endogenous Neural Stem Cells and Promotes Endogenous Regenerative Capacity after Stroke", "Klein R et al.", "J Neuroimmune Pharmacol", "2016", ["Journal Article", "Research Support, Non-U.S. Gov't"]),
+    _r("23951173", "10.1371/journal.pone.0071479", "Amyloid-beta induced CA1 pyramidal cell loss in young adult rats is alleviated by systemic treatment with FGL, a neural cell adhesion molecule-derived mimetic peptide", "Corbett NJ et al.", "PLoS One", "2013", ["Journal Article", "Research Support, Non-U.S. Gov't"]),
+    _r("23076631", "10.1007/s11064-012-0908-9", "An NCAM mimetic, FGL, alters hippocampal cellular morphometry in young adult (4 month-old) rats", "Ojo B et al.", "Neurochem Res", "2013", ["Journal Article", "Research Support, Non-U.S. Gov't"]),
+    _r("17375985", "10.2165/00003088-200746040-00007", "Tolerability, safety and pharmacokinetics of the FGLL peptide, a novel mimetic of neural cell adhesion molecule, following intranasal administration in healthy volunteers", "Anand R et al.", "Clin Pharmacokinet", "2007", ["Clinical Trial, Phase I", "Journal Article", "Research Support, Non-U.S. Gov't"]),
+    _r("30003388", "10.1007/s11064-018-2594-8", "NCAM Mimetic Peptides: Potential Therapeutic Target for Neurological Disorders", "Chu C et al.", "Neurochem Res", "2018", ["Journal Article", "Review"]),
+    _r("19909731", "10.1016/j.brainres.2009.11.003", "NCAM-mimetic, FGL peptide, restores disrupted fibroblast growth factor receptor (FGFR) phosphorylation and FGFR mediated signaling in neural cell adhesion molecule (NCAM)-deficient mice", "Aonurm-Helm A et al.", "Brain Res", "2010", ["Journal Article", "Research Support, Non-U.S. Gov't"]),
+    _r("20305789", "10.1371/journal.pone.0009752", "Dopamine neuron stimulating actions of a GDNF propeptide", "Bradley LH et al.", "PLoS One", "2010", ["Journal Article", "Research Support, N.I.H., Extramural", "Research Support, Non-U.S. Gov't"]),
+    _r("21507484", "10.1016/j.npep.2011.03.003", "Evaluation of the physical and in vitro protective activity of three synthetic peptides derived from the pro- and mature GDNF sequence", "Kelps KA et al.", "Neuropeptides", "2011", ["Journal Article"]),
+    _r("24406899", "10.1016/j.peptides.2013.12.007", "Dynamic changes in dopamine neuron function after DNSP-11 treatment: effects in vivo and increased ERK 1/2 phosphorylation in vitro", "Fuqua JL et al.", "Peptides", "2014", ["Journal Article", "Research Support, N.I.H., Extramural", "Research Support, Non-U.S. Gov't", "Research Support, U.S. Gov't, Non-P.H.S."]),
+    _r("25999268", "10.1016/j.jneumeth.2015.05.006", "Methodology and effects of repeated intranasal delivery of DNSP-11 in a rat model of Parkinson's disease", "Stenslik MJ et al.", "J Neurosci Methods", "2015", ["Journal Article", "Research Support, N.I.H., Extramural", "Research Support, Non-U.S. Gov't"]),
+    _r("29614295", "10.1016/j.jneumeth.2018.03.006", "Methodology and effects of repeated intranasal delivery of DNSP-11 in awake Rhesus macaques", "Stenslik MJ et al.", "J Neurosci Methods", "2018", ["Journal Article", "Research Support, N.I.H., Extramural", "Research Support, Non-U.S. Gov't"]),
+    _r("31394198", "10.1016/j.jchemneu.2019.101664", "Spatial and temporal immunoreactivity in the rat brain using an affinity purified polyclonal antibody to DNSP-11", "Sonne JWH et al.", "J Chem Neuroanat", "2019", ["Journal Article", "Research Support, N.I.H., Extramural"]),
+    _r("36671553", "10.3390/biom13010167", "Novel Hominid-Specific IAPP Isoforms: Potential Biomarkers of Early Alzheimer's Disease and Inhibitors of Amyloid Formation", "Liu QR et al.", "Biomolecules", "2023", ["Journal Article", "Research Support, N.I.H., Intramural"]),
+    _r("29468076", "10.1002/vms3.83", "Capromorelin: a ghrelin receptor agonist and novel therapy for stimulation of appetite in dogs", "Rhodes L et al.", "Vet Med Sci", "2018", ["Journal Article", "Review"]),
+    _r("28056951", "10.1186/s12917-016-0925-z", "Capromorelin oral solution (ENTYCE®) increases food consumption and body weight when administered for 4 consecutive days to healthy adult Beagle dogs in a randomized, masked, placebo controlled study", "Zollers B et al.", "BMC Vet Res", "2017", ["Journal Article", "Randomized Controlled Trial"]),
+    _r("27597271", "10.1111/jvp.12344", "Capromorelin increases food consumption, body weight, growth hormone, and sustained insulin-like growth factor 1 concentrations when administered to healthy adult Beagle dogs", "Zollers B et al.", "J Vet Pharmacol Ther", "2017", ["Clinical Trial", "Journal Article"]),
+    _r("29057482", "10.1111/jvp.12459", "Evaluation of the safety of daily administration of capromorelin in cats", "Wofford JA et al.", "J Vet Pharmacol Ther", "2018", ["Journal Article", "Randomized Controlled Trial"]),
+    _r("19174493", "10.1210/jc.2008-0632", "Effects of an oral growth hormone secretagogue in older adults", "White HK et al.", "J Clin Endocrinol Metab", "2009", ["Journal Article", "Multicenter Study", "Randomized Controlled Trial", "Research Support, Non-U.S. Gov't"]),
+    _r("31388039", "10.1038/s41598-019-47818-w", "Follistatin-based ligand trap ACE-083 induces localized hypertrophy of skeletal muscle with functional improvement in models of neuromuscular disease", "Pearsall RS et al.", "Sci Rep", "2019", ["Journal Article"]),
+    _r("29486514", "10.1002/mus.26113", "Locally acting ACE-083 increases muscle volume in healthy volunteers", "Glasser CE et al.", "Muscle Nerve", "2018", ["Clinical Trial, Phase I", "Journal Article", "Randomized Controlled Trial"]),
+    _r("35545446", "10.1212/WNL.0000000000200325", "Randomized Phase 2 Study of ACE-083 in Patients With Charcot-Marie-Tooth Disease", "Thomas FP et al.", "Neurology", "2022", ["Journal Article"]),
+    _r("35428982", "10.1002/mus.27558", "Randomized phase 2 study of ACE-083, a muscle-promoting agent, in facioscapulohumeral muscular dystrophy", "Statland JM et al.", "Muscle Nerve", "2022", ["Clinical Trial, Phase II", "Journal Article", "Randomized Controlled Trial", "Research Support, Non-U.S. Gov't"]),
+    _r("23396211", "10.1038/nm.3082", "An inhibitor of the protein kinases TBK1 and IKK-ɛ improves obesity-related metabolic dysfunctions in mice", "Reilly SM et al.", "Nat Med", "2013", ["Journal Article", "Research Support, N.I.H., Extramural", "Research Support, Non-U.S. Gov't"]),
+    _r("28683283", "10.1016/j.cmet.2017.06.006", "Inhibition of IKKɛ and TBK1 Improves Glucose Control in a Subset of Patients with Type 2 Diabetes", "Oral EA et al.", "Cell Metab", "2017", ["Journal Article", "Randomized Controlled Trial"]),
+    _r("30270002", "10.1016/j.bmc.2018.09.020", "Design, synthesis, and biological activity of substituted 2-amino-5-oxo-5H-chromeno[2,3-b]pyridine-3-carboxylic acid derivatives as inhibitors of the inflammatory kinases TBK1 and IKKε for the treatment of obesity", "Beyett TS et al.", "Bioorg Med Chem", "2018", ["Journal Article", "Research Support, N.I.H., Extramural", "Research Support, Non-U.S. Gov't", "Research Support, U.S. Gov't, Non-P.H.S."]),
+    _r("19419555", "10.1186/1745-6215-10-30", "A clinical evaluation of amlexanox oral adhesive pellicles in the treatment of recurrent aphthous stomatitis and comparison with amlexanox oral tablets: a randomized, placebo controlled, blinded, multicenter clinical trial", "Meng W et al.", "Trials", "2009", ["Comparative Study", "Journal Article", "Multicenter Study", "Randomized Controlled Trial", "Research Support, Non-U.S. Gov't"]),
+    _r("27703603", "10.4317/jced.52540", "Effectiveness of Amlexanox and Adcortyl for the treatment of recurrent aphthous ulcers", "Abbasi F et al.", "J Clin Exp Dent", "2016", ["Journal Article"]),
+    _r("9753292", "10.2337/diabetes.47.10.1555", "Increase in insulin action and fat oxidation after treatment with CL 316,243, a highly selective beta3-adrenoceptor agonist in humans", "Weyer C et al.", "Diabetes", "1998", ["Clinical Trial", "Journal Article", "Randomized Controlled Trial", "Research Support, Non-U.S. Gov't"]),
+    _r("10335419", None, "Development of beta 3-adrenoceptor agonists for the treatment of obesity and diabetes--an update", "Weyer C et al.", "Diabetes Metab", "1999", ["Journal Article", "Review"]),
+    _r("12007528", "10.1016/s0014-2999(02)01421-8", "beta(3)-Adrenoceptor agonists: potential, pitfalls and progress", "Arch JR", "Eur J Pharmacol", "2002", ["Journal Article", "Review"]),
+    _r("11474483", "10.1053/meta.2001.24868", "Lowering plasma free fatty acids with Acipimox mimics the antidiabetic effects of the beta 3-adrenergic agonist CL-316243 in obese Zucker diabetic fatty rats", "Blachère JC et al.", "Metabolism", "2001", ["Journal Article", "Research Support, Non-U.S. Gov't"]),
+    _r("24090673", "10.1016/j.nucmedbio.2013.08.009", "Adrenergic pathway activation enhances brown adipose tissue metabolism: a [18F]FDG PET/CT study in mice", "Mirbolooki MR et al.", "Nucl Med Biol", "2014", ["Journal Article", "Research Support, N.I.H., Extramural"]),
+    _r("39120264", "10.3390/cells13151233", "Hyaluronan Mediates Cold-Induced Adipose Tissue Beiging", "Chen X et al.", "Cells", "2024", ["Journal Article", "Research Support, N.I.H., Extramural"]),
+    _r("19002578", "10.1007/s10741-008-9122-x", "Sobetirome: a case history of bench-to-clinic drug discovery and development", "Scanlan TS", "Heart Fail Rev", "2010", ["Journal Article", "Research Support, N.I.H., Extramural", "Review"]),
+    _r("21208155", "10.2174/157489011794578473", "Sobetirome: a selective thyromimetic for the treatment of dyslipidemia", "Tancevski I et al.", "Recent Pat Cardiovasc Drug Discov", "2011", ["Journal Article", "Review"]),
+    _r("26565124", "10.1517/14728222.2016.1090429", "Sobetirome: the past, present and questions about the future", "Lammel Lindemann J, Webb P", "Expert Opin Ther Targets", "2016", ["Editorial", "Research Support, N.I.H., Extramural"]),
+    _r("17400799", "10.1677/joe.1.07066", "Thyroid hormone receptor beta-specific agonist GC-1 increases energy expenditure and prevents fat-mass accumulation in rats", "Villicev CM et al.", "J Endocrinol", "2007", ["Comparative Study", "Journal Article", "Research Support, Non-U.S. Gov't"]),
+    _r("29845892", "10.1089/thy.2018.0008", "Sobetirome and its Amide Prodrug Sob-AM2 Exert Thyromimetic Actions in Mct8-Deficient Brain", "Bárez-López S et al.", "Thyroid", "2018", ["Journal Article", "Research Support, N.I.H., Extramural", "Research Support, Non-U.S. Gov't"]),
+    _r("27707627", "10.1016/j.bmc.2016.09.038", "Sobetirome prodrug esters with enhanced blood-brain barrier permeability", "Placzek AT et al.", "Bioorg Med Chem", "2016", ["Journal Article", "Research Support, Non-U.S. Gov't", "Research Support, N.I.H., Extramural"]),
+    _r("38086536", "10.1111/ejn.16215", "Sobetirome rescues α-synuclein-mediated demyelination in an in vitro model of multiple system atrophy", "Mészáros L et al.", "Eur J Neurosci", "2024", ["Journal Article", "Research Support, Non-U.S. Gov't"]),
+    _r("39375377", "10.1038/s41467-024-52827-z", "TRβ activation confers AT2-to-AT1 cell differentiation and anti-fibrosis during lung repair via KLF2 and CEBPA", "Pan X et al.", "Nat Commun", "2024", ["Journal Article", "Research Support, Non-U.S. Gov't"]),
+]}
+del _r
+
+NEW_WEB_REFS = {
+    "b15-pubmed-crystagen": {"title": "PubMed search: crystagen (one result)", "source": "National Library of Medicine, PubMed", "year": "2026", "url": "https://pubmed.ncbi.nlm.nih.gov/?term=crystagen"},
+    "b15-fda-elura": {"title": "FDA Approves Elura (capromorelin oral solution) for Managing Weight Loss in Cats with Chronic Kidney Disease", "source": "U.S. Food and Drug Administration, Center for Veterinary Medicine", "year": "2020", "url": "https://www.fda.gov/animal-veterinary/cvm-updates/fda-approves-elura-capromorelin-oral-solution-managing-weight-loss-cats-chronic-kidney-disease"},
+    "b15-wada-2026": {"title": "World Anti-Doping Code International Standard: Prohibited List 2026 (copy hosted by Asia Rugby)", "source": "World Anti-Doping Agency", "year": "2026", "url": "https://www.asiarugby.com/wp-content/uploads/2026/06/2026list_en_final_clean_september_2025.pdf"},
+    "b15-biopharmadive-ace083": {"title": "Acceleron shelves drug after disappointing readout", "source": "BioPharma Dive", "year": "2020", "url": "https://www.biopharmadive.com/news/acceleron-shelves-drug-charcot-marie-tooth-trial/573831/"},
+    "b15-fda-aphthasol": {"title": "Drugs@FDA: APHTHASOL (amlexanox), NDA 020511", "source": "U.S. Food and Drug Administration", "year": "2026", "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=020511"},
+    "b15-fda-aphthasol-label": {"title": "APHTHASOL (amlexanox oral paste) prescribing information", "source": "U.S. Food and Drug Administration", "year": "2002", "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2002/20511s002lbl.pdf"},
+}

@@ -108,3 +108,6 @@ LISTINGS.setdefault('retatrutide', {})['peptira'] = 'reta3-9'
 LISTINGS.setdefault('tirzepatide', {})['peptira'] = 'tirz2-13'
 LISTINGS.setdefault('tirzepatide', {})['ruo'] = 'ruo-2-t/'
 LISTINGS.setdefault('semaglutide', {})['peptira'] = 'sma-2'
+
+# Batches 14-18 (Dec 26, 2026)
+LISTINGS['epobis'] = {'ruo': 'epobis-5mg/'}
