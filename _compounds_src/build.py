@@ -306,7 +306,7 @@ def compound_page(c):
   <section class="panel skool-box">
     <div class="mini-h">// go deeper</div>
     <h2 class="glow">{E(c['name'])} in the classroom<span class="dot">.</span></h2>
-    <p>The full breakdown lives in <b>{E(sk_course)}</b> inside Peptides 101, my Skool community, with the context and Q&amp;A that don't fit on one page.</p>
+    <p>{'Dosing and reconstitution for ' + E(c['name']) + ' live' if sk_course == 'Dosing/Guides' else 'The full breakdown lives'} in <b>{E(sk_course)}</b> inside Peptides 101, my Skool community, with the context and Q&amp;A that don't fit on one page.</p>
     <a class="btn" href="{E(sk_url)}" target="_blank" rel="noopener noreferrer">open {E(sk_course.lower())} &rarr;</a>
   </section>
 
