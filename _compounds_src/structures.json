@@ -334,5 +334,149 @@
   "chembl_id": "CHEMBL600",
   "matched_name": "ACETYLCYSTEINE",
   "source": "chembl"
+ },
+ "tp-508": {
+  "smiles": "CC(C)[C@H](NC(=O)[C@H](Cc1ccccc1)NC(=O)[C@@H]1CCCN1C(=O)CNC(=O)CNC(=O)[C@H](CO)NC(=O)[C@H](CC(=O)O)NC(=O)CNC(=O)[C@H](CCC(=O)O)NC(=O)[C@H](CS)NC(=O)[C@H](C)NC(=O)[C@H](CC(=O)O)NC(=O)CNC(=O)[C@H](CCCNC(=N)N)NC(=O)[C@H](CCCCN)NC(=O)CNC(=O)[C@H](CCC(=O)O)NC(=O)[C@H](CC(=O)O)NC(=O)[C@@H]1CCCN1C(=O)[C@H](CCCCN)NC(=O)[C@H](Cc1ccc(O)cc1)NC(=O)CNC(=O)[C@H](C)N)C(N)=O",
+  "chembl_id": "CHEMBL2111105",
+  "matched_name": "RUSALATIDE",
+  "source": "chembl"
+ },
+ "thymulin": {
+  "smiles": "C[C@H](NC(=O)[C@@H]1CCC(=O)N1)C(=O)N[C@@H](CCCCN)C(=O)N[C@@H](CO)C(=O)N[C@@H](CCC(N)=O)C(=O)NCC(=O)NCC(=O)N[C@@H](CO)C(=O)N[C@@H](CC(N)=O)C(=O)O",
+  "chembl_id": "CHEMBL2106455",
+  "matched_name": "NONATHYMULIN",
+  "source": "chembl"
+ },
+ "aicar": {
+  "smiles": "NC(=O)c1ncn([C@@H]2O[C@H](CO)[C@@H](O)[C@H]2O)c1N",
+  "chembl_id": "CHEMBL1551724",
+  "matched_name": "ACADESINE",
+  "source": "chembl"
+ },
+ "metformin": {
+  "smiles": "CN(C)C(=N)NC(=N)N",
+  "chembl_id": "CHEMBL1431",
+  "matched_name": "METFORMIN",
+  "source": "chembl"
+ },
+ "setmelanotide": {
+  "smiles": "CC(=O)N[C@@H](CCCNC(=N)N)C(=O)N[C@H]1CSSC[C@@H](C(N)=O)NC(=O)[C@H](Cc2c[nH]c3ccccc23)NC(=O)[C@H](CCCNC(=N)N)NC(=O)[C@@H](Cc2ccccc2)NC(=O)[C@H](Cc2c[nH]cn2)NC(=O)[C@@H](C)NC1=O",
+  "chembl_id": "CHEMBL3301624",
+  "matched_name": "SETMELANOTIDE",
+  "source": "chembl"
+ },
+ "exenatide": {
+  "smiles": "CC[C@H](C)[C@H](NC(=O)[C@H](Cc1ccccc1)NC(=O)[C@H](CC(C)C)NC(=O)[C@H](CCCNC(=N)N)NC(=O)[C@@H](NC(=O)[C@H](C)NC(=O)[C@H](CCC(=O)O)NC(=O)[C@H](CCC(=O)O)NC(=O)[C@H](CCC(=O)O)NC(=O)[C@H](CCSC)NC(=O)[C@H](CCC(N)=O)NC(=O)[C@H](CCCCN)NC(=O)[C@H](CO)NC(=O)[C@H](CC(C)C)NC(=O)[C@H](CC(=O)O)NC(=O)[C@H](CO)NC(=O)[C@@H](NC(=O)[C@H](Cc1ccccc1)NC(=O)[C@@H](NC(=O)CNC(=O)[C@H](CCC(=O)O)NC(=O)CNC(=O)[C@@H](N)Cc1cnc[nH]1)[C@@H](C)O)[C@@H](C)O)C(C)C)C(=O)N[C@@H](CCC(=O)O)C(=O)N[C@@H](Cc1c[nH]c2ccccc12)C(=O)N[C@@H](CC(C)C)C(=O)N[C@@H](CCCCN)C(=O)N[C@@H](CC(N)=O)C(=O)NCC(=O)NCC(=O)N1CCC[C@H]1C(=O)N[C@@H](CO)C(=O)N[C@@H](CO)C(=O)NCC(=O)N[C@@H](C)C(=O)N1CCC[C@H]1C(=O)N1CCC[C@H]1C(=O)N1CCC[C@H]1C(=O)N[C@@H](CO)C(N)=O",
+  "chembl_id": "CHEMBL414357",
+  "matched_name": "EXENATIDE",
+  "source": "chembl"
+ },
+ "cotadutide": {
+  "smiles": "CCCCCCCCCCCCCCCC(=O)N[C@@H](CCC(=O)NCCCC[C@H](NC(=O)[C@H](CC(=O)O)NC(=O)[C@H](CO)NC(=O)[C@@H](NC(=O)[C@H](Cc1ccccc1)NC(=O)[C@@H](NC(=O)CNC(=O)[C@H](CCC(N)=O)NC(=O)[C@H](CO)NC(=O)[C@@H](N)Cc1c[nH]cn1)[C@@H](C)O)[C@@H](C)O)C(=O)N[C@@H](CO)C(=O)N[C@@H](CCC(=O)O)C(=O)N[C@@H](Cc1ccc(O)cc1)C(=O)N[C@@H](CC(C)C)C(=O)N[C@@H](CC(=O)O)C(=O)N[C@@H](CO)C(=O)N[C@@H](CCC(=O)O)C(=O)N[C@@H](CCCNC(=N)N)C(=O)N[C@@H](C)C(=O)N[C@@H](CCCNC(=N)N)C(=O)N[C@@H](CC(=O)O)C(=O)N[C@@H](Cc1ccccc1)C(=O)N[C@H](C(=O)N[C@@H](C)C(=O)N[C@@H](Cc1c[nH]c2ccccc12)C(=O)N[C@@H](CC(C)C)C(=O)N[C@@H](CCC(=O)O)C(=O)N[C@@H](C)C(=O)NCC(=O)NCC(=O)O)C(C)C)C(=O)O",
+  "chembl_id": "CHEMBL4297630",
+  "matched_name": "COTADUTIDE",
+  "source": "chembl"
+ },
+ "sr9009": {
+  "smiles": "CCOC(=O)N1CCC(CN(Cc2ccc(Cl)cc2)Cc2ccc([N+](=O)[O-])s2)C1",
+  "chembl_id": "CHEMBL1961796",
+  "matched_name": "SR9009",
+  "source": "chembl"
+ },
+ "aniracetam": {
+  "smiles": "COc1ccc(C(=O)N2CCCC2=O)cc1",
+  "chembl_id": "CHEMBL36994",
+  "matched_name": "Aniracetam",
+  "source": "chembl"
+ },
+ "oxiracetam": {
+  "smiles": "NC(=O)CN1CC(O)CC1=O",
+  "chembl_id": "CHEMBL36633",
+  "matched_name": "Oxiracetam",
+  "source": "chembl"
+ },
+ "pramiracetam": {
+  "smiles": "CC(C)N(CCNC(=O)CN1CCCC1=O)C(C)C",
+  "chembl_id": "CHEMBL159776",
+  "matched_name": "Pramiracetam",
+  "source": "chembl"
+ },
+ "emoxypine": {
+  "smiles": "CCc1nc(C)ccc1O",
+  "chembl_id": "CHEMBL3338326",
+  "matched_name": "Emoxypine (parent of emoxypine succinate, CHEMBL6068558)",
+  "source": "chembl"
+ },
+ "picamilon": {
+  "smiles": "O=C(O)CCCNC(=O)c1cccnc1",
+  "chembl_id": "CHEMBL4303255",
+  "matched_name": "Unnamed ChEMBL record; exact structure match for nicotinoyl-GABA (no name match in ChEMBL)",
+  "source": "chembl"
+ },
+ "tak-653": {
+  "smiles": "CC1=CN2CCS(=O)(=O)N=C2C(c2ccc(OC3CCCCC3)cc2)=N1",
+  "chembl_id": "CHEMBL4594403",
+  "matched_name": "Osavampator (synonym TAK-653)",
+  "source": "chembl"
+ },
+ "nsi-189": {
+  "smiles": "CC(C)CCNc1ncccc1C(=O)N1CCN(Cc2ccccc2)CC1",
+  "chembl_id": "CHEMBL4302505",
+  "matched_name": "NSI-189",
+  "source": "chembl"
+ },
+ "methylene-blue": {
+  "smiles": "CN(C)c1ccc2nc3ccc(N(C)C)cc3[s+]c2c1.[Cl-]",
+  "chembl_id": "CHEMBL405110",
+  "matched_name": "Methylene blue anhydrous (methylthioninium chloride)",
+  "source": "chembl"
+ },
+ "rapamycin": {
+  "smiles": "CO[C@H]1C[C@@H]2CC[C@@H](C)[C@@](O)(O2)C(=O)C(=O)N2CCCC[C@H]2C(=O)O[C@H]([C@H](C)C[C@@H]2CC[C@@H](O)[C@H](OC)C2)CC(=O)[C@H](C)/C=C(\\C)[C@@H](O)[C@@H](OC)C(=O)[C@H](C)C[C@H](C)/C=C/C=C/C=C/1C",
+  "chembl_id": "CHEMBL413",
+  "matched_name": "SIROLIMUS",
+  "source": "chembl"
+ },
+ "spermidine": {
+  "smiles": "NCCCCNCCCN",
+  "chembl_id": "CHEMBL19612",
+  "matched_name": "SPERMIDINE",
+  "source": "chembl"
+ },
+ "fisetin": {
+  "smiles": "O=c1c(O)c(-c2ccc(O)c(O)c2)oc2cc(O)ccc12",
+  "chembl_id": "CHEMBL31574",
+  "matched_name": "FISETIN",
+  "source": "chembl"
+ },
+ "enclomiphene": {
+  "smiles": "CCN(CC)CCOc1ccc(/C(=C(/Cl)c2ccccc2)c2ccccc2)cc1",
+  "chembl_id": "CHEMBL954",
+  "matched_name": "ENCLOMIPHENE",
+  "source": "chembl"
+ },
+ "tadalafil": {
+  "smiles": "CN1CC(=O)N2[C@H](c3ccc4c(c3)OCO4)c3[nH]c4ccccc4c3C[C@@H]2C1=O",
+  "chembl_id": "CHEMBL779",
+  "matched_name": "TADALAFIL",
+  "source": "chembl"
+ },
+ "meldonium": {
+  "smiles": "C[N+](C)(C)NCCC(=O)[O-]",
+  "chembl_id": "CHEMBL2104708",
+  "matched_name": "MELDONIUM",
+  "source": "chembl"
+ },
+ "gw501516": {
+  "smiles": "Cc1cc(SCc2sc(-c3ccc(C(F)(F)F)cc3)nc2C)ccc1OCC(=O)O",
+  "chembl_id": "CHEMBL38943",
+  "matched_name": "GW501516",
+  "source": "chembl"
+ },
+ "ru58841": {
+  "smiles": "CC1(C)C(=O)N(c2ccc(C#N)c(C(F)(F)F)c2)C(=O)N1CCCCO",
+  "chembl_id": "CHEMBL9337",
+  "matched_name": "RU-58841",
+  "source": "chembl"
  }
 }

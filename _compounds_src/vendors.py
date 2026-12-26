@@ -81,3 +81,24 @@ LISTINGS.setdefault('cjc-1295-no-dac', {})['ruo'] = 'cjc-1295/'
 LISTINGS.setdefault('afamelanotide', {})['ruo'] = 'melanotan-i-mt-1-10mg/'
 LISTINGS.setdefault('9-me-bc', {})['ruo'] = '9mebc/'
 # orforglipron RUO.bio link removed Dec 26, 2026: the product id opened mazdutide (Jake)
+
+# Added Dec 26, 2026 (batches 10-13)
+LISTINGS['mgf'] = {'ruo': 'mgf/'}
+LISTINGS['peg-mgf'] = {'ruo': 'peg-mgf-2mg/'}
+LISTINGS['igf-1-des'] = {'ruo': 'igf-1-des-1mg/'}
+LISTINGS['hgh-frag-176-191'] = {'ruo': 'hgh-frag-176-191-5mg/'}
+LISTINGS['follistatin-344'] = {'ruo': 'follistatin-344-1mg/'}
+LISTINGS['ace-031'] = {'ruo': 'ace-031-1mg/'}
+LISTINGS['tp-508'] = {'ruo': 'tp-508-rusalatide-10mg/'}
+LISTINGS['ahk-cu'] = {'peptira': 'ahk-cu-raw', 'ruo': 'ahk-cu/'}
+LISTINGS['aicar'] = {'peptira': 'aicar-2', 'ruo': 'aicar-50mg-coming-soon/'}
+LISTINGS['aniracetam'] = {'ruo': 'aniracetam/'}
+LISTINGS['oxiracetam'] = {'ruo': 'oxiracetam/'}
+LISTINGS['emoxypine'] = {'ruo': 'emoxypine-succinate/'}
+LISTINGS['prl-8-53'] = {'ruo': 'prl-8-53-10mg-60-units/'}
+LISTINGS['tak-653'] = {'ruo': 'tak-653/'}
+LISTINGS['nsi-189'] = {'ruo': 'nsi189/'}
+LISTINGS['gw501516'] = {'ruo': 'gw501516/'}
+LISTINGS['ru58841'] = {'ruo': 'ru-58841-5-50mg-ml-30ml/'}
+LISTINGS['cardiogen'] = {'ruo': 'cardiogen/'}
+LISTINGS['pyrilutamide'] = {'ruo': 'kx-826/'}
