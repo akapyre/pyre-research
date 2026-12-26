@@ -7,7 +7,7 @@
 <meta name="description" content="Reconstitution and dosing calculator for peptide research — vial strength, BAC water, and draw volume in mL and syringe units.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230a0913'/%3E%3Ctext x='50' y='68' font-family='Georgia, serif' font-weight='700' font-size='56' fill='%23c4b5fd' text-anchor='middle'%3EP%3C/text%3E%3C/svg%3E">
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700;800&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
 
   :root {
     --bg: #0a0913;
@@ -162,9 +162,67 @@
     border-top: 1px solid var(--border);
     font-family: var(--sans); font-size: 12px; color: var(--text-faint); text-align: center;
   }
+
+  /* ==== compound-library look (tools + protocol) ==== */
+  :root {
+    --bg: #030305; --bg-raised: rgba(255,255,255,0.025); --surface: rgba(20,18,28,0.72);
+    --border: rgba(255,255,255,0.09); --border-bright: rgba(255,255,255,0.16);
+    --text: #f4f2fa; --text-dim: #a9a4bd; --text-faint: #6d6884;
+    --mono: 'JetBrains Mono', ui-monospace, monospace;
+  }
+  body { background: var(--bg); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+  .bg-grid {
+    position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    background:
+      radial-gradient(900px 420px at 50% -120px, rgba(167,139,250,0.16), transparent 70%),
+      linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px) 0 0 / 64px 64px,
+      linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px) 0 0 / 64px 64px,
+      var(--bg);
+    mask-image: linear-gradient(#000 0%, rgba(0,0,0,0.55) 60%, rgba(0,0,0,0.25) 100%);
+  }
+  .nav { position: sticky; top: 0; z-index: 60; background: rgba(3,3,5,0.78); backdrop-filter: blur(14px); border-bottom: 1px solid var(--border); }
+  .nav-brand { font-family: var(--serif); font-style: italic; font-weight: 700; font-size: 20px; text-transform: lowercase; }
+  .nav-brand span { color: var(--accent); text-shadow: 0 0 10px var(--accent); }
+  .nav-back { font-size: 13.5px; font-weight: 600; text-transform: lowercase; color: var(--text); border: 1px solid var(--border-bright); background: rgba(167,139,250,0.08); box-shadow: 0 0 22px rgba(167,139,250,0.18) inset; border-radius: 999px; }
+  .page-head { padding-top: 48px; }
+  .page-badge { font-family: var(--mono); font-size: 13px; font-weight: 500; letter-spacing: 0.02em; text-transform: lowercase; color: var(--text-dim); background: none; border: 0; padding: 0; }
+  .page-badge::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px var(--accent); margin-right: 8px; vertical-align: 1px; animation: pulse 2.4s ease-in-out infinite; }
+  @keyframes pulse { 50% { opacity: 0.35; } }
+  .page-head h1 { font-family: var(--sans); font-weight: 800; font-size: clamp(36px, 6.5vw, 64px); line-height: 1.02; letter-spacing: -0.04em; margin: 14px 0 0; color: var(--text);
+    text-shadow: 0 0 1px rgba(255,255,255,0.65), 0 0 18px rgba(196,181,253,0.45), 0 0 46px rgba(167,139,250,0.28); }
+  .beads { display: block; width: min(360px, 80%); margin: 16px auto 18px; overflow: visible; }
+  .beads path { fill: none; stroke: rgba(255,255,255,0.55); stroke-width: 1.3; }
+  .beads circle { fill: #0b0a10; stroke: #fff; stroke-width: 1.4; filter: drop-shadow(0 0 4px rgba(255,255,255,0.7)) drop-shadow(0 0 10px var(--accent)); }
+  .page-head p { font-size: 16px; }
+  .tool-card, .card, .gate-card, .day-card, .protocol-volume {
+    background: linear-gradient(180deg, rgba(26,24,34,0.9), rgba(12,11,17,0.92));
+    border: 1px solid var(--border-bright); border-radius: 22px;
+    box-shadow: 0 1px 0 rgba(255,255,255,0.08) inset, 0 30px 80px -40px rgba(0,0,0,0.9);
+  }
+  .tool-card:hover { transform: translateY(-3px); border-color: rgba(255,255,255,0.28); box-shadow: 0 1px 0 rgba(255,255,255,0.12) inset, 0 20px 60px -30px var(--accent); }
+  .tool-badge { background: #0b0a10; border: 1px solid rgba(255,255,255,0.5); border-radius: 999px; box-shadow: 0 0 14px rgba(167,139,250,0.45); }
+  .tool-badge svg { filter: drop-shadow(0 0 4px rgba(255,255,255,0.7)); }
+  .tool-name, .gate-card h3, .proto-section-head h2, .skool-plug h3 { font-family: var(--sans); font-weight: 800; letter-spacing: -0.01em; }
+  .tool-name { font-size: 17px; }
+  .proto-section-head h2 { font-size: 26px; }
+  .tool-tag, .field label, .rt-label, .ex-sets, .ex-notes, .how-it-works, .gate-hint, .protocol-volume h4 { font-family: var(--mono); }
+  .tool-tag { font-size: 12px; }
+  .day-card .day-badge, .unit-btn.active { color: #0c0a14; background: var(--accent-bright); box-shadow: 0 0 18px rgba(196,181,253,0.4); }
+  input[type="number"], select, .gate-row input { background: rgba(255,255,255,0.03); border: 1px solid var(--border-bright); }
+  input[type="number"]:focus, select:focus, .gate-row input:focus { border-color: rgba(196,181,253,0.55); }
+  .unit-btn { background: rgba(255,255,255,0.03); border-color: var(--border-bright); }
+  .result-tile { background: rgba(255,255,255,0.025); border: 1px solid var(--border-bright); border-radius: 16px; }
+  .result-tile.hero { box-shadow: 0 0 30px rgba(167,139,250,0.18); border-color: rgba(196,181,253,0.4); }
+  .skool-plug { background: linear-gradient(90deg, rgba(167,139,250,0.16), rgba(167,139,250,0.04)); border: 1px solid rgba(196,181,253,0.35); border-radius: 18px; box-shadow: 0 0 30px rgba(167,139,250,0.14); }
+  .btn-primary { font-family: var(--sans); font-weight: 700; color: #0c0a14; background: var(--accent-bright); border: 0; border-radius: 999px; box-shadow: 0 0 0 1px rgba(255,255,255,0.4) inset, 0 0 30px rgba(196,181,253,0.45); }
+  .btn-primary:hover { box-shadow: 0 0 0 1px rgba(255,255,255,0.5) inset, 0 0 44px rgba(196,181,253,0.6); }
+  .disclaimer { border-radius: 16px; }
+  .volume-chip { background: rgba(255,255,255,0.03); border: 1px solid var(--border-bright); font-family: var(--mono); }
+  footer { border-top: 1px solid var(--border); font-family: var(--mono); font-size: 11.5px; }
 </style>
 </head>
 <body>
+<div class="bg-grid" aria-hidden="true"></div>
 
 <nav class="nav">
   <div class="nav-brand">PYRE<span>.</span></div>
@@ -175,6 +233,7 @@
   <div class="page-head">
     <span class="page-badge">Free tool</span>
     <h1>Peptide Dosing Calculator</h1>
+    <svg class="beads" viewBox="0 0 420 34" aria-hidden="true"><path d="M10 17 L70 9 L130 25 L190 9 L250 25 L310 9 L370 25 L410 17"/><circle cx="10" cy="17" r="3"/><circle cx="70" cy="9" r="5"/><circle cx="130" cy="25" r="5"/><circle cx="190" cy="9" r="5"/><circle cx="250" cy="25" r="5"/><circle cx="310" cy="9" r="5"/><circle cx="370" cy="25" r="5"/><circle cx="410" cy="17" r="3"/></svg>
     <p>Figure out your concentration, draw volume, and syringe units after reconstitution.</p>
   </div>
 
