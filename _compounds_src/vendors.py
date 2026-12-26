@@ -102,3 +102,9 @@ LISTINGS['gw501516'] = {'ruo': 'gw501516/'}
 LISTINGS['ru58841'] = {'ruo': 'ru-58841-5-50mg-ml-30ml/'}
 LISTINGS['cardiogen'] = {'ruo': 'cardiogen/'}
 LISTINGS['pyrilutamide'] = {'ruo': 'kx-826/'}
+
+# Coded GLP listings Jake confirmed (Dec 26, 2026)
+LISTINGS.setdefault('retatrutide', {})['peptira'] = 'reta3-9'
+LISTINGS.setdefault('tirzepatide', {})['peptira'] = 'tirz2-13'
+LISTINGS.setdefault('tirzepatide', {})['ruo'] = 'ruo-2-t/'
+LISTINGS.setdefault('semaglutide', {})['peptira'] = 'sma-2'
