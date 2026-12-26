@@ -58,12 +58,18 @@ def structure_svg(slug):
     return svg
 
 
+def shop_url(k, p):
+    """A listing is a path under the shop's /product/ base, or a full URL (for products with no slug)."""
+    url = p if p.startswith("https://") else vendors.SHOPS[k]["base"] + p
+    return E(url + ("&" if "?" in url else "?") + "ref=" + vendors.CODE)
+
+
 def shop_box(slug):
     li = vendors.LISTINGS.get(slug)
     if not li:
         return ""
     links = "".join(
-        f'<a class="shop" href="{vendors.SHOPS[k]["base"]}{p}?ref={vendors.CODE}" target="_blank" rel="sponsored noopener noreferrer">'
+        f'<a class="shop" href="{shop_url(k, p)}" target="_blank" rel="sponsored noopener noreferrer">'
         f'{E(vendors.SHOPS[k]["name"])} <span>&rarr;</span></a>' for k, p in li.items())
     return (f'<div class="shops"><div class="mini-h">where i source it <span>affiliate links</span></div>'
             f'<div class="shop-row">{links}</div>'

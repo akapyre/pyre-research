@@ -73,3 +73,11 @@ LISTINGS['hcg'] = {'ruo': 'hcg/'}
 
 # Added Dec 25, 2026 (nootropics batch 8/9)
 LISTINGS['phenylpiracetam'] = {'ruo': 'phenylpiracetam/'}
+
+# RUO.bio links completed Dec 26, 2026 (from RUO.bio sitemap and lab-results page)
+LISTINGS.setdefault('ss-31', {})['ruo'] = 'mtp131/'
+LISTINGS.setdefault('cjc-1295', {})['ruo'] = 'cjc-1295/'
+LISTINGS.setdefault('cjc-1295-no-dac', {})['ruo'] = 'cjc-1295/'
+LISTINGS.setdefault('afamelanotide', {})['ruo'] = 'melanotan-i-mt-1-10mg/'
+LISTINGS.setdefault('9-me-bc', {})['ruo'] = '9mebc/'
+LISTINGS.setdefault('orforglipron', {})['ruo'] = 'https://ruo.bio/?post_type=product&p=131911'
