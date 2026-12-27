@@ -693,3 +693,27 @@ for _s, _m in {'ashwagandha': '8cc90c3ed9284cd3ae56e641b196f22f', 'berberine': '
 # Tanning section (Jake, Dec 27, 2026)
 CATEGORIES["tanning"] = {"icon": "sun", "glow": "#f59e0b", "label": "Tanning & melanocortins",
                          "course": "Peptide Breakdowns", "url": SKOOL_CLASSROOM}
+
+# AHK-Cu has a Peptide Breakdowns lesson (Dec 27, 2026)
+SKOOL_LESSONS["ahk-cu"] = ("Peptide Breakdowns", f"{_PB}?md=7b5bd49b2ce34381a25e79aedcb2b9cb")
+
+# Blends section (Jake, Dec 27, 2026): slug, name, ingredient slugs, other ingredients without a page, Dosing/Guides md
+CATEGORIES["blend"] = {"icon": "dna", "glow": "#c084fc", "label": "Blends",
+                       "course": "Dosing/Guides", "url": SKOOL_CLASSROOM}
+EVIDENCE["blend"] = {"label": "Untested combination", "tone": "low",
+                     "desc": "No published study tests this combination; the evidence shown is for each ingredient on its own."}
+BLENDS = [
+    ("glow-blend", "GLOW Blend", ["bpc-157", "tb-500", "ghk-cu"], [], "86582a2cd3fd4e50b9744a6d85b2b8ff"),
+    ("klow-blend", "KLOW Blend", ["bpc-157", "tb-500", "kpv", "ghk-cu"], [], "1a189347b6b747ffbd99d3afdce04c1d"),
+    ("wolverine-blend", "Wolverine Blend", ["bpc-157", "tb-500"], [], "0330686f9e654d38909e5f60cc6dff8c"),
+    ("tesamorelin-ipamorelin", "Tesamorelin + Ipamorelin", ["tesamorelin", "ipamorelin"], [], "68fdd57079104f47a64d291fcfbc2fe5"),
+    ("cjc-1295-ipamorelin", "CJC-1295 + Ipamorelin", ["cjc-1295-no-dac", "ipamorelin"], [], "9436bbdc891941ed88aa73fb7cb2498d"),
+    ("phoenix-blend", "Phoenix Blend", ["kpv", "ghk-cu"], [], "049c636a4e164643b77d0f496df501c2"),
+    ("lipo-c", "Lipo-C", ["l-carnitine"], ["methionine", "choline", "dexpanthenol"], "18b7f81ec0b04eed9c93cb519561d98f"),
+    ("deadpool-blend", "Deadpool Blend", ["cartalax", "bpc-157", "tb-500"], [], "a17891fc0be4417488d77bc0dc7c23fe"),
+    ("semax-selank-blend", "Semax + Selank Blend", ["semax", "selank"], [], "aea74716ecbe487299f2977e1885079c"),
+    ("fantastic-4-blend", "Fantastic 4 Blend", ["cartalax", "bpc-157", "tb-500", "kpv"], [], "f4b9d04979e940a89bd2fdef98b943ca"),
+    ("beast-blend", "Beast Blend", ["cartalax", "bpc-157", "tb-500", "kpv", "ghk-cu"], [], "58c9f25cab34469183454b68a5b509e9"),
+]
+for _b in BLENDS:
+    SKOOL_LESSONS[_b[0]] = ("Dosing/Guides", f"{_DG}?md={_b[4]}")

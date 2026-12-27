@@ -93,11 +93,31 @@ for _c in data.COMPOUNDS:
         _c["name"] = "Melanotan 2 (Melanotan II)"
         _c["aka"] = ["Melanotan II", "Melanotan 2", "MT-2", "MT2", "MT-II"]
         _c["category"] = "tanning"
+# Blend pages, built from each ingredient's own cited research (Dec 27, 2026)
+_by = {c["slug"]: c for c in data.COMPOUNDS}
+def _join(xs):
+    return xs[0] if len(xs) == 1 else ", ".join(xs[:-1]) + " and " + xs[-1]
+for _slug, _name, _parts, _other, _md in data.BLENDS:
+    _cs = [_by[p] for p in _parts]
+    _names = [c["name"] for c in _cs] + _other
+    data.COMPOUNDS.append({
+        "slug": _slug, "name": _name, "aka": [_join(_names)], "category": "blend", "evidence": "blend",
+        "kind": f"Blend of {len(_names)} compounds in one vial",
+        "status": "Not approved for human use; no published study tests this combination",
+        "tagline": f"{_join(_names)} combined in one vial. Each ingredient's research is summarized below.",
+        "overview": [f"{_name} combines {_join(_names)} in one vial.",
+                     "No published study has tested this combination, so everything below describes each ingredient on its own. "
+                     "Each ingredient has its own page with the full research."],
+        "mechanism": [f"{c['name']}: {c['mechanism'][0]}" for c in _cs],
+        "findings": [f"{c['name']}: {c['findings'][0]}" for c in _cs],
+        "safety": [f"{c['name']}: {c['safety'][0]}" for c in _cs],
+        "related": list(dict.fromkeys(_parts)),
+    })
 BY_SLUG = {c["slug"]: c for c in data.COMPOUNDS}
 TODAY = date.today()
 E = html.escape
 LADDER = ["lab", "animal", "human", "approved"]
-LADDER_FILL = {"preclinical": 2, "limited": 2.5, "trials": 3, "approved": 4}
+LADDER_FILL = {"blend": 0, "preclinical": 2, "limited": 2.5, "trials": 3, "approved": 4}
 
 FAVICON = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E"
            "%3Crect width='100' height='100' rx='22' fill='%23060509'/%3E%3Ctext x='50' y='68' "
@@ -249,6 +269,8 @@ def compound_page(c):
     cat = data.CATEGORIES[c["category"]]
     sk_course, sk_url = data.SKOOL_LESSONS.get(c["slug"], (cat["course"], cat["url"]))
     ev = data.EVIDENCE[c["evidence"]]
+    if "md=" not in sk_url:  # a bare course link reopens whatever lesson Skool last showed
+        sk_url = data.SKOOL_CLASSROOM
 
     overview = "".join(f"<p>{render_text(t, order)}</p>" for t in c["overview"])
     mechanism = "".join(f"<p>{render_text(t, order)}</p>" for t in c["mechanism"])
