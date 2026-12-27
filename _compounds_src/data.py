@@ -678,3 +678,14 @@ _DOSING = {
 }
 for _s, _m in _DOSING.items():
     SKOOL_LESSONS[_s] = ("Dosing/Guides", f"{_DG}?md={_m}")
+
+# Dosing lessons for the Dec 26 batch (added Dec 27, 2026)
+for _s, _m in {'bpn14770': 'ab7940f1a886440a9c8d262c1ed9f3bf', 'cl-316243': 'b04f5b152dde46b6bae3c089ff5b0c73',
+               'fasoracetam': 'efafcfed55cd48939a2c660538b6209c', 'kw-6356': '7f5447743d8b432e8a35556f6639b5f5'}.items():
+    SKOOL_LESSONS[_s] = ("Dosing/Guides", f"{_DG}?md={_m}")
+for _s, _m in {'ashwagandha': '8cc90c3ed9284cd3ae56e641b196f22f', 'berberine': '6c294b02619545c88fcd5c752121191e',
+               'coq10': '9108c872364341fc8fc3bd6be6d43f55', 'creatine': '5e093178925c4fe4a479cfb4d674e5ec',
+               'dhea': 'aacfd80b66e04afb8eb78e5ba047d596', 'huperzine-a': '9192fbe15cc24b1ab22be05d7a4ccd5a',
+               'ergothioneine': 'e1f4190c4fa14f9bbd1e836b32e7af0a', 'lions-mane': '8b96229f663649d19172a1bc41e7e71a',
+               'tongkat-ali': '5ad5a0633e364c61a7bb9b41b3f8ee99', 'tudca': 'ddac53a0265c492faf6b086a8821a0bd'}.items():
+    SKOOL_LESSONS[_s] = ("Supplements", f"{_CLS}4d4262ca?md={_m}")
