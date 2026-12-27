@@ -689,3 +689,7 @@ for _s, _m in {'ashwagandha': '8cc90c3ed9284cd3ae56e641b196f22f', 'berberine': '
                'ergothioneine': 'e1f4190c4fa14f9bbd1e836b32e7af0a', 'lions-mane': '8b96229f663649d19172a1bc41e7e71a',
                'tongkat-ali': '5ad5a0633e364c61a7bb9b41b3f8ee99', 'tudca': 'ddac53a0265c492faf6b086a8821a0bd'}.items():
     SKOOL_LESSONS[_s] = ("Supplements", f"{_CLS}4d4262ca?md={_m}")
+
+# Tanning section (Jake, Dec 27, 2026)
+CATEGORIES["tanning"] = {"icon": "sun", "glow": "#f59e0b", "label": "Tanning & melanocortins",
+                         "course": "Peptide Breakdowns", "url": SKOOL_CLASSROOM}

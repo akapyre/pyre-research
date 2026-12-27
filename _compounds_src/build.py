@@ -83,6 +83,16 @@ for _f in sorted(glob.glob(os.path.join(HERE, "extra", "batch*.py"))):
     data.COMPOUNDS.extend(_d["NEW_COMPOUNDS"])
     REFS.update(_d["NEW_REFS"])
     data.WEB_REFS.update(_d["NEW_WEB_REFS"])
+# Tanning section and Melanotan names (Dec 27, 2026)
+for _c in data.COMPOUNDS:
+    if _c["slug"] == "afamelanotide":
+        _c["name"] = "Melanotan 1 (Afamelanotide)"
+        _c["aka"] = ["Melanotan I", "Melanotan 1", "MT-1", "MT1", "Afamelanotide", "Scenesse", "[Nle4, D-Phe7]-alpha-MSH"]
+        _c["category"] = "tanning"
+    elif _c["slug"] == "melanotan-ii":
+        _c["name"] = "Melanotan 2 (Melanotan II)"
+        _c["aka"] = ["Melanotan II", "Melanotan 2", "MT-2", "MT2", "MT-II"]
+        _c["category"] = "tanning"
 BY_SLUG = {c["slug"]: c for c in data.COMPOUNDS}
 TODAY = date.today()
 E = html.escape
