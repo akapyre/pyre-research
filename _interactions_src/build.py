@@ -27,7 +27,46 @@ COMPOUNDS = list(cdata["COMPOUNDS"])
 CATEGORIES = cdata["CATEGORIES"]
 for f in sorted(glob.glob(os.path.join(ROOT, "_compounds_src", "extra", "batch*.py"))):
     COMPOUNDS.extend(runpy.run_path(f)["NEW_COMPOUNDS"])
+COMPOUNDS = [dict(c) for c in COMPOUNDS]
+
+# The compound build moves the two melanotans into the Tanning section and builds a
+# page for each blend. Mirror both here so the picker lists exactly what the library
+# lists. BLENDS lives in the shared _compounds_src/data.py, so this stays in step.
+TANNING = {
+    "afamelanotide": ("Melanotan 1 (Afamelanotide)",
+                      ["Melanotan I", "Melanotan 1", "MT-1", "MT1", "Afamelanotide", "Scenesse"]),
+    "melanotan-ii": ("Melanotan 2 (Melanotan II)", ["Melanotan II", "Melanotan 2", "MT-2", "MT2", "MT-II"]),
+}
+for c in COMPOUNDS:
+    if c["slug"] in TANNING:
+        c["name"], c["aka"] = TANNING[c["slug"]]
+        c["category"] = "tanning"
+
 BY_SLUG = {c["slug"]: c for c in COMPOUNDS}
+BLEND_PARTS = {}
+
+
+def _join(xs):
+    return xs[0] if len(xs) == 1 else ", ".join(xs[:-1]) + " and " + xs[-1]
+
+
+for _slug, _name, _parts, _other, _md in cdata["BLENDS"]:
+    _names = [BY_SLUG[q]["name"] for q in _parts] + list(_other)
+    COMPOUNDS.append({"slug": _slug, "name": _name, "category": "blend", "aka": [_join(_names)]})
+    BLEND_PARTS[_slug] = list(_parts)
+BY_SLUG = {c["slug"]: c for c in COMPOUNDS}
+
+# A blend carries whatever its ingredients carry, so picking one checks the same
+# rules the ingredients would have fired on their own.
+TAGS_ALL = dict(idata.TAGS)
+for _b, _ps in BLEND_PARTS.items():
+    _t = []
+    for _q in _ps:
+        for _x in idata.TAGS.get(_q, []):
+            if _x not in _t:
+                _t.append(_x)
+    if _t:
+        TAGS_ALL[_b] = _t
 
 E = html.escape
 SRC = os.path.join(ROOT, "stacks.html")
@@ -72,8 +111,9 @@ def payload():
             "name": c["name"],
             "cat": c["category"],
             "catLabel": CATEGORIES[c["category"]]["label"],
-            "tags": idata.TAGS.get(c["slug"], []),
+            "tags": TAGS_ALL.get(c["slug"], []),
             "aka": c.get("aka", [])[:3],
+            "parts": BLEND_PARTS.get(c["slug"], []),
         })
     return {
         "compounds": comps,
@@ -243,7 +283,7 @@ BODY = """
     </div>
     <div class="chosen" id="chosen"></div>
     <div class="search-row">
-      <input id="q" type="search" placeholder="Search 137 compounds" aria-label="Search compounds" autocomplete="off">
+      <input id="q" type="search" placeholder="Search __NCOMP__ compounds" aria-label="Search compounds" autocomplete="off">
       <select id="cat" aria-label="Filter by category"><option value="">Every category</option></select>
     </div>
     <div class="pick-list" id="list" role="group" aria-label="Compounds"></div>
@@ -262,7 +302,7 @@ BODY = """
   <section class="block" aria-labelledby="how-h">
     <span class="sec-k">how it works</span>
     <h2 class="sec-h" id="how-h">Why this is not a big table</h2>
-    <p>The library holds 137 compounds, which is over nine thousand possible pairs. Nobody has data on nine thousand
+    <p>The library holds __NCOMP__ compounds, which is __NPAIRS__ possible pairs. Nobody has data on that many
       pairs, and a table that size would be mostly invention. So instead every compound carries mechanism tags: what it
       acts on, how it is cleared, what it does to blood sugar or the immune system. A pair is checked against a short
       list of rules written from FDA labels, FDA safety communications and published papers, each one carrying its own
@@ -321,6 +361,7 @@ function pillFor(v) {
 }
 
 function srcList(keys) {
+  if (!keys || !keys.length) return '';
   return '<div class="srcs">' + keys.map(k => {
     const s = DATA.sources[k];
     if (!s) return '';
@@ -339,6 +380,26 @@ function rulesFor(a, b) {
   });
   out.sort((x, y) => ORDER.indexOf(x.v) - ORDER.indexOf(y.v));
   return out;
+}
+
+function sharedParts(a, b) {
+  const pa = a.parts || [], pb = b.parts || [];
+  let slugs = [];
+  if (pa.length && pb.length) slugs = pa.filter(x => pb.includes(x));
+  else if (pa.includes(b.slug)) slugs = [b.slug];
+  else if (pb.includes(a.slug)) slugs = [a.slug];
+  if (!slugs.length) return null;
+  const names = slugs.map(x => bySlug[x] ? bySlug[x].name : x);
+  const list = names.length === 1 ? names[0]
+    : names.slice(0, -1).join(', ') + ' and ' + names[names.length - 1];
+  return {
+    v: 'overlap',
+    t: 'The same compound on both sides',
+    x: 'These two share ' + list + '. A blend is several compounds in one vial, so picking a blend next to one of '
+      + 'its own ingredients puts that ingredient in the stack twice. Nothing here says how much of each a vial '
+      + 'holds; open either page above for what is in it.',
+    s: []
+  };
 }
 
 function link(c) {
@@ -402,6 +463,11 @@ function renderResults() {
     for (let j = i + 1; j < picked.length; j++) {
       const a = bySlug[picked[i]], b = bySlug[picked[j]];
       const hits = rulesFor(a, b);
+      const shared = sharedParts(a, b);
+      if (shared) {
+        hits.push(shared);
+        hits.sort((x, y) => ORDER.indexOf(x.v) - ORDER.indexOf(y.v));
+      }
       pairs.push({ a, b, hits, worst: hits.length ? hits[0].v : 'nodata' });
     }
   }
@@ -485,6 +551,9 @@ def main():
     head = head.replace('content="Stacks — PYRE"', 'content="Interaction Checker — PYRE"')
     head = head.replace("</style>", EXTRA_CSS + "</style>")
 
+    n = len(COMPOUNDS)
+    body = BODY.replace("__NCOMP__", str(n)).replace("__NPAIRS__", "{:,}".format(n * (n - 1) // 2))
+
     nav = re.search(r'<nav class="nav">.*?</nav>', src, re.S).group(0)
     nav = nav.replace('<a href="stacks.html" class="here" aria-current="page">Stacks</a>',
                       '<a href="stacks.html">Stacks</a>\n'
@@ -499,15 +568,15 @@ def main():
         '<div class="copyright">')
 
     out = (head + "</head>\n<body>\n<div class=\"bg-grid\" aria-hidden=\"true\"></div>\n\n"
-           + nav + "\n" + BODY + "\n" + footer + "\n"
+           + nav + "\n" + body + "\n" + footer + "\n"
            + SCRIPT.replace("__PAYLOAD__", json.dumps(payload(), separators=(",", ":")))
            + "\n</body>\n</html>\n")
     open(OUT, "w", encoding="utf-8").write(out)
     print("wrote", OUT, len(out), "bytes")
 
-    n = len(idata.RULES)
-    tagged = sum(1 for s, t in idata.TAGS.items() if t)
-    print(f"{n} rules, {tagged} tagged compounds, {len(COMPOUNDS)} in the picker, {len(idata.FLAGS)} flagged")
+    tagged = sum(1 for _s, t in TAGS_ALL.items() if t)
+    print(f"{len(idata.RULES)} rules, {tagged} tagged compounds, {len(COMPOUNDS)} in the picker, "
+          f"{len(idata.FLAGS)} flagged, {len(BLEND_PARTS)} blends")
 
 
 if __name__ == "__main__":

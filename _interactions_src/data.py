@@ -116,6 +116,78 @@ SOURCES = {
                "where": "Muscle & Nerve, 2017 (PMID 27462804)", "url": "https://doi.org/10.1002/mus.25268"},
     "nefiracetam-dog": {"title": "Testicular toxicity induced in dogs by nefiracetam",
                         "where": "Reproductive Toxicology, 2004 (PMID 15082078)", "url": "https://doi.org/10.1016/j.reprotox.2004.01.008"},
+    "propecia": {"title": "PROPECIA (finasteride) 1 mg prescribing information", "where": "FDA label, rev. 7/2022",
+                 "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2022/020788s030lbl.pdf"},
+    "avodart": {"title": "AVODART (dutasteride) prescribing information", "where": "FDA label, rev. 1/2020",
+                "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2020/021319s032lbl.pdf"},
+    "fda-5ari": {"title": "FDA Drug Safety Communication: 5-alpha reductase inhibitors may increase the risk of a more serious form of prostate cancer",
+                 "where": "FDA drug safety communication, 9 June 2011",
+                 "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-drug-safety-communication-5-alpha-reductase-inhibitors-5-aris-may-increase-risk-more-serious"},
+    "arimidex": {"title": "ARIMIDEX (anastrozole) prescribing information", "where": "FDA label, rev. 12/2024",
+                 "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2024/020541s036lbl.pdf"},
+    "aromasin": {"title": "AROMASIN (exemestane) prescribing information", "where": "FDA label, rev. 12/2024",
+                 "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2024/020753s025lbl.pdf"},
+    "hayes-ai": {"title": "Aromatase inhibition in the human male reveals a hypothalamic site of estrogen feedback",
+                 "where": "J Clin Endocrinol Metab, 2000 (PMID 10999781)", "url": "https://doi.org/10.1210/jcem.85.9.6795"},
+    "helo-clomi": {"title": "A randomized prospective double-blind comparison trial of clomiphene citrate and anastrozole in raising testosterone in hypogonadal infertile men",
+                   "where": "J Sex Med, 2015 (PMID 26176805)", "url": "https://doi.org/10.1111/jsm.12944"},
+    "clomid": {"title": "Clomid (clomiphene citrate) tablets label", "where": "FDA label via DailyMed, rev. 8/2023",
+               "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2ca373c1-4dba-4126-8616-5c533d606fe5"},
+    "winlevi": {"title": "WINLEVI (clascoterone) cream prescribing information", "where": "FDA label, rev. 3/2022",
+                "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2022/213433Orig1s002lbl.pdf"},
+    "dostinex": {"title": "DOSTINEX (cabergoline) prescribing information", "where": "FDA label, rev. 4/2025",
+                 "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/020664s016lbl.pdf"},
+    "jardiance": {"title": "JARDIANCE (empagliflozin) prescribing information", "where": "FDA label via DailyMed, rev. 1/2026",
+                  "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=faf3dd6a-9cd0-39c2-0d2e-232cb3f67565"},
+    "sustain9": {"title": "Semaglutide once weekly as add-on to SGLT-2 inhibitor therapy in type 2 diabetes (SUSTAIN 9)",
+                 "where": "Lancet Diabetes Endocrinol, 2019 (PMID 30833170)", "url": "https://doi.org/10.1016/S2213-8587(19)30066-X"},
+    "duration8": {"title": "Exenatide once weekly plus dapagliflozin once daily versus either alone (DURATION-8)",
+                  "where": "Lancet Diabetes Endocrinol, 2016 (PMID 27651331)", "url": "https://doi.org/10.1016/S2213-8587(16)30267-4"},
+    "dayvigo": {"title": "DAYVIGO (lemborexant) prescribing information", "where": "FDA label, rev. 2/2025",
+                "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/212028s011lbl.pdf"},
+    "telmisartan-label": {"title": "Telmisartan tablets prescribing information", "where": "FDA label via DailyMed, rev. 9/2023",
+                          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=20a60231-64f0-4751-aa81-6c0e64334179"},
+    "entyce": {"title": "ENTYCE (capromorelin) oral solution label", "where": "FDA veterinary label via DailyMed, rev. 8/2025",
+               "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0a403b74-72be-4f90-a069-d747caea1247"},
+    "capromorelin-human": {"title": "Effects of an oral growth hormone secretagogue in older adults",
+                           "where": "J Clin Endocrinol Metab, 2009 (PMID 19174493)", "url": "https://doi.org/10.1210/jc.2008-0632"},
+    "huperzine-cochrane": {"title": "Huperzine A for Alzheimer's disease (Cochrane systematic review)",
+                           "where": "Cochrane Database Syst Rev, 2008 (PMID 18425924)", "url": "https://doi.org/10.1002/14651858.CD005592.pub2"},
+    "mkc231": {"title": "MKC-231, a choline uptake enhancer: mode of action in the enhancement of high-affinity choline uptake",
+               "where": "J Neural Transm, 2008 (PMID 18461273)", "url": "https://doi.org/10.1007/s00702-008-0049-0"},
+    "berberine-ampk": {"title": "Berberine, a natural plant product, activates AMP-activated protein kinase with beneficial metabolic effects",
+                       "where": "Diabetes, 2006 (PMID 16873688)", "url": "https://doi.org/10.2337/db06-0006"},
+    "berberine-cyp": {"title": "Repeated administration of berberine inhibits cytochromes P450 in humans",
+                      "where": "Eur J Clin Pharmacol, 2012 (PMID 21870106)", "url": "https://doi.org/10.1007/s00228-011-1108-2"},
+    "berberine-cyclosporin": {"title": "Effects of berberine on the blood concentration of cyclosporin A in renal transplanted recipients",
+                              "where": "Eur J Clin Pharmacol, 2005 (PMID 16133554)", "url": "https://doi.org/10.1007/s00228-005-0952-3"},
+    "ace083": {"title": "Follistatin-based ligand trap ACE-083 induces localized hypertrophy of skeletal muscle",
+               "where": "Scientific Reports, 2019 (PMID 31388039)", "url": "https://doi.org/10.1038/s41598-019-47818-w"},
+    "ace083-fshd": {"title": "Randomized phase 2 study of ACE-083, a muscle-promoting agent, in facioscapulohumeral muscular dystrophy",
+                    "where": "Muscle & Nerve, 2022 (PMID 35428982)", "url": "https://doi.org/10.1002/mus.27558"},
+    "lee-follistatin": {"title": "Regulation of myostatin activity and muscle growth",
+                        "where": "PNAS, 2001 (PMID 11459935)", "url": "https://doi.org/10.1073/pnas.151270098"},
+    "follistatin-bmd": {"title": "A phase 1/2a follistatin gene therapy trial for Becker muscular dystrophy",
+                        "where": "Molecular Therapy, 2015 (PMID 25322757)", "url": "https://doi.org/10.1038/mt.2014.200"},
+    "basaria-lgd": {"title": "The safety, pharmacokinetics, and effects of LGD-4033, a novel nonsteroidal oral selective androgen receptor modulator, in healthy young men",
+                    "where": "J Gerontol A Biol Sci Med Sci, 2013 (PMID 22459616)", "url": "https://doi.org/10.1093/gerona/gls078"},
+    "fda-sarms": {"title": "FDA warns of use of selective androgen receptor modulators (SARMs) among teens and young adults",
+                  "where": "FDA consumer update",
+                  "url": "https://www.fda.gov/consumers/consumer-updates/fda-warns-use-selective-androgen-receptor-modulators-sarms-among-teens-young-adults"},
+    "t2-trb1": {"title": "3,5-T2 is an alternative ligand for the thyroid hormone receptor beta-1",
+                "where": "Endocrinology, 2013 (PMID 23736295)", "url": "https://doi.org/10.1210/en.2013-1030"},
+    "t2-mice": {"title": "3,5-diiodo-L-thyronine exerts thyromimetic effects on the hypothalamus-pituitary-thyroid axis, body composition and energy metabolism in male diet-induced obese mice",
+                "where": "Endocrinology, 2015 (PMID 25322465)", "url": "https://doi.org/10.1210/en.2014-1604"},
+    "gc1": {"title": "A high-affinity subtype-selective agonist ligand for the thyroid hormone receptor",
+            "where": "Chemistry & Biology, 1998 (PMID 9653548)", "url": "https://doi.org/10.1016/s1074-5521(98)90168-5"},
+    "gc1-cardiac": {"title": "The thyroid hormone receptor-beta-selective agonist GC-1 differentially affects plasma lipids and cardiac activity",
+                    "where": "Endocrinology, 2000 (PMID 10965874)", "url": "https://doi.org/10.1210/endo.141.9.7681"},
+    "ppard-agonists": {"title": "Novel selective small molecule agonists for peroxisome proliferator-activated receptor delta",
+                       "where": "Bioorg Med Chem Lett, 2003 (PMID 12699745)", "url": "https://doi.org/10.1016/s0960-894x(03)00207-5"},
+    "adrafinil-hair": {"title": "Identification of adrafinil and its main metabolite modafinil in human hair",
+                       "where": "Forensic Sciences Research, 2020 (PMID 33457050)", "url": "https://doi.org/10.1080/20961790.2019.1704482"},
+    "aod9604-mice": {"title": "The effects of human GH and its lipolytic fragment (AOD9604) on lipid metabolism following chronic treatment in obese mice",
+                     "where": "International Journal of Obesity, 2001 (PMID 11673763)", "url": "https://doi.org/10.1038/sj.ijo.0801740"},
 }
 
 # ---------------------------------------------------------------- verdicts
@@ -271,13 +343,13 @@ TAGS = {
     "hcg": ["hpg-axis"],
     "gonadorelin": ["hpg-axis"],
     "kisspeptin": ["hpg-axis"],
-    "tadalafil": ["cyp3a4-substrate", "oral"],
+    "tadalafil": ["pde5", "cyp3a4-substrate", "oral"],
     "ru58841": ["ar-antagonist"],
     "pyrilutamide": ["ar-antagonist"],
     # other orals in the library
     "5-amino-1mq": ["oral"],
     "bam15": ["oral"],
-    "gw501516": ["oral", "rodent-cancer"],
+    "gw501516": ["ppar-delta", "oral", "rodent-cancer"],
     "sr9009": ["oral"],
     "slu-pp-332": ["oral"],
     "slu-pp-915": ["oral"],
@@ -288,6 +360,54 @@ TAGS = {
     "meldonium": ["oral"],
     "glutathione": ["oral"],
     "larazotide": ["oral"],
+    # androgen pathway: 5-alpha-reductase inhibitors and receptor blockers
+    "finasteride": ["5ar-inhibitor", "oral"],
+    "dutasteride": ["5ar-inhibitor", "oral"],
+    "clascoterone": ["ar-antagonist"],
+    # aromatase inhibitors and the SERM
+    "anastrozole": ["aromatase-inhibitor", "hpg-axis", "oral"],
+    "exemestane": ["aromatase-inhibitor", "hpg-axis", "cyp3a4-substrate", "oral"],
+    "clomiphene": ["hpg-axis", "oral"],
+    # selective androgen receptor modulator
+    "lgd-4033": ["hpg-suppress", "oral"],
+    # myostatin and activin pathway
+    "ace-031": ["myostatin-pathway"],
+    "ace-083": ["myostatin-pathway"],
+    "follistatin-344": ["myostatin-pathway"],
+    # thyroid hormone analogues
+    "t2": ["thyromimetic", "oral"],
+    "sobetirome": ["thyromimetic", "oral"],
+    # PPAR-delta
+    "gw0742": ["ppar-delta", "oral"],
+    # cardiovascular
+    "telmisartan": ["bp-lowering", "oral"],
+    # sleep
+    "lemborexant": ["cns-depressant", "cyp3a4-substrate", "oral"],
+    # metabolic
+    "empagliflozin": ["sglt2", "oral"],
+    "berberine": ["ampk", "cyp-inhibitor", "oral"],
+    # cholinergic
+    "huperzine-a": ["anticholinesterase", "cholinergic", "oral"],
+    "coluracetam": ["cholinergic", "oral"],
+    # growth hormone secretagogue approved for animals
+    "capromorelin": ["ghrp", "glucose-raising", "oral"],
+    # converts to modafinil in the body
+    "adrafinil": ["stimulant", "oral"],
+    # taken by mouth, which is what the absorption-timing rules turn on
+    "coq10": ["oral"],
+    "creatine": ["oral"],
+    "ergothioneine": ["oral"],
+    "tudca": ["oral"],
+    "dhea": ["oral"],
+    "cabergoline": ["oral"],
+    "tongkat-ali": ["oral"],
+    "ashwagandha": ["oral"],
+    "apigenin": ["oral"],
+    "lions-mane": ["oral"],
+    "fasoracetam": ["oral"],
+    "bpn14770": ["oral"],
+    "kw-6356": ["oral"],
+    "cms-121": ["oral"],
 }
 
 # -------------------------------------------------------------------- rules
@@ -600,6 +720,128 @@ RULES = [
                 "designed to stay local, how much they actually oppose each other has not been established.",
         "sources": ["kx826", "enclomiphene"],
     },
+    {
+        "a": "5ar-inhibitor", "b": "ar-antagonist", "verdict": "overlap",
+        "title": "Cutting DHT and blocking the receptor it acts on",
+        "text": "Finasteride and dutasteride work upstream of the receptor. Finasteride's label reports about 65% "
+                "suppression of DHT within a day of a 1 mg tablet; dutasteride's reports a median fall of about 94% at "
+                "one year. An androgen receptor antagonist works at the other end, blocking the receptor DHT binds to. "
+                "Both aim at the same signal from different points, so the second is not adding a new mechanism. No "
+                "published study has given a 5-alpha-reductase inhibitor together with a topical androgen receptor "
+                "antagonist, in people or in animals, so the combination is untested rather than established.",
+        "sources": ["propecia", "avodart", "kx826"],
+    },
+    {
+        "a": "5ar-inhibitor", "b": "5ar-inhibitor", "verdict": "overlap",
+        "title": "Two 5-alpha-reductase inhibitors",
+        "text": "Both block the same enzyme step, so the second mostly repeats the first. Their labels also report a "
+                "modest rise in testosterone that stays inside the normal range: about 15% on finasteride 1 mg, and a "
+                "median 19 to 26% on dutasteride over four years. The FDA's 2011 safety communication about a more "
+                "serious form of prostate cancer was written about this class, not about one of them.",
+        "sources": ["propecia", "avodart", "fda-5ari"],
+    },
+    {
+        "a": "aromatase-inhibitor", "b": "aromatase-inhibitor", "verdict": "overlap",
+        "title": "Two aromatase inhibitors",
+        "text": "Both block the same enzyme. Anastrozole's label reports oestradiol down about 80% after 14 days; "
+                "exemestane's reports suppression of at least 85 to 95% at 25 mg. No study has given two together. One "
+                "difference is worth knowing: exemestane is cleared mainly by CYP3A4 and its label doubles the dose "
+                "when a strong inducer is on board, while anastrozole's label expects no clinically relevant CYP "
+                "interaction. Both labels are written for postmenopausal women with breast cancer, and neither "
+                "contains male data.",
+        "sources": ["arimidex", "aromasin"],
+    },
+    {
+        "a": "hpg-suppress", "b": "hpg-axis", "verdict": "caution",
+        "title": "Suppressing your own testosterone while trying to raise it",
+        "text": "In the only published human trial of LGD-4033, 21 days at up to 1 mg a day lowered total "
+                "testosterone, free testosterone, SHBG and FSH in a dose-related way, while LH did not meaningfully "
+                "change; everything recovered by day 56. The other side of this pair is taken to push the same axis "
+                "up. Nobody has given them together, so the net result is unknown, and the trial ran for three weeks "
+                "at doses well below what is commonly sold.",
+        "sources": ["basaria-lgd", "hpg-axis"],
+    },
+    {
+        "a": "myostatin-pathway", "b": "myostatin-pathway", "verdict": "caution",
+        "title": "Two compounds aimed at the myostatin pathway",
+        "text": "These converge on one ligand pool. ACE-031 is a soluble activin receptor that traps myostatin, "
+                "activin A, activin B and GDF-11 before they reach the receptor; ACE-083 is a follistatin fusion built "
+                "to stay in the muscle it is injected into and neutralise the same set; follistatin itself binds and "
+                "blocks myostatin's access to that receptor. No study in people or animals has given two of them "
+                "together. The known hazard in this class came from trapping those ligands body-wide: the ACE-031 "
+                "trial in boys with Duchenne was stopped over nosebleeds and dilated surface blood vessels.",
+        "sources": ["ace031", "ace083", "lee-follistatin"],
+    },
+    {
+        "a": "thyromimetic", "b": "thyromimetic", "verdict": "overlap",
+        "title": "Two thyroid hormone analogues",
+        "text": "Both act at thyroid hormone receptors, so the second repeats the first. Sobetirome is a high-affinity "
+                "agonist selective for the beta receptor; T2 behaves as a lower-affinity ligand at that same beta "
+                "receptor in cell work. In rats the beta-selective design lowered cholesterol without raising heart "
+                "rate, but it still moved TSH, so selectivity does not spare the pituitary feedback loop. No human "
+                "combination data exists for either.",
+        "sources": ["gc1", "gc1-cardiac", "t2-trb1"],
+    },
+    {
+        "a": "ppar-delta", "b": "ppar-delta", "verdict": "overlap",
+        "title": "Two PPAR-delta agonists",
+        "text": "GW501516 and GW0742 came out of the same chemistry programme and hit the same receptor, GW0742 at "
+                "about 1 nanomolar with roughly a thousand-fold selectivity over the other PPAR subtypes. Running both "
+                "is duplication rather than a stack, and no study in any species has given two PPAR-delta agonists "
+                "together.",
+        "sources": ["ppard-agonists"],
+    },
+    {
+        "a": "pde5", "b": "bp-lowering", "verdict": "documented",
+        "title": "A PDE5 inhibitor with a blood-pressure medicine",
+        "text": "Tadalafil's label tells doctors to discuss its potential to add to the blood-pressure-lowering effect "
+                "of antihypertensive medicines, and gives figures: against placebo, supine blood pressure fell a "
+                "further 8/4 mmHg in people taking an angiotensin receptor blocker, which is the class telmisartan "
+                "belongs to. Separately, and more seriously, the label contraindicates tadalafil with any organic "
+                "nitrate.",
+        "sources": ["cialis", "telmisartan-label"],
+    },
+    {
+        "a": "cyp-inhibitor", "b": "cyp3a4-substrate", "verdict": "documented",
+        "title": "Berberine with something cleared by CYP3A4",
+        "text": "Two weeks of berberine in healthy volunteers raised exposure to midazolam, a standard CYP3A4 marker, "
+                "by about 40%, and in kidney transplant patients berberine raised ciclosporin blood levels about 29%, "
+                "with trough levels up 88%. The authors of the human study concluded that drug interactions should be "
+                "considered when berberine is taken. It matters most where the gap between a working level and a "
+                "harmful one is narrow.",
+        "sources": ["berberine-cyp", "berberine-cyclosporin"],
+    },
+    {
+        "a": "anticholinesterase", "b": "anticholinesterase", "verdict": "caution",
+        "title": "Two cholinesterase inhibitors",
+        "text": "Both block the same enzyme, so acetylcholine builds up by the same route twice. No published study "
+                "has given two cholinesterase inhibitors together in people, so there is no measured ceiling and no "
+                "measured side-effect profile for the pair. In its own trials huperzine A's side effects were mild and "
+                "no different from control, though the Cochrane review of it found only one study of adequate quality "
+                "and size.",
+        "sources": ["huperzine-cochrane", "aricept"],
+    },
+    {
+        "a": "cns-depressant", "b": "stimulant", "verdict": "caution",
+        "title": "A sleep drug against something that keeps you awake",
+        "text": "Lemborexant's label calls it a central nervous system depressant that can impair daytime wakefulness "
+                "even when taken as prescribed, and it is a controlled substance. Stimulants pull the other way. "
+                "Nobody has studied the pair, so this is reasoning from opposite directions rather than a measured "
+                "result. Worth knowing alongside it: lemborexant is cleared by CYP3A4 and its label says to avoid "
+                "strong or moderate CYP3A inducers, which some wakefulness drugs are.",
+        "sources": ["dayvigo", "modafinil-dm"],
+    },
+    {
+        "a": "glp1", "b": "sglt2", "verdict": "studied",
+        "title": "GLP-1 agonist plus an SGLT2 inhibitor",
+        "text": "This class pairing has real human trial data. Semaglutide added on top of an SGLT2 inhibitor in 302 "
+                "adults cut HbA1c by a further 1.42 percentage points and weight by 3.8 kg over 30 weeks against "
+                "placebo, with gastrointestinal side effects in 37.3% against 13.2%. Starting exenatide and "
+                "dapagliflozin together in 695 people beat either alone and reported no major or minor hypoglycaemia. "
+                "Neither trial used these exact molecules. Empagliflozin's own label notes the hypoglycaemia risk "
+                "rises when it is combined with insulin or a sulfonylurea, which is a different pairing again.",
+        "sources": ["sustain9", "duration8", "jardiance"],
+    },
 ]
 
 # ------------------------------------------------------------------- flags
@@ -697,4 +939,103 @@ FLAGS = {
                       "Worth knowing when reading stack advice online: cagrilintide works at amylin receptors. The "
                       "trial data people cite for it come from pairing it with semaglutide, which supplies the GLP-1 "
                       "side.", ["redefine1"])],
+    "lgd-4033": [("Suppressed testosterone and HDL in its one human trial",
+                  "Twenty-one days at up to 1 mg a day lowered total testosterone, free testosterone, SHBG and FSH in "
+                  "a dose-related way, and lowered HDL cholesterol and triglycerides; LH did not meaningfully change. "
+                  "Everything returned to baseline by day 56. That is the only published human trial, it ran three "
+                  "weeks, and its top dose was far below what is commonly sold. The FDA has warned consumers about "
+                  "SARMs as a class, naming liver injury, heart attack and stroke among reported harms.",
+                  ["basaria-lgd", "fda-sarms"])],
+    "finasteride": [("Class safety communication on high-grade prostate cancer",
+                     "In 2011 the FDA revised the warnings on this class after trials found an increased risk of "
+                     "being diagnosed with a more serious form of prostate cancer. The FDA called the risk low. The "
+                     "label also reports depression and suicidal ideation in post-marketing reports, which is a lower "
+                     "grade of evidence than a warning.", ["fda-5ari", "propecia"])],
+    "dutasteride": [("Semen changes, a long half-life and a blood donation rule",
+                     "The label reports reduced sperm count, semen volume and motility at 52 weeks, with the effect on "
+                     "total sperm count not reversed after 24 weeks of follow-up. Its terminal half-life is about five "
+                     "weeks, and the label says not to donate blood until at least six months after the last dose. The "
+                     "2011 FDA safety communication on high-grade prostate cancer covers it too.",
+                     ["avodart", "fda-5ari"])],
+    "clascoterone": [("Adrenal suppression and raised potassium on the label",
+                      "Twice-daily use for two weeks suppressed the adrenal stress response in 1 of 20 adults and 2 of "
+                      "22 adolescents tested, all of whom recovered four weeks after stopping. A shift from normal to "
+                      "raised potassium was seen in 5% of treated subjects. The label has no drug interactions "
+                      "section at all, and no data on testosterone, DHT, LH or FSH.", ["winlevi"])],
+    "berberine": [("It changes how other things are cleared",
+                   "Two weeks of berberine in healthy volunteers raised midazolam exposure about 40% and roughly "
+                   "doubled a CYP2C9 marker, and it raised ciclosporin levels in transplant patients. That makes it a "
+                   "compound to think about alongside anything else you take, not just the rest of a stack. Its "
+                   "metabolic effects were shown in mice, rats and cell lines, not in a mechanism study in people.",
+                   ["berberine-cyp", "berberine-cyclosporin", "berberine-ampk"])],
+    "lemborexant": [("A controlled substance with next-day driving warnings",
+                     "Lemborexant is schedule CIV. Its label says driving ability was impaired in some people taking "
+                     "the 10 mg dose and to caution them against next-day driving, and it tells patients not to drink "
+                     "alcohol with it. The only contraindication on the label is narcolepsy.", ["dayvigo"])],
+    "capromorelin": [("Approved for animals, not people",
+                      "Capromorelin's approvals are veterinary: an appetite stimulant for dogs and a weight-loss "
+                      "treatment for cats. There is no human approval. It was tested in 395 older adults in a trial "
+                      "that was stopped early on a predetermined treatment-effect rule; IGF-1 and peak night-time "
+                      "growth hormone rose, lean mass and some physical measures improved, and the reported adverse "
+                      "effects were fatigue, insomnia and small rises in fasting glucose, HbA1c and markers of "
+                      "insulin resistance.", ["entyce", "capromorelin-human"])],
+    "t2": [("Thyromimetic, and the human record is two people",
+            "In diet-induced obese mice, T2 suppressed the thyroid axis the way T3 does, lowering T4 and T3, and the "
+            "authors reported enlarged hearts and warned against indiscriminate use. The only published human report "
+            "is two volunteers, who lost about 4% of body weight at 300 micrograms a day with no change in TSH and no "
+            "cardiac effect seen. Two people cannot establish that it is safe for the thyroid or the heart.",
+            ["t2-mice", "t2-trb1"])],
+    "adrafinil": [("It becomes modafinil in the body",
+                   "A single 200 mg oral dose in a volunteer left both adrafinil and modafinil detectable in hair, "
+                   "confirming the conversion in people. Modafinil's label documents induction of CYP3A4, reduced "
+                   "effectiveness of steroidal contraceptives and lower cyclosporine levels. Nobody has measured "
+                   "whether adrafinil does the same, so treating it as if it did is a sensible precaution rather than "
+                   "a documented finding.", ["adrafinil-hair", "modafinil-dm"])],
+    "cabergoline": [("Heart valve and impulse-control warnings",
+                     "The label warns about heart valve disease and fibrosis of the pericardium, lungs and the space "
+                     "behind the abdomen, about orthostatic hypotension, and about impulse-control problems including "
+                     "compulsive gambling and spending. It contains no human data on LH, FSH, testosterone or "
+                     "oestradiol, and names only dopamine-blocking drugs as an interaction.", ["dostinex"])],
+    "aod-9604": [("No published human results, twenty years on",
+                  "Phase 2a trials were reported as under way in 2002 and no results were ever published in the "
+                  "peer-reviewed literature. In mice and rats it reduced weight gain without the rise in blood sugar "
+                  "or the fall in insulin sensitivity that whole growth hormone caused, and it does not bind the "
+                  "growth hormone receptor. Any claim about what it does to growth hormone, IGF-1 or blood sugar in "
+                  "people is unsourced.", ["aod9604-mice"])],
+    "exemestane": [("A strong CYP3A4 inducer halves it",
+                    "Rifampicin cut exemestane exposure by about 54%, and the label raises the dose from 25 mg to "
+                    "50 mg when a strong inducer such as rifampicin, carbamazepine, phenytoin or St John's wort is "
+                    "being taken. St John's wort is the one a supplement stack is most likely to hit.", ["aromasin"])],
+    "anastrozole": [("The male data is off-label and the big numbers used ten times the dose",
+                     "Anastrozole's label is written for postmenopausal women with breast cancer and holds no male "
+                     "LH, FSH or testosterone data. The study people cite for a roughly 53% testosterone rise in men "
+                     "used 10 mg a day, ten times the label dose. At the label dose in a randomised trial of "
+                     "hypogonadal men, testosterone rose on average 408 ng/dL against 571 ng/dL on clomiphene.",
+                     ["arimidex", "hayes-ai", "helo-clomi"])],
+    "clomiphene": [("No male indication on the label",
+                    "The label is for ovulatory dysfunction in women, states that no adequate or well-controlled "
+                    "study shows it works for male infertility, and reports testicular tumours and gynecomastia in "
+                    "men who have used it. It also documents ovarian hyperstimulation when it was combined with "
+                    "gonadotropins, which is the one combination the label addresses. The male evidence comes from "
+                    "papers, not the label.", ["clomid", "helo-clomi"])],
+    "follistatin-344": [("Every human study is gene therapy, not an injected peptide",
+                         "The published human work gave an AAV virus carrying the follistatin gene by direct "
+                         "injection into the quadriceps under a trial protocol, in Becker muscular dystrophy and in "
+                         "inclusion body myositis. There is no published human trial of injected follistatin protein "
+                         "or peptide, which is a different thing from what the trials tested.",
+                         ["follistatin-bmd", "lee-follistatin"])],
+    "ace-083": [("It grew muscle and did not improve function",
+                 "Two phase 2 trials met their muscle-volume endpoint and missed on function: total muscle volume "
+                 "rose 16.4% in the biceps in facioscapulohumeral dystrophy with no consistent improvement in "
+                 "function or patient-reported measures. Injection-site reactions were the commonest side effect. The "
+                 "published record is a failure of benefit, not a safety failure.", ["ace083-fshd", "ace083"])],
+    "coluracetam": [("Its mechanism comes from rats, and no human trial is published",
+                     "Coluracetam increases high-affinity choline uptake, the rate-limiting step in making "
+                     "acetylcholine, by moving more of the choline transporter to the synaptic membrane. That was "
+                     "shown in rat brain tissue and cloned transporters, not in people. PubMed indexes no human trial "
+                     "of coluracetam at all.", ["mkc231"])],
+    "gw0742": [("No human trial of any kind",
+                "GW0742 came out of the same programme as GW501516 and hits the same receptor, but there is no "
+                "PubMed-indexed human trial of it. Everything known about it is from cells and animals.",
+                ["ppard-agonists"])],
 }
