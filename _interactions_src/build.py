@@ -46,6 +46,9 @@ BY_SLUG = {c["slug"]: c for c in COMPOUNDS}
 BLEND_PARTS = {}
 
 
+# Cloudflare Web Analytics beacon, exactly as Jake pasted it (Dec 28, 2026)
+CF_BEACON = '<!-- Cloudflare Web Analytics --><script type=\'module\' src=\'https://static.cloudflareinsights.com/beacon.min.js\' data-cf-beacon=\'{"token": "51d80fa80686427d8d39058a47a852fe"}\'></script><!-- End Cloudflare Web Analytics -->'
+
 def _join(xs):
     return xs[0] if len(xs) == 1 else ", ".join(xs[:-1]) + " and " + xs[-1]
 
@@ -570,7 +573,7 @@ def main():
     out = (head + "</head>\n<body>\n<div class=\"bg-grid\" aria-hidden=\"true\"></div>\n\n"
            + nav + "\n" + body + "\n" + footer + "\n"
            + SCRIPT.replace("__PAYLOAD__", json.dumps(payload(), separators=(",", ":")))
-           + "\n</body>\n</html>\n")
+           + "\n" + CF_BEACON + "\n</body>\n</html>\n")
     open(OUT, "w", encoding="utf-8").write(out)
     print("wrote", OUT, len(out), "bytes")
 

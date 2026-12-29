@@ -180,6 +180,9 @@ def ladder(level, big=False):
     return f'<span class="ladder{" big" if big else ""}" title="{E(data.EVIDENCE[level]["label"])}">{cells}</span>'
 
 
+# Cloudflare Web Analytics beacon, exactly as Jake pasted it (Dec 28, 2026)
+CF_BEACON = '<!-- Cloudflare Web Analytics --><script type=\'module\' src=\'https://static.cloudflareinsights.com/beacon.min.js\' data-cf-beacon=\'{"token": "51d80fa80686427d8d39058a47a852fe"}\'></script><!-- End Cloudflare Web Analytics -->'
+
 def page(title, desc, canonical, body, cls=""):
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -217,6 +220,7 @@ def page(title, desc, canonical, body, cls=""):
   {DISCLAIMER}
   <div class="copyright">&copy; 2026 pyre &middot; pyreresearch.com</div>
 </footer>
+{CF_BEACON}
 </body>
 </html>
 """
