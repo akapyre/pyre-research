@@ -717,3 +717,7 @@ BLENDS = [
 ]
 for _b in BLENDS:
     SKOOL_LESSONS[_b[0]] = ("Dosing/Guides", f"{_DG}?md={_b[4]}")
+
+# Anabolics & SARMs section (Jake, Dec 30, 2026): education only, no dosing, no shop links
+CATEGORIES["anabolic"] = {"icon": "dumbbell", "glow": "#ef4444", "label": "Anabolics & SARMs",
+                          "course": "Anabolics", "url": SKOOL_CLASSROOM}

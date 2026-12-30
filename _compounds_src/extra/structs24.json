@@ -1,0 +1,38 @@
+{
+ "enobosarm": {
+  "smiles": "C[C@](O)(COc1ccc(C#N)cc1)C(=O)Nc1ccc(C#N)c(C(F)(F)F)c1",
+  "chembl_id": "CHEMBL1738889",
+  "matched_name": "ENOBOSARM",
+  "source": "chembl"
+ },
+ "rad-140": {
+  "smiles": "Cc1c(N[C@@H](c2nnc(-c3ccc(C#N)cc3)o2)[C@H](C)O)ccc(C#N)c1Cl",
+  "chembl_id": "CHEMBL1672635",
+  "matched_name": "RAD-140",
+  "source": "chembl"
+ },
+ "andarine": {
+  "smiles": "CC(=O)Nc1ccc(OC[C@](C)(O)C(=O)Nc2ccc([N+](=O)[O-])c(C(F)(F)F)c2)cc1",
+  "chembl_id": "CHEMBL125236",
+  "matched_name": "S-4 (andarine) structure match",
+  "source": "chembl"
+ },
+ "acp-105": {
+  "smiles": "Cc1c(N2C3CCC2CC(C)(O)C3)ccc(C#N)c1Cl",
+  "chembl_id": "CHEMBL3410856",
+  "matched_name": "ACP-105 structure match",
+  "source": "chembl"
+ },
+ "lgd-3303": {
+  "smiles": "CCc1c(C)c2c3c(Cl)cc(=O)[nH]c3ccc2n1CC(F)(F)F",
+  "chembl_id": "CHEMBL5170697",
+  "matched_name": "LGD-3303 structure match",
+  "source": "chembl"
+ },
+ "lgd-2226": {
+  "smiles": "O=c1cc(C(F)(F)F)c2cc(N(CC(F)(F)F)CC(F)(F)F)ccc2[nH]1",
+  "chembl_id": "CHEMBL436784",
+  "matched_name": "LGD-2226",
+  "source": "chembl"
+ }
+}

@@ -1,0 +1,8 @@
+{
+  "tropisetron": {"smiles": "CN1[C@@H]2CC[C@H]1C[C@@H](OC(=O)c1c[nH]c3ccccc13)C2", "chembl_id": "CHEMBL56564", "matched_name": "TROPISETRON", "source": "chembl"},
+  "7-8-dhf": {"smiles": "O=c1cc(-c2ccccc2)oc2c(O)c(O)ccc12", "chembl_id": "CHEMBL75267", "matched_name": "7,8-DIHYDROXYFLAVONE", "source": "chembl"},
+  "cutamesine": {"smiles": "COc1ccc(CCN2CCN(CCCc3ccccc3)CC2)cc1OC", "chembl_id": "CHEMBL408867", "matched_name": "SA4503 (ChEMBL parent record named [11C]SA4503; unlabeled structure)", "source": "chembl"},
+  "gts-21": {"smiles": "COc1ccc(/C=C2\\CCCN=C2c2cccnc2)c(OC)c1", "chembl_id": "CHEMBL134713", "matched_name": "GTS-21", "source": "chembl"},
+  "ipidacrine": {"smiles": "Nc1c2c(nc3c1CCC3)CCCC2", "chembl_id": "CHEMBL130880", "matched_name": "IPIDACRINE", "source": "chembl"},
+  "nicergoline": {"smiles": "CO[C@]12C[C@@H](COC(=O)c3cncc(Br)c3)CN(C)[C@@H]1Cc1cn(C)c3cccc2c13", "chembl_id": "CHEMBL1372950", "matched_name": "NICERGOLINE", "source": "chembl"}
+}

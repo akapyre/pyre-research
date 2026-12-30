@@ -1,0 +1,7 @@
+{
+  "stanozolol": {"smiles": "C[C@]12Cc3c[nH]nc3C[C@@H]1CC[C@@H]1[C@@H]2CC[C@@]2(C)[C@H]1CC[C@]2(C)O", "chembl_id": "CHEMBL2079587", "matched_name": "STANOZOLOL", "source": "chembl"},
+  "fluoxymesterone": {"smiles": "C[C@]1(O)CC[C@H]2[C@@H]3CCC4=CC(=O)CC[C@]4(C)[C@@]3(F)[C@@H](O)C[C@@]21C", "chembl_id": "CHEMBL1445", "matched_name": "FLUOXYMESTERONE", "source": "chembl"},
+  "methenolone": {"smiles": "CC(=O)O[C@H]1CC[C@H]2[C@@H]3CC[C@H]4CC(=O)C=C(C)[C@]4(C)[C@H]3CC[C@]12C", "chembl_id": "CHEMBL2106880", "matched_name": "METHENOLONE ACETATE", "source": "chembl"},
+  "trestolone": {"smiles": "CC(=O)O[C@H]1CC[C@H]2[C@H]3[C@H](CC[C@]12C)[C@H]1CCC(=O)C=C1C[C@H]3C", "chembl_id": "CHEMBL452329", "matched_name": "TRESTOLONE ACETATE", "source": "chembl"},
+  "mibolerone": {"smiles": "C[C@@H]1CC2=CC(=O)CC[C@@H]2[C@H]2CC[C@@]3(C)[C@@H](CC[C@]3(C)O)[C@@H]21", "chembl_id": "CHEMBL425863", "matched_name": "MIBOLERONE", "source": "chembl"}
+}

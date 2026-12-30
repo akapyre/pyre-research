@@ -235,7 +235,7 @@ NEW_COMPOUNDS = [
     },
     {
         "slug": "lgd-4033", "name": "LGD-4033 (Ligandrol)", "aka": ["Ligandrol", "VK5211"],
-        "category": "gh", "evidence": "trials",
+        "category": "anabolic", "evidence": "trials",
         "kind": "Nonsteroidal selective androgen receptor modulator (SARM); small molecule, not a peptide",
         "status": "Not approved; FDA treats SARM products as unapproved drugs and warns of serious risks; prohibited in sport by WADA",
         "tagline": "A SARM that added lean mass in one short trial while suppressing testosterone; FDA warns of liver injury from SARM products.",

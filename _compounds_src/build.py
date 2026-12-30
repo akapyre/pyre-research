@@ -278,6 +278,7 @@ def compound_page(c):
 
     overview = "".join(f"<p>{render_text(t, order)}</p>" for t in c["overview"])
     mechanism = "".join(f"<p>{render_text(t, order)}</p>" for t in c["mechanism"])
+    methods = "".join(f'<li><span class="mk">&#9670;</span><span>{render_text(t, order)}</span></li>' for t in c.get("methods", []))
     findings = "".join(f'<li><span class="mk">&rsaquo;</span><span>{render_text(t, order)}</span></li>' for t in c["findings"])
     safety = "".join(f'<li><span class="mk">&minus;</span><span>{render_text(t, order)}</span></li>' for t in c["safety"])
 
@@ -304,7 +305,7 @@ def compound_page(c):
 <div class="secbar">
   <div class="secbar-inner">
     <span class="sec-name">{E(c['name'])} <em>{E(cat['label'].lower())}</em></span>
-    <nav class="sec-links"><a href="#overview" class="dot">overview</a><a href="#mechanism">mechanism</a><a href="#research">research</a><a href="#safety">safety</a><a href="#references">references</a></nav>
+    <nav class="sec-links"><a href="#overview" class="dot">overview</a><a href="#mechanism">mechanism</a>{'<a href="#methods">methods</a>' if c.get("methods") else ''}<a href="#research">research</a><a href="#safety">safety</a><a href="#references">references</a></nav>
   </div>
 </div>
 <main class="wrap" style="--glow:{cat['glow']}">
@@ -337,6 +338,7 @@ def compound_page(c):
 
   <section id="overview" class="block">{head2('overview', 'overview', 'what it is, in brief')}{overview}</section>
   <section id="mechanism" class="block">{head2('mechanism', 'mechanism', 'how it acts')}{mechanism}</section>
+  {f'<section id="methods" class="block">' + head2('methods', 'methods', 'how it was studied') + f'<ul class="marks">{methods}</ul></section>' if methods else ''}
   <section id="research" class="block">{head2('research', 'research', 'what the studies found')}<ul class="marks">{findings}</ul></section>
   <section id="safety" class="block">{head2('safety', 'safety', 'risks and unknowns, not medical advice')}<ul class="marks neg">{safety}</ul></section>
 
@@ -363,7 +365,7 @@ def index_page():
     chips = f'<button class="chip active" data-cat="all">all <span>{len(data.COMPOUNDS)}</span></button>' + "".join(
         f'<button class="chip" data-cat="{k}">{E(v["label"].lower())} <span>{counts[k]}</span></button>'
         for k, v in data.CATEGORIES.items() if counts[k])
-    nrefs = len({k for c in data.COMPOUNDS for t in c["overview"] + c["mechanism"] + c["findings"] + c["safety"]
+    nrefs = len({k for c in data.COMPOUNDS for t in c["overview"] + c["mechanism"] + c.get("methods", []) + c["findings"] + c["safety"]
                  for k in re.findall(r"\[\[([^\]]+)\]\]", t)})
     cards = ""
     for c in sorted(data.COMPOUNDS, key=lambda x: x["name"].lower()):

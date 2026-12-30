@@ -1,0 +1,38 @@
+{
+ "piracetam": {
+  "smiles": "NC(=O)CN1CCCC1=O",
+  "chembl_id": "CHEMBL36715",
+  "matched_name": "PIRACETAM",
+  "source": "chembl"
+ },
+ "sulbutiamine": {
+  "smiles": "C/C(=C(/CCOC(=O)C(C)C)SS/C(CCOC(=O)C(C)C)=C(\\C)N(C=O)Cc1cnc(C)nc1N)N(C=O)Cc1cnc(C)nc1N",
+  "chembl_id": "CHEMBL1874002",
+  "matched_name": "SULBUTIAMINE",
+  "source": "chembl"
+ },
+ "vinpocetine": {
+  "smiles": "CCOC(=O)C1=C[C@]2(CC)CCCN3CCc4c(n1c1ccccc41)[C@@H]32",
+  "chembl_id": "CHEMBL71752",
+  "matched_name": "VINPOCETINE",
+  "source": "chembl"
+ },
+ "galantamine": {
+  "smiles": "COc1ccc2c3c1O[C@H]1C[C@@H](O)C=C[C@@]31CCN(C)C2",
+  "chembl_id": "CHEMBL659",
+  "matched_name": "GALANTAMINE",
+  "source": "chembl"
+ },
+ "memantine": {
+  "smiles": "CC12CC3CC(C)(C1)CC(N)(C3)C2",
+  "chembl_id": "CHEMBL807",
+  "matched_name": "MEMANTINE",
+  "source": "chembl"
+ },
+ "selegiline": {
+  "smiles": "C#CCN(C)[C@H](C)Cc1ccccc1",
+  "chembl_id": "CHEMBL972",
+  "matched_name": "SELEGILINE",
+  "source": "chembl"
+ }
+}

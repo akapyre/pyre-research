@@ -111,3 +111,7 @@ LISTINGS.setdefault('semaglutide', {})['peptira'] = 'sma-2'
 
 # Batches 14-18 (Dec 26, 2026)
 LISTINGS['epobis'] = {'ruo': 'epobis-5mg/'}
+
+# Batches 19-24 (Dec 30, 2026). Anabolics and SARMs get no shop links.
+LISTINGS['acd856'] = {'ruo': 'acd856/'}
+LISTINGS['taltirelin'] = {'ruo': 'taltirelin-10mg/'}

@@ -1,0 +1,38 @@
+{
+ "hopantenic-acid": {
+  "smiles": "CC(C)(CO)[C@@H](O)C(=O)NCCCC(=O)O",
+  "chembl_id": "CHEMBL2110783",
+  "matched_name": "HOPANTENIC ACID",
+  "source": "chembl"
+ },
+ "etifoxine": {
+  "smiles": "CCNC1=Nc2ccc(Cl)cc2C(C)(c2ccccc2)O1",
+  "chembl_id": "CHEMBL2106227",
+  "matched_name": "ETIFOXINE",
+  "source": "chembl"
+ },
+ "taltirelin": {
+  "smiles": "CN1C(=O)C[C@@H](C(=O)N[C@@H](Cc2c[nH]cn2)C(=O)N2CCC[C@H]2C(N)=O)NC1=O",
+  "chembl_id": "CHEMBL2107016",
+  "matched_name": "TALTIRELIN",
+  "source": "chembl"
+ },
+ "sarcosine": {
+  "smiles": "CNCC(=O)O",
+  "chembl_id": "CHEMBL304383",
+  "matched_name": "SARCOSINE",
+  "source": "chembl"
+ },
+ "paraxanthine": {
+  "smiles": "Cn1c(=O)[nH]c2ncn(C)c2c1=O",
+  "chembl_id": "CHEMBL1158",
+  "matched_name": "PARAXANTHINE",
+  "source": "chembl"
+ },
+ "pqq": {
+  "smiles": "O=C(O)c1cc(C(=O)O)c2c(n1)C(=O)C(=O)c1cc(C(=O)O)[nH]c1-2",
+  "chembl_id": "CHEMBL1235421",
+  "matched_name": "PYRROLOQUINOLINE QUINONE",
+  "source": "chembl"
+ }
+}

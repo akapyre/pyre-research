@@ -1,0 +1,50 @@
+{
+ "testosterone": {
+  "smiles": "C[C@]12CC[C@H]3[C@@H](CCC4=CC(=O)CC[C@@]43C)[C@@H]1CC[C@@H]2O",
+  "chembl_id": "CHEMBL386630",
+  "matched_name": "TESTOSTERONE",
+  "source": "chembl"
+ },
+ "nandrolone": {
+  "smiles": "C[C@]12CC[C@H]3[C@@H](CCC4=CC(=O)CC[C@@H]43)[C@@H]1CC[C@@H]2O",
+  "chembl_id": "CHEMBL757",
+  "matched_name": "NANDROLONE",
+  "source": "chembl"
+ },
+ "oxandrolone": {
+  "smiles": "C[C@]12COC(=O)C[C@@H]1CC[C@@H]1[C@@H]2CC[C@@]2(C)[C@H]1CC[C@]2(C)O",
+  "chembl_id": "CHEMBL1200436",
+  "matched_name": "OXANDROLONE",
+  "source": "chembl"
+ },
+ "oxymetholone": {
+  "smiles": "C[C@]12C/C(=C/O)C(=O)C[C@@H]1CC[C@@H]1[C@@H]2CC[C@@]2(C)[C@H]1CC[C@]2(C)O",
+  "chembl_id": "CHEMBL1200585",
+  "matched_name": "OXYMETHOLONE",
+  "source": "chembl"
+ },
+ "methandrostenolone": {
+  "smiles": "C[C@]12C=CC(=O)C=C1CC[C@@H]1[C@@H]2CC[C@@]2(C)[C@H]1CC[C@]2(C)O",
+  "chembl_id": "CHEMBL1418176",
+  "matched_name": "METHANDROSTENOLONE",
+  "source": "chembl"
+ },
+ "trenbolone": {
+  "smiles": "C[C@]12C=CC3=C4CCC(=O)C=C4CCC3C1CC[C@@H]2O",
+  "chembl_id": "CHEMBL197309",
+  "matched_name": "TRENBOLONE",
+  "source": "chembl"
+ },
+ "boldenone": {
+  "smiles": "C=CCCCCCCCCC(=O)O[C@H]1CC[C@H]2[C@@H]3CCC4=CC(=O)C=C[C@]4(C)[C@H]3CC[C@]12C",
+  "chembl_id": "CHEMBL2106059",
+  "matched_name": "BOLDENONE UNDECYLENATE",
+  "source": "chembl"
+ },
+ "drostanolone": {
+  "smiles": "C[C@@H]1C[C@@]2(C)[C@@H](CC[C@@H]3[C@@H]2CC[C@]2(C)[C@@H](O)CC[C@@H]32)CC1=O",
+  "chembl_id": "CHEMBL1582",
+  "matched_name": "DROMOSTANOLONE",
+  "source": "chembl"
+ }
+}
