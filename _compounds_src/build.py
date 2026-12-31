@@ -228,6 +228,7 @@ def page(title, desc, canonical, body, cls="", head_extra=""):
       <a href="../index.html">home</a>
       <a href="../compounds/index.html" class="here">compounds</a>
       <a href="../stacks.html">stacks</a>
+      <a href="../protocols.html">protocols</a>
       <a href="../interactions.html">interactions</a>
       <a href="../calculators.html">tools</a>
     </div>
