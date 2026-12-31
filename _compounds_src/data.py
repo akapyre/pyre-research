@@ -721,3 +721,12 @@ for _b in BLENDS:
 # Anabolics & SARMs section (Jake, Dec 30, 2026): education only, no dosing, no shop links
 CATEGORIES["anabolic"] = {"icon": "dumbbell", "glow": "#ef4444", "label": "Anabolics & SARMs",
                           "course": "Anabolics", "url": SKOOL_CLASSROOM}
+
+# Existing Anabolics 101 lessons (course ed321130), linked Dec 31, 2026
+_AN = _CLS + "ed321130"
+for _s, _m in {'oxymetholone': '2df437edcd50487f84275b5c6da63bb1', 'oxandrolone': 'd2d49f45ba0b4ee5a3d3ed05bc28fd77',
+               'methandrostenolone': 'daa4ec29dc3747188838ee4f0cf571e6', 'testosterone': '25f02539930b40a1a93e584c6c4e1fa4',
+               'fluoxymesterone': 'ae9b775161004b08aca42abd21a332e5', 'trenbolone': '8dc8bdf8cff54f51a0ab0f4314796f51',
+               'drostanolone': '0f07e6043e964316bd423c43b94f35d1', 'methenolone': '957bd1b5c69a4f18afacc8e038eebc36',
+               'stanozolol': '431e17f7bb54400c84d80f57880ea85f'}.items():
+    SKOOL_LESSONS[_s] = ("Anabolics 101", f"{_AN}?md={_m}")
