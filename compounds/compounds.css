@@ -190,6 +190,8 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid 
 .skool-box h2 { position: relative; font-size: clamp(24px, 4vw, 32px); font-weight: 800; letter-spacing: -0.02em; margin: 0 0 10px; }
 .skool-box p { position: relative; color: var(--dim); max-width: 520px; margin: 0 auto 20px; }
 .skool-box .btn { position: relative; }
+.skool-box .member-link { position: relative; margin: 16px auto 0; font-size: 13.5px; }
+.skool-box .member-link a { font-weight: 700; }
 
 .rel-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: 10px; }
 .rel { display: flex; flex-direction: column; gap: 2px; padding: 14px 16px; border-radius: 14px; border: 1px solid var(--line-2); background: rgba(20,18,28,0.7); }

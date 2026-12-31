@@ -183,7 +183,7 @@ def ladder(level, big=False):
 # Cloudflare Web Analytics beacon, exactly as Jake pasted it (Dec 28, 2026)
 CF_BEACON = '<!-- Cloudflare Web Analytics --><script type=\'module\' src=\'https://static.cloudflareinsights.com/beacon.min.js\' data-cf-beacon=\'{"token": "51d80fa80686427d8d39058a47a852fe"}\'></script><!-- End Cloudflare Web Analytics -->'
 
-def page(title, desc, canonical, body, cls=""):
+def page(title, desc, canonical, body, cls="", head_extra=""):
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -197,7 +197,8 @@ def page(title, desc, canonical, body, cls=""):
 <meta property="og:title" content="{E(title)}">
 <meta property="og:description" content="{E(desc)}">
 <meta property="og:image" content="https://pyreresearch.com/og-image.png">
-<link rel="icon" href="{FAVICON}">
+<meta property="og:site_name" content="PYRE Research">
+<link rel="icon" href="{FAVICON}">{head_extra}
 <link rel="stylesheet" href="../compounds/compounds.css">
 </head>
 <body class="{cls}">
@@ -342,11 +343,12 @@ def compound_page(c):
   <section id="research" class="block">{head2('research', 'research', 'what the studies found')}<ul class="marks">{findings}</ul></section>
   <section id="safety" class="block">{head2('safety', 'safety', 'risks and unknowns, not medical advice')}<ul class="marks neg">{safety}</ul></section>
 
-  <section class="panel skool-box">
-    <div class="mini-h">// go deeper</div>
-    <h2 class="glow">{E(c['name'])} in the classroom<span class="dot">.</span></h2>
-    <p>{'Dosing and reconstitution for ' + E(c['name']) + ' live' if sk_course in ('Dosing/Guides', 'Supplements') else 'The full breakdown lives'} in <b>{E(sk_course)}</b> inside Peptides 101, my Skool community, with the context and Q&amp;A that don't fit on one page.</p>
-    <a class="btn" href="{E(sk_url)}" target="_blank" rel="noopener noreferrer">open {E(sk_course.lower())} &rarr;</a>
+  <section class="panel skool-box join-box">
+    <div class="mini-h">// peptides 101</div>
+    <h2 class="glow">Join Peptides 101<span class="dot">.</span></h2>
+    <p>{('Dosing and reconstitution for ' + E(c['name']) + ' live') if sk_course in ('Dosing/Guides', 'Supplements') else 'The full ' + E(c['name']) + ' breakdown lives'} in <b>{E(sk_course)}</b> inside Peptides 101, my Skool community. The classroom also covers stacking, GLPs, nootropics, bioregulators and more, with a community to ask questions about what you're researching.</p>
+    <a class="btn" href="{data.SKOOL_JOIN}" target="_blank" rel="noopener noreferrer">join peptides 101 &rarr;</a>
+    <p class="member-link">already a member? <a href="{E(sk_url)}" target="_blank" rel="noopener noreferrer">open {E(sk_course.lower())} &rarr;</a></p>
   </section>
 
   {f'<section class="block">{head2("related", "related", "same pathways or questions")}<div class="rel-grid">{related}</div></section>' if related else ''}
@@ -356,8 +358,53 @@ def compound_page(c):
   </section>
 </main>
 """
-    return page(f"{c['name']} | pyre compounds", f"{c['name']}: {c['tagline']}",
-                f"https://pyreresearch.com/compounds/{c['slug']}.html", body, cls="cpage")
+    url = f"https://pyreresearch.com/compounds/{c['slug']}.html"
+    title = f"{c['name']}: Mechanism, Research & Safety | PYRE Research"
+    desc = f"{c['name']}: {c['tagline']}"
+    return page(title, desc, url, body, cls="cpage", head_extra=json_ld(c, title, desc, url, cat))
+
+
+def json_ld(c, title, desc, url, cat):
+    """Structured data so search engines read the page as an article inside the library."""
+    graph = [
+        {"@type": "Article", "@id": url + "#article", "headline": f"{c['name']}: mechanism, research and safety",
+         "name": title, "description": desc, "url": url, "mainEntityOfPage": url,
+         "inLanguage": "en", "dateModified": TODAY.isoformat(),
+         "image": "https://pyreresearch.com/og-image.png",
+         "about": {"@type": "Thing", "name": c["name"], **({"alternateName": c["aka"]} if c.get("aka") else {})},
+         "author": {"@type": "Organization", "name": "PYRE Research", "url": "https://pyreresearch.com/"},
+         "publisher": {"@type": "Organization", "name": "PYRE Research", "url": "https://pyreresearch.com/"},
+         "isPartOf": {"@type": "WebSite", "name": "PYRE Research", "url": "https://pyreresearch.com/"}},
+        {"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://pyreresearch.com/"},
+            {"@type": "ListItem", "position": 2, "name": "Compounds", "item": "https://pyreresearch.com/compounds/"},
+            {"@type": "ListItem", "position": 3, "name": cat["label"], "item": f"https://pyreresearch.com/compounds/?cat={c['category']}"},
+            {"@type": "ListItem", "position": 4, "name": c["name"], "item": url}]},
+    ]
+    blob = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False).replace("</", "<\\/")
+    return f'\n<script type="application/ld+json">{blob}</script>'
+
+
+# Pages left out of the sitemap: noindex pages (client intake, personal protocol).
+SITEMAP_SKIP = {"intake.html", "protocol.html"}
+
+
+def sitemap():
+    """sitemap.xml at the site root: every indexable page, compound pages included."""
+    urls = ["https://pyreresearch.com/"]
+    for f in sorted(os.listdir(ROOT)):
+        if f.endswith(".html") and f != "index.html" and f not in SITEMAP_SKIP:
+            urls.append(f"https://pyreresearch.com/{f}")
+    for f in sorted(os.listdir(os.path.join(ROOT, "tools"))):
+        if f.endswith(".html"):
+            urls.append(f"https://pyreresearch.com/tools/{f}")
+    urls.append("https://pyreresearch.com/compounds/")
+    urls += [f"https://pyreresearch.com/compounds/{c['slug']}.html" for c in sorted(data.COMPOUNDS, key=lambda c: c["slug"])]
+    rows = "".join(f"  <url><loc>{u}</loc><lastmod>{TODAY.isoformat()}</lastmod></url>\n" if "/compounds/" in u
+                   else f"  <url><loc>{u}</loc></url>\n" for u in urls)
+    with open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8") as f:
+        f.write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{rows}</urlset>\n')
+    return len(urls)
 
 
 def index_page():
@@ -427,8 +474,8 @@ def index_page():
 }}
 </script>
 """
-    return page("compounds | pyre research library",
-                "Research summaries of peptides and related compounds: mechanism, evidence level and citations.",
+    return page("Peptide & Compound Research Library | PYRE Research",
+                f"Research summaries of {len(data.COMPOUNDS)} peptides and related compounds: how each was studied, the proposed mechanism, safety and citations.",
                 "https://pyreresearch.com/compounds/", body)
 
 
@@ -441,7 +488,8 @@ def main():
             f.write(compound_page(c))
     with open(os.path.join(OUT, "index.html"), "w", encoding="utf-8") as f:
         f.write(index_page())
-    print(f"Built {len(data.COMPOUNDS)} compound pages + index in {OUT}")
+    n = sitemap()
+    print(f"Built {len(data.COMPOUNDS)} compound pages + index in {OUT}; sitemap.xml has {n} URLs")
 
 
 if __name__ == "__main__":
