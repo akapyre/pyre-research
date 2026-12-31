@@ -113,6 +113,24 @@ for _slug, _name, _parts, _other, _md in data.BLENDS:
         "safety": [f"{c['name']}: {c['safety'][0]}" for c in _cs],
         "related": list(dict.fromkeys(_parts)),
     })
+# Common, brand and street names (Dec 31, 2026): see common_names.py
+import common_names  # noqa: E402
+def _in_name(n, name):
+    return re.search(r"(?<![A-Za-z0-9])" + re.escape(n.lower()) + r"(?![A-Za-z0-9])", name.lower()) is not None
+for _c in data.COMPOUNDS:
+    _common = common_names.COMMON.get(_c["slug"], [])
+    _c["common"] = _common
+    _low = {n.lower() for n in _common}
+    _c["aka"] = [a for a in _c.get("aka", []) if a.lower() not in _low]
+    _c["title_names"] = [n for n in common_names.TITLE.get(_c["slug"], []) if not _in_name(n, _c["name"])]
+def base_name(c):
+    """Page name without its parenthetical, e.g. 'Drostanolone (drostanolone propionate)' -> 'Drostanolone'."""
+    return re.sub(r"\s*\(.*\)\s*$", "", c["name"]) or c["name"]
+def seo_name(c):
+    """Name for titles and descriptions, with the names people search: 'Drostanolone (Masteron)'."""
+    if not c.get("title_names"):
+        return c["name"]
+    return f"{base_name(c)} ({', '.join(c['title_names'])})"
 BY_SLUG = {c["slug"]: c for c in data.COMPOUNDS}
 TODAY = date.today()
 E = html.escape
@@ -313,7 +331,7 @@ def compound_page(c):
   <article class="panel hero">
     <div class="crumbs"><a class="pill" href="index.html?cat={c['category']}">&larr; {E(cat['label'].lower())}</a><span>{E(c['kind'].lower())}</span></div>
     <h1 class="glow">{E(c['name'])}<span class="dot">.</span></h1>
-    {f'<div class="aka">also known as {E(aka)}</div>' if aka else ''}
+    {('<div class="common">commonly called ' + ', '.join(f'<b>{E(n)}</b>' for n in c['common']) + '</div>') if c.get('common') else ''}{f'<div class="aka">also known as {E(aka)}</div>' if aka else ''}
     <div class="hero-grid">
       <div class="hero-col">
         <div class="mini-h">what it is</div>
@@ -359,8 +377,9 @@ def compound_page(c):
 </main>
 """
     url = f"https://pyreresearch.com/compounds/{c['slug']}.html"
-    title = f"{c['name']}: Mechanism, Research & Safety | PYRE Research"
-    desc = f"{c['name']}: {c['tagline']}"
+    title = f"{seo_name(c)}: Mechanism, Research & Safety | PYRE Research"
+    also = [n for n in c.get("common", []) if n not in c.get("title_names", []) and not _in_name(n, c["name"])][:3]
+    desc = f"{seo_name(c)}{', also called ' + ', '.join(also) if also else ''}: {c['tagline']}"
     return page(title, desc, url, body, cls="cpage", head_extra=json_ld(c, title, desc, url, cat))
 
 
@@ -371,7 +390,7 @@ def json_ld(c, title, desc, url, cat):
          "name": title, "description": desc, "url": url, "mainEntityOfPage": url,
          "inLanguage": "en", "dateModified": TODAY.isoformat(),
          "image": "https://pyreresearch.com/og-image.png",
-         "about": {"@type": "Thing", "name": c["name"], **({"alternateName": c["aka"]} if c.get("aka") else {})},
+         "about": {"@type": "Thing", "name": c["name"], **({"alternateName": c.get("common", []) + c.get("aka", [])} if c.get("common") or c.get("aka") else {})},
          "author": {"@type": "Organization", "name": "PYRE Research", "url": "https://pyreresearch.com/"},
          "publisher": {"@type": "Organization", "name": "PYRE Research", "url": "https://pyreresearch.com/"},
          "isPartOf": {"@type": "WebSite", "name": "PYRE Research", "url": "https://pyreresearch.com/"}},
@@ -417,13 +436,15 @@ def index_page():
     cards = ""
     for c in sorted(data.COMPOUNDS, key=lambda x: x["name"].lower()):
         cat = data.CATEGORIES[c["category"]]
-        search = " ".join([c["name"], *c.get("aka", []), c["kind"], c["tagline"], cat["label"]]).lower()
+        names = [c["name"], *c.get("common", []), *c.get("aka", [])]
+        search = " ".join([*names, c["kind"], c["tagline"], cat["label"]]).lower()
+        search += " " + " ".join(re.sub(r"[^a-z0-9]", "", n.lower()) for n in names)
         cards += f"""
     <a class="card" href="{c['slug']}.html" data-cat="{c['category']}" data-search="{E(search)}" style="--glow:{cat['glow']}">
       <div class="card-art">{chain_svg(c, 300, 120)}</div>
       <div class="card-body">
         <span class="card-cat">{E(cat['label'].lower())}</span>
-        <h3 class="glow-soft">{E(c['name'])} <span class="arr">&rarr;</span></h3>
+        <h3 class="glow-soft">{E(c['name'])} <span class="arr">&rarr;</span></h3>{('<span class="card-common">' + E(', '.join(c['common'][:3])) + '</span>') if c.get('common') else ''}
         <p>{E(c['tagline'])}</p>
         {ladder(c['evidence'])}
       </div>
@@ -438,7 +459,7 @@ def index_page():
   <p class="lib-sub">what each compound is, how it works, and what the published studies actually show. every claim is cited.</p>
   <label class="search">
     <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-    <input id="q" type="search" placeholder="search compounds, effects, pathways" aria-label="Search compounds" autocomplete="off">
+    <input id="q" type="search" placeholder="search compounds, brand or common names, effects" aria-label="Search compounds" autocomplete="off">
     <kbd>/</kbd>
   </label>
   <div class="chips">{chips}</div>
@@ -459,9 +480,10 @@ def index_page():
   const chips = [...document.querySelectorAll('.chip')], empty = document.getElementById('empty');
   let cat = new URLSearchParams(location.search).get('cat') || 'all';
   const apply = () => {{
-    const term = q.value.trim().toLowerCase(); let shown = 0;
+    const term = q.value.trim().toLowerCase(), flat = term.replace(/[^a-z0-9]/g, ''); let shown = 0;
     cards.forEach(c => {{
-      const ok = (cat === 'all' || c.dataset.cat === cat) && (!term || c.dataset.search.includes(term));
+      const s = c.dataset.search;
+      const ok = (cat === 'all' || c.dataset.cat === cat) && (!term || s.includes(term) || (flat.length > 1 && s.includes(flat)));
       c.hidden = !ok; if (ok) shown++;
     }});
     chips.forEach(b => b.classList.toggle('active', b.dataset.cat === cat));

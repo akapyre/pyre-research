@@ -243,3 +243,9 @@ body.cpage { --mono: 'IBM Plex Mono', ui-monospace, monospace; }
 .shop:hover { border-color: var(--accent-2); box-shadow: 0 0 20px -6px var(--accent-2); }
 .code { margin-top: 10px; font-size: 13px; color: var(--dim); }
 .code b { font-family: var(--mono); color: var(--text); background: rgba(167,139,250,0.16); border: 1px solid rgba(196,181,253,0.35); border-radius: 6px; padding: 1px 8px; letter-spacing: 0.04em; }
+
+/* common, brand and street names (Dec 31, 2026) */
+.common { color: var(--dim); font-size: 15px; margin-top: 10px; }
+.common b { color: #fff; font-weight: 600; text-shadow: 0 0 14px color-mix(in srgb, var(--glow, #a78bfa) 55%, transparent); }
+.common + .aka { margin-top: 4px; }
+.card-common { display: block; font-family: var(--mono); font-size: 11.5px; color: var(--faint); margin: -2px 0 6px; }
