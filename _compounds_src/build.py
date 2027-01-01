@@ -118,9 +118,14 @@ import common_names  # noqa: E402
 def _in_name(n, name):
     return re.search(r"(?<![A-Za-z0-9])" + re.escape(n.lower()) + r"(?![A-Za-z0-9])", name.lower()) is not None
 for _c in data.COMPOUNDS:
-    _common = common_names.COMMON.get(_c["slug"], [])
+    _nick = common_names.NICK.get(_c["slug"])
+    if _nick:  # nickname first, clinical name after: "Masteron (Drostanolone)"
+        _base = re.sub(r"\s*\(.*\)\s*$", "", _c["name"]) or _c["name"]
+        _c["name"] = f"{_nick} ({_base})"
+        _c["nick"], _c["clinical"] = _nick, _base
+    _common = [n for n in common_names.COMMON.get(_c["slug"], []) if not _nick or not _in_name(n, _c["name"])]
     _c["common"] = _common
-    _low = {n.lower() for n in _common}
+    _low = {n.lower() for n in common_names.COMMON.get(_c["slug"], [])} | ({_nick.lower()} if _nick else set())
     _c["aka"] = [a for a in _c.get("aka", []) if a.lower() not in _low]
     _c["title_names"] = [n for n in common_names.TITLE.get(_c["slug"], []) if not _in_name(n, _c["name"])]
 def base_name(c):
@@ -130,6 +135,8 @@ def seo_name(c):
     """Name for titles and descriptions, with the names people search: 'Drostanolone (Masteron)'."""
     if not c.get("title_names"):
         return c["name"]
+    if c.get("nick"):
+        return f"{c['nick']}, {', '.join(c['title_names'])} ({c['clinical']})"
     return f"{base_name(c)} ({', '.join(c['title_names'])})"
 BY_SLUG = {c["slug"]: c for c in data.COMPOUNDS}
 TODAY = date.today()
